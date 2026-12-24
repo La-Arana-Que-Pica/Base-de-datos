@@ -40,7 +40,7 @@ try {
   } finally { $env:GIT_INDEX_FILE=$temporaryIndex }
  }
  $stamp=Get-Date -Format 'yyyyMMdd-HHmmss-fff'
- $snapshot=Join-Path $root ".tmp\release-$stamp"
+ $snapshot=[IO.Path]::GetFullPath((Join-Path $root "..\..\LAqP-externo\temporales\release-$stamp"))
  $argsSnapshot=@($helper,'snapshot',$snapshot)
  if ($Recompilar) { $argsSnapshot+='--build' }
  Run 'node' $argsSnapshot

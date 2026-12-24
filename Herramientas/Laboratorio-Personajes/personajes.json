@@ -1,0 +1,1089 @@
+{
+ "players": {
+  "34098": {
+   "name": "L. Modrić",
+   "look": {
+    "src": "scan",
+    "skin": "#d29e8a",
+    "hair": "#423429",
+    "beardColor": "#3b2f25",
+    "brow": "#382c23",
+    "head": {
+     "jaw": 0.18
+    },
+    "hairStyle": {
+     "kind": "long",
+     "top": 0.08,
+     "sides": 0,
+     "back": 2,
+     "fringe": "side",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": true,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 2,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "full",
+     "must": 1,
+     "density": 0.7
+    },
+    "revisado": "Modrić: pelo largo lacio hasta el cuello, vincha fina",
+    "eyes": "#391003",
+    "body": {
+     "h": 172,
+     "build": -0.55,
+     "shoulders": -0.8
+    }
+   },
+   "metrics": {
+    "n_pelo": 5769,
+    "n_barba_geo": 839,
+    "capas_piel": 0,
+    "top": 0.006,
+    "side_w": 0.133,
+    "low_back": 1.574,
+    "behind": 0,
+    "front": 8,
+    "width": 0.133,
+    "barba": 0.59,
+    "bigote": 0.35
+   },
+   "source": "Facepack LAqP PES 2018 V1.cpk"
+  },
+  "108693": {
+   "name": "B. Saka",
+   "look": {
+    "src": "scan",
+    "skin": "#5f473a",
+    "hair": "#292018",
+    "beardColor": "#251d16",
+    "brow": "#231b14",
+    "head": {
+     "jaw": 0.82
+    },
+    "hairStyle": {
+     "kind": "braids",
+     "top": 0.23,
+     "sides": 3,
+     "back": 1,
+     "fringe": "up",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "full",
+     "must": 1,
+     "density": 0.42
+    },
+    "revisado": "Saka: trenzas pegadas (cornrows) con puntas atrás",
+    "eyes": "#130601",
+    "body": {
+     "h": 178,
+     "build": -0.83,
+     "shoulders": -0.8
+    }
+   },
+   "metrics": {
+    "n_pelo": 5819,
+    "n_barba_geo": 0,
+    "capas_piel": 0,
+    "top": 0.016,
+    "side_w": 0.085,
+    "low_back": 1.627,
+    "behind": 0,
+    "front": 3,
+    "width": 0.085,
+    "barba": 0.35,
+    "bigote": 0.37
+   },
+   "source": "Facepack LAqP PES 2018 V1.cpk"
+  },
+  "118381": {
+   "name": "Pedri",
+   "look": {
+    "src": "scan",
+    "skin": "#c8977e",
+    "hair": "#a5967b",
+    "beardColor": "#94876f",
+    "brow": "#8c8069",
+    "head": {
+     "jaw": 0.68
+    },
+    "hairStyle": {
+     "kind": "curly",
+     "top": 0.25,
+     "sides": 2,
+     "back": 0,
+     "fringe": "down",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": true
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "stubble",
+     "must": 1,
+     "density": 0.38
+    },
+    "revisado": "Pedri: rulos arriba (rubio en el juego), costados rapados",
+    "eyes": "#130601",
+    "body": {
+     "h": 174,
+     "build": -1.0,
+     "shoulders": -0.6
+    }
+   },
+   "metrics": {
+    "n_pelo": 9675,
+    "n_barba_geo": 0,
+    "capas_piel": 2,
+    "top": 0.018,
+    "side_w": 0.092,
+    "low_back": 1.695,
+    "behind": 0,
+    "front": 2385,
+    "width": 0.095,
+    "barba": 0.32,
+    "bigote": 0.3
+   },
+   "source": "Facepack LAqP PES 2018 V1.cpk"
+  },
+  "118236": {
+   "name": "Vitinha",
+   "look": {
+    "src": "scan",
+    "skin": "#dea183",
+    "hair": "#262221",
+    "beardColor": "#221f1e",
+    "brow": "#201d1c",
+    "head": {
+     "jaw": 0.46
+    },
+    "hairStyle": {
+     "kind": "curly",
+     "top": 0.47,
+     "sides": 0,
+     "back": 1,
+     "fringe": "down",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": true
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "full",
+     "must": 1,
+     "density": 0.74
+    },
+    "revisado": "Vitinha: rulos abundantes, barba corta",
+    "eyes": "#130601",
+    "body": {
+     "h": 172,
+     "build": -0.34,
+     "shoulders": -0.4
+    }
+   },
+   "metrics": {
+    "n_pelo": 4813,
+    "n_barba_geo": 878,
+    "capas_piel": 0,
+    "top": 0.033,
+    "side_w": 0.113,
+    "low_back": 1.646,
+    "behind": 0,
+    "front": 41,
+    "width": 0.122,
+    "barba": 0.61,
+    "bigote": 0.46
+   },
+   "source": "Facepack LAqP PES 2018 V1.cpk"
+  },
+  "114640": {
+   "name": "D. Doué",
+   "look": {
+    "src": "scan",
+    "skin": "#b57f65",
+    "hair": "#211910",
+    "beardColor": "#1e160e",
+    "brow": "#1c150e",
+    "head": {
+     "jaw": 0.39
+    },
+    "hairStyle": {
+     "kind": "curly",
+     "top": 0.67,
+     "sides": 2,
+     "back": 0,
+     "fringe": "down",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": true
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "full",
+     "must": 1,
+     "density": 0.58
+    },
+    "revisado": "Doué: rulos arriba con degradé",
+    "eyes": "#130601",
+    "body": {
+     "h": 181,
+     "build": 0.21,
+     "shoulders": 0.0
+    }
+   },
+   "metrics": {
+    "n_pelo": 6451,
+    "n_barba_geo": 0,
+    "capas_piel": 0,
+    "top": 0.047,
+    "side_w": 0.093,
+    "low_back": 1.672,
+    "behind": 0,
+    "front": 96,
+    "width": 0.108,
+    "barba": 0.48,
+    "bigote": 0.44
+   },
+   "source": "Facepack LAqP PES 2018 V1.cpk"
+  },
+  "110644": {
+   "name": "Raphinha",
+   "look": {
+    "src": "scan",
+    "skin": "#b58164",
+    "hair": "#101010",
+    "beardColor": "#0e0e0e",
+    "brow": "#0e0e0e",
+    "head": {
+     "jaw": 0.57
+    },
+    "hairStyle": {
+     "kind": "braids",
+     "top": 0.12,
+     "sides": 1,
+     "back": 1,
+     "fringe": "up",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "stubble",
+     "must": 1,
+     "density": 0.4
+    },
+    "revisado": "Raphinha: trenzas pegadas con colitas cortas, bigote fino",
+    "eyes": "#130601",
+    "body": {
+     "h": 176,
+     "build": -0.43,
+     "shoulders": -0.2
+    }
+   },
+   "metrics": {
+    "n_pelo": 7037,
+    "n_barba_geo": 158,
+    "capas_piel": 1,
+    "top": 0.008,
+    "side_w": 0.079,
+    "low_back": 1.609,
+    "behind": 0,
+    "front": 0,
+    "width": 0.079,
+    "barba": 0.33,
+    "bigote": 0.35
+   },
+   "source": "Facepack LAqP PES 2018 V1.cpk"
+  },
+  "114018": {
+   "name": "M. Olise",
+   "look": {
+    "src": "scan",
+    "skin": "#a8775b",
+    "hair": "#151410",
+    "beardColor": "#13120e",
+    "brow": "#12110e",
+    "head": {
+     "jaw": 0.54
+    },
+    "hairStyle": {
+     "kind": "dreads",
+     "top": 0.33,
+     "sides": 3,
+     "back": 0,
+     "fringe": "up",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": true,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 2,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "full",
+     "must": 1,
+     "density": 0.79
+    },
+    "revisado": "Olise: rastas atadas en colita, costados rapados",
+    "eyes": "#130601",
+    "body": {
+     "h": 184,
+     "build": -0.48,
+     "shoulders": 0.2
+    }
+   },
+   "metrics": {
+    "n_pelo": 8920,
+    "n_barba_geo": 0,
+    "capas_piel": 1,
+    "top": 0.023,
+    "side_w": 0.087,
+    "low_back": 1.645,
+    "behind": 2305,
+    "front": 0,
+    "width": 0.091,
+    "barba": 0.66,
+    "bigote": 0.44
+   },
+   "source": "Facepack LAqP PES 2018 V1.cpk"
+  },
+  "117047": {
+   "name": "Vinícius Júnior",
+   "look": {
+    "src": "scan",
+    "skin": "#724e3d",
+    "hair": "#100c08",
+    "beardColor": "#0e0b07",
+    "brow": "#0e0a07",
+    "head": {
+     "jaw": 0.0
+    },
+    "hairStyle": {
+     "kind": "curly",
+     "top": 1.0,
+     "sides": 2,
+     "back": 1,
+     "fringe": "up",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": true
+    },
+    "brows": {
+     "thick": 2,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "full",
+     "must": 1,
+     "density": 0.83
+    },
+    "revisado": "Vinícius: afro corto, barba completa",
+    "eyes": "#130601",
+    "body": {
+     "h": 176,
+     "build": 0.03,
+     "shoulders": -0.8
+    }
+   },
+   "metrics": {
+    "n_pelo": 2046,
+    "n_barba_geo": 1063,
+    "capas_piel": 1,
+    "top": 0.072,
+    "side_w": 0.092,
+    "low_back": 1.63,
+    "behind": 0,
+    "front": 18,
+    "width": 0.092,
+    "barba": 0.69,
+    "bigote": 0.45
+   },
+   "source": "Facepack LAqP PES 2018 V1.cpk"
+  },
+  "109005": {
+   "name": "J. Kimmich",
+   "look": {
+    "src": "scan",
+    "skin": "#d6a58c",
+    "hair": "#5a4939",
+    "beardColor": "#514233",
+    "brow": "#4c3e30",
+    "head": {
+     "jaw": 0.14
+    },
+    "hairStyle": {
+     "kind": "short",
+     "top": 0.22,
+     "sides": 3,
+     "back": 0,
+     "fringe": "down",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "stubble",
+     "must": 1,
+     "density": 0.32
+    },
+    "revisado": "Kimmich: corto arriba, costados rapados",
+    "eyes": "#778084",
+    "body": {
+     "h": 177,
+     "build": 0.23,
+     "shoulders": -0.2
+    }
+   },
+   "metrics": {
+    "n_pelo": 6396,
+    "n_barba_geo": 0,
+    "capas_piel": 1,
+    "top": 0.015,
+    "side_w": 0.08,
+    "low_back": 1.702,
+    "behind": 0,
+    "front": 688,
+    "width": 0.088,
+    "barba": 0.27,
+    "bigote": 0.29
+   },
+   "source": "Facepack LAqP PES 2018 V1.cpk"
+  },
+  "100137": {
+   "name": "V. Pavlidis",
+   "look": {
+    "src": "editor",
+    "skin": "#c19572",
+    "hair": "#3a322e",
+    "beardColor": "#3a291c",
+    "brow": "#3a291c",
+    "eyes": "#391003",
+    "head": {
+     "jaw": 0.21
+    },
+    "hairStyle": {
+     "kind": "short",
+     "top": 0.28,
+     "sides": 2,
+     "back": 1,
+     "fringe": "up",
+     "part": -1,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 2,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "full",
+     "must": 1,
+     "density": 0.8
+    },
+    "body": {
+     "h": 186,
+     "build": 0.15,
+     "shoulders": 0.0
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "111450": {
+   "name": "D. Henderson",
+   "look": {
+    "src": "editor",
+    "skin": "#fed1b3",
+    "hair": "#23150d",
+    "beardColor": "#23150d",
+    "brow": "#23150d",
+    "eyes": "#130601",
+    "head": {
+     "jaw": 0.43
+    },
+    "hairStyle": {
+     "kind": "long",
+     "top": 0.5,
+     "sides": 3,
+     "back": 0,
+     "fringe": "back",
+     "part": -1,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 0,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "strap",
+     "must": 1,
+     "density": 0.3
+    },
+    "body": {
+     "h": 188,
+     "build": 0.27,
+     "shoulders": -0.8
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "113729": {
+   "name": "Trincão",
+   "look": {
+    "src": "editor",
+    "skin": "#c19572",
+    "hair": "#23150d",
+    "beardColor": "#23150d",
+    "brow": "#23150d",
+    "eyes": "#130601",
+    "head": {
+     "jaw": 0.5
+    },
+    "hairStyle": {
+     "kind": "medium",
+     "top": 0.38,
+     "sides": 0,
+     "back": 2,
+     "fringe": "down",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": true,
+     "curly": false
+    },
+    "brows": {
+     "thick": 2,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "chin",
+     "must": 1,
+     "density": 1.0
+    },
+    "body": {
+     "h": 184,
+     "build": -0.36,
+     "shoulders": -0.2
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "46873": {
+   "name": "U. Saqid",
+   "look": {
+    "src": "editor",
+    "skin": "#64432c",
+    "hair": "#15150d",
+    "beardColor": "#15150d",
+    "brow": "#15150d",
+    "eyes": "#130601",
+    "head": {
+     "jaw": 0.71
+    },
+    "hairStyle": {
+     "kind": "mohawk",
+     "top": 0.65,
+     "sides": 3,
+     "back": 0,
+     "fringe": "up",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": true
+    },
+    "brows": {
+     "thick": 0,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "goatee",
+     "must": 1,
+     "density": 0.55
+    },
+    "body": {
+     "h": 192,
+     "build": -0.6,
+     "shoulders": -1.0
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "113760": {
+   "name": "Luis Milla",
+   "look": {
+    "src": "editor",
+    "skin": "#c19572",
+    "hair": "#2f282f",
+    "beardColor": "#3a291c",
+    "brow": "#29231c",
+    "eyes": "#2d3c3e",
+    "head": {
+     "jaw": 0.36
+    },
+    "hairStyle": {
+     "kind": "curly",
+     "top": 0.32,
+     "sides": 2,
+     "back": 1,
+     "fringe": "back",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": true
+    },
+    "brows": {
+     "thick": 0,
+     "shape": 2
+    },
+    "beard": {
+     "kind": "none",
+     "must": 0,
+     "density": 0
+    },
+    "body": {
+     "h": 175,
+     "build": -0.45,
+     "shoulders": 0.0
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "102134": {
+   "name": "M. Simakan",
+   "look": {
+    "src": "editor",
+    "skin": "#64432c",
+    "hair": "#0d0d00",
+    "beardColor": "#0d0d00",
+    "brow": "#0d0d00",
+    "eyes": "#130601",
+    "head": {
+     "jaw": 0.32
+    },
+    "hairStyle": {
+     "kind": "dreads",
+     "top": 0.3,
+     "sides": 1,
+     "back": 2,
+     "fringe": "down",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": true
+    },
+    "brows": {
+     "thick": 0,
+     "shape": 0
+    },
+    "beard": {
+     "kind": "goatee",
+     "must": 1,
+     "density": 1.0
+    },
+    "body": {
+     "h": 187,
+     "build": 0.15,
+     "shoulders": 0.4
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "123726": {
+   "name": "A. Lauriente",
+   "look": {
+    "src": "editor",
+    "skin": "#845d41",
+    "hair": "#0d0d00",
+    "beardColor": "#3a291c",
+    "brow": "#0d0d00",
+    "eyes": "#130601",
+    "head": {
+     "jaw": 0.32
+    },
+    "hairStyle": {
+     "kind": "braids",
+     "top": 0.1,
+     "sides": 0,
+     "back": 2,
+     "fringe": "back",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 2
+    },
+    "beard": {
+     "kind": "stubble",
+     "must": 1,
+     "density": 0.3
+    },
+    "body": {
+     "h": 177,
+     "build": 0.66,
+     "shoulders": -0.4
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "100710": {
+   "name": "K. Grabara",
+   "look": {
+    "src": "editor",
+    "skin": "#c19572",
+    "hair": "#0d0d00",
+    "beardColor": "#0d0d00",
+    "brow": "#0d0d00",
+    "eyes": "#130601",
+    "head": {
+     "jaw": 0.86
+    },
+    "hairStyle": {
+     "kind": "medium",
+     "top": 0.38,
+     "sides": 0,
+     "back": 1,
+     "fringe": "back",
+     "part": 1,
+     "recede": 0,
+     "bun": true,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 0
+    },
+    "beard": {
+     "kind": "full",
+     "must": 1,
+     "density": 1.0
+    },
+    "body": {
+     "h": 195,
+     "build": -0.3,
+     "shoulders": -0.2
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "106985": {
+   "name": "E. Bardeli",
+   "look": {
+    "src": "editor",
+    "skin": "#fed1b3",
+    "hair": "#2f282f",
+    "beardColor": "#29231c",
+    "brow": "#29231c",
+    "eyes": "#778084",
+    "head": {
+     "jaw": 0.36
+    },
+    "hairStyle": {
+     "kind": "short",
+     "top": 0.3,
+     "sides": 0,
+     "back": 1,
+     "fringe": "down",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": true,
+     "curly": false
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 2
+    },
+    "beard": {
+     "kind": "stubble",
+     "must": 1,
+     "density": 0.3
+    },
+    "body": {
+     "h": 173,
+     "build": -0.95,
+     "shoulders": 0.0
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "121992": {
+   "name": "M. Diaby",
+   "look": {
+    "src": "editor",
+    "skin": "#64432c",
+    "hair": "#0d0d00",
+    "beardColor": "#0d0d00",
+    "brow": "#0d0d00",
+    "eyes": "#130601",
+    "head": {
+     "jaw": 0.71
+    },
+    "hairStyle": {
+     "kind": "buzz",
+     "top": 0.04,
+     "sides": 2,
+     "back": 0,
+     "fringe": "up",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": true
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 0
+    },
+    "beard": {
+     "kind": "goatee",
+     "must": 1,
+     "density": 0.55
+    },
+    "body": {
+     "h": 170,
+     "build": -0.25,
+     "shoulders": -0.6
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "111123": {
+   "name": "L. Hall",
+   "look": {
+    "src": "editor",
+    "skin": "#fed1b3",
+    "hair": "#4f4331",
+    "beardColor": "#564434",
+    "brow": "#564434",
+    "eyes": "#131c29",
+    "head": {
+     "jaw": 0.21
+    },
+    "hairStyle": {
+     "kind": "short",
+     "top": 0.28,
+     "sides": 2,
+     "back": 0,
+     "fringe": "down",
+     "part": -1,
+     "recede": 2,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 0,
+     "shape": 0
+    },
+    "beard": {
+     "kind": "strap",
+     "must": 1,
+     "density": 0.3
+    },
+    "body": {
+     "h": 179,
+     "build": -0.15,
+     "shoulders": -0.4
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "118240": {
+   "name": "V. M. Savić",
+   "look": {
+    "src": "editor",
+    "skin": "#c19572",
+    "hair": "#4f4331",
+    "beardColor": "#1c0d00",
+    "brow": "#564434",
+    "eyes": "#130601",
+    "head": {
+     "jaw": 0.89
+    },
+    "hairStyle": {
+     "kind": "bald",
+     "top": 0.0,
+     "sides": 3,
+     "back": 0,
+     "fringe": "up",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": false
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 2
+    },
+    "beard": {
+     "kind": "full",
+     "must": 1,
+     "density": 1.0
+    },
+    "body": {
+     "h": 203,
+     "build": -0.47,
+     "shoulders": 0.0
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  },
+  "102387": {
+   "name": "Geny Catamo",
+   "look": {
+    "src": "editor",
+    "skin": "#64432c",
+    "hair": "#2f282f",
+    "beardColor": "#29231c",
+    "brow": "#29231c",
+    "eyes": "#391003",
+    "head": {
+     "jaw": 0.11
+    },
+    "hairStyle": {
+     "kind": "buzz",
+     "top": 0.04,
+     "sides": 2,
+     "back": 0,
+     "fringe": "up",
+     "part": 0,
+     "recede": 0,
+     "bun": false,
+     "tail": false,
+     "band": false,
+     "shaggy": false,
+     "curly": true
+    },
+    "brows": {
+     "thick": 1,
+     "shape": 1
+    },
+    "beard": {
+     "kind": "none",
+     "must": 0,
+     "density": 0
+    },
+    "body": {
+     "h": 172,
+     "build": 0.25,
+     "shoulders": 0.2
+    }
+   },
+   "metrics": {},
+   "source": "editor"
+  }
+ }
+}

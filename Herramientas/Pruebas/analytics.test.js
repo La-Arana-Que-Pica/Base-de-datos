@@ -38,7 +38,7 @@ function setup(address, saved) {
 }
 
 test('GA4 waits for opt-in, configures once, and records one initial view with a clean URL', () => {
-  const app = setup('https://laqp.website/database.html?view=search&q=private&utm_source=community');
+  const app = setup('https://laqp.website/spider-patch-db/?view=search&q=private&utm_source=community');
   assert.equal(app.tags.length, 0);
   app.buttons[0].click();
   app.rerun();
@@ -52,20 +52,20 @@ test('GA4 waits for opt-in, configures once, and records one initial view with a
   assert.equal(commands[1][2].ad_storage, 'denied');
   assert.equal(commands[3][2].send_page_view, false);
   assert.equal(app.events().length, 1);
-  assert.equal(app.events()[0][2].page_location, 'https://laqp.website/database.html?view=search&utm_source=community');
+  assert.equal(app.events()[0][2].page_location, 'https://laqp.website/spider-patch-db/?view=search&utm_source=community');
   assert.equal(app.events()[0][2].page_referrer, 'https://www.google.com');
 });
 
 test('virtual views deduplicate pagination and count back navigation', () => {
-  const app = setup('https://laqp.website/database.html', true);
+  const app = setup('https://laqp.website/spider-patch-db/', true);
   app.location.pathname = '/database/teams/';
   app.window.LAQPAnalytics.pageView();
   app.location.search = '?offset=60&f_name=private';
   app.window.LAQPAnalytics.pageView();
-  app.location.pathname = '/database.html';
+  app.location.pathname = '/spider-patch-db/';
   app.listeners.popstate();
   assert.deepEqual(app.events().map(command => command[2].page_location), [
-    'https://laqp.website/database.html', 'https://laqp.website/database/teams/', 'https://laqp.website/database.html',
+    'https://laqp.website/spider-patch-db/', 'https://laqp.website/database/teams/', 'https://laqp.website/spider-patch-db/',
   ]);
 });
 

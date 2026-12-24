@@ -22,13 +22,9 @@
   <link rel="icon" href="img/logo.webp" type="image/webp">
 </head>
 <body class="club-page database-product">
-  <header id="header">
-    <a href="/index.html" class="header-logo-link"><img class="logo" width="64" height="64" src="img/logo.webp" alt="Logo LAqP"></a>
-    <div class="header-title">PES 2018 Actualizado <span>Plantillas y stats</span></div>
-    <nav class="header-nav" aria-label="Menú principal"><a class="header-nav-link" href="/downloads.html">Spider Patch</a><a class="header-nav-link" href="/database.html">Base de datos</a><a class="header-nav-link" href="/alineaciones.html">Creador de alineaciones</a><a class="header-nav-link" href="/miniface-studio.html">Miniface Studio</a><a class="header-nav-link" href="/guias.html">Guías</a></nav>
-  </header>
+  <header id="header" class="site-header-v2"></header>
   <main id="team-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="common.home">Inicio</a><a href="database.html" data-i18n="common.database">Base de datos</a><span>{{TEAM_NAME}}</span></nav>
+    <div class="breadcrumb-row"><a class="back-btn spdb-back" href="spider-patch-db/teams/" data-spdb-back data-i18n="common.back">Volver</a></div>
     <div id="team-content" data-club-prerendered>{{CLUB_BODY}}</div>
     <section data-laqp-comments data-page-type="team" data-page-id="{{TEAM_ID}}"></section>
   </main>

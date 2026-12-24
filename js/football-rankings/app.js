@@ -3,11 +3,12 @@ import config from './config.js';
 import {createApi} from './api.mjs';
 import {loadCatalog,year} from './catalog.mjs';
 import {openPicker} from './picker.mjs';
+import {mountCatalog} from './catalogo.mjs';
 
 const $=s=>document.querySelector(s),node=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;};
 const button=(text,fn,label,cls)=>{const b=node('button',cls,text);b.type='button';if(label)b.setAttribute('aria-label',label);b.onclick=fn;return b;};
-const HISTORY_KEY='laqp-football-top-history-v1',RESERVE_KEY='laqp-football-top-reserve-v1',PAGE=50;
-let catalog,known=new Map(),top=initial(),reserve=[],history=[],api=null,identity='',receipt=false,busy=false,blocked=false,rows=[],scoring=POINTS,communityLimit=PAGE,toastTimer;
+const HISTORY_KEY='laqp-football-top-history-v1',RESERVE_KEY='laqp-football-top-reserve-v1',PAGE=20;
+let catalog,known=new Map(),top=initial(),reserve=[],history=[],api=null,identity='',receipt=false,busy=false,blocked=false,rows=[],scoring=POINTS,communityLimit=PAGE,toastTimer,panel=null;
 
 function notify(text){const t=$('#fr-status');t.textContent=text;t.classList.add('lr-show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('lr-show'),5000);}
 function store(){
@@ -24,12 +25,14 @@ const points=i=>(scoring[top.mode]||POINTS[top.mode])[i];
 
 /* ---------- Views ---------- */
 function selectView(){
- const name=['#community','#tier-list'].includes(location.hash)?location.hash:'#top';
+ // Dos apartados: el ranking de la comunidad (sin hash o #community) y «Armá tu Top» (#top). La Tier List vive en /games/tier-list/.
+ if(location.hash==='#tier-list'){location.replace('/games/tier-list/#juegos');return;}
+ const name=location.hash==='#top'?'#top':'#community';
  for(const panel of document.querySelectorAll('[data-ranking-panel]'))panel.hidden='#'+panel.id!==name;
  for(const a of document.querySelectorAll('.fr-tabs a')){if(a.hash===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
  document.body.dataset.rankingView=name.slice(1);
  $('#fr-status').classList.remove('lr-show');
- if(name==='#community')loadResults();
+ if(name==='#community'&&!rows.length)loadResults();
 }
 window.addEventListener('hashchange',selectView);
 
@@ -60,6 +63,14 @@ function chooseFor(index,startGame){
  });
 }
 let pendingFocus=null;
+// Desde el catálogo: al primer puesto libre. Si ya está en el Top o no queda lugar, avisa.
+function addFromCatalog(game){
+ const at=gameAt(game.id),next=slots(top).indexOf(null);
+ if(at>=0){chooseFor(at,game);return;}
+ if(next<0){notify('Tu Top ya está completo. Tocá la portada de un puesto para cambiarla.');return;}
+ const list=versions(game);if(list.length>1){chooseFor(next,game);return;}
+ const s=slots(top);s[next]=list[0].id;top.choices=s;store();render();if(filledCount()===top.mode)maybePromptVote();
+}
 function move(from,to,focus=true){
  const s=slots(top);if(to<0||to>=s.length||from===to)return;reorder(s,from,to);top.choices=s;store();render();
  if(focus)$('#top-order').children[to]?.querySelector('.lr-handle,.lr-slot-add')?.focus();
@@ -110,36 +121,36 @@ function renderTop(){
  for(const b of document.querySelectorAll('.lr-mode button'))b.setAttribute('aria-checked',String(Number(b.dataset.mode)===top.mode));
  if(document.activeElement!==$('#top-title'))$('#top-title').value=top.title;
  $('#top-progress span').textContent=filled+' de '+top.mode+(filled===top.mode?' · ¡completo!':'');
- $('#top-progress b').style.width=(filled/top.mode*100)+'%';
- $('#top-order').classList.toggle('lr-ten',top.mode===10);
+  $('#top-order').classList.toggle('lr-ten',top.mode===10);
  $('#top-order').replaceChildren(...s.map((id,i)=>id?filledSlot(id,i):emptySlot(i)));
  renderVote(filled);renderBar(filled);
  $('#save-top').disabled=!filled;$('#top-png').disabled=!filled;
 }
-function render(){renderTop();}
+function render(){renderTop();renderMine();panel?.refresh();}
+function renderMine(){$('#mine-covers').replaceChildren(...slots(top).slice(0,5).map((id,i)=>{const li=node('li');const v=id&&known.get(id);if(v)li.append(image(v.game,60));else li.textContent=i+1;return li;}));}
 function renderVote(filled){
  const complete=filled===top.mode,rule=$('#vote-rule');
  let text;
  if(!api)text='La votación global todavía no está habilitada. Mientras tanto, armá, guardá y descargá tu Top.';
- else if(receipt)text='¡Tu voto ya está en el ranking! Los Tops que armes ahora quedan como personales.';
+ else if(receipt)text='¡Tu voto ya está en el Top Global! Los Tops que armes ahora quedan como personales.';
  else if(!identity)text='Este navegador no permite guardar el identificador anónimo, así que no puede votar. Igual podés armar y descargar tu Top.';
  else if(busy)text='Enviando tu voto…';
  else if(!complete)text='Completá los '+top.mode+' puestos para votar. Te '+(top.mode-filled===1?'falta 1':'faltan '+(top.mode-filled))+'.';
- else if(!rule.checked)text='Tu Top está completo. Confirmá la regla y votá.';
- else text='Todo listo: tu Top '+top.mode+' va a sumar puntos al ranking.';
+ else if(!rule.checked)text='¡Top completo! Ya podés votar.';
+ else text='Todo listo: tu Top '+top.mode+' va a sumar puntos al Top Global.';
  $('#vote-state').textContent=text;
- $('#vote-card').classList.toggle('lr-voted',receipt);$('#vote-card').classList.toggle('lr-ready',!!api&&!!identity&&!receipt&&complete);
- rule.closest('label').hidden=!api||receipt||!identity;
- const vote=$('#vote-top');vote.hidden=!api;
+ $('#vote-card').classList.toggle('lr-ready',!!api&&!!identity&&!receipt&&complete);
+ rule.closest('label').hidden=!api||receipt||!identity||!complete;
+ const vote=$('#vote-top');vote.hidden=!api||receipt;
  vote.disabled=busy||!api||!identity||receipt||!complete;
- vote.textContent=receipt?'Tu primer voto ya fue contado ✓':busy?'Enviando…':'Aportar mi primer Top al ranking';
+ vote.textContent=receipt?'Tu primer voto ya fue contado ✓':busy?'Enviando…':'Votar con este Top';
 }
 function renderBar(filled){
  const next=slots(top).indexOf(null),action=$('#top-bar-action');
  $('#top-bar-progress').textContent=filled+' de '+top.mode;
  if(next>=0){action.textContent='＋ Puesto '+(next+1);action.onclick=()=>chooseFor(next);}
  else if(api&&identity&&!receipt){action.textContent='Votar ↓';action.onclick=()=>{$('#vote-card').scrollIntoView({behavior:'smooth',block:'center'});$('#vote-rule').focus({preventScroll:true});};}
- else{action.textContent='⤓ Descargar imagen';action.onclick=()=>$('#top-png').click();}
+ else{action.textContent='Descargar imagen';action.onclick=()=>$('#top-png').click();}
 }
 function setMode(mode){
  if(mode===top.mode)return;
@@ -154,19 +165,25 @@ function renderHistory(){options($('#saved-tops'),history.map((h,i)=>(i+1)+'. '+
 function markReceipt(){receipt=true;try{localStorage.setItem(RECEIPT_KEY,'counted');}catch{}render();}
 
 /* ---------- Community ranking ---------- */
-function skeleton(){$('#community-podium').replaceChildren();$('#community-list').replaceChildren(...Array.from({length:6},()=>{const li=node('li','lr-skeleton');li.setAttribute('aria-hidden','true');return li;}));$('#community-more').hidden=true;}
+function renderSagas(){
+ for(const list of document.querySelectorAll('[data-saga]')){
+  const found=rows.filter(r=>r.series===list.dataset.saga).slice(0,8);if(!found.length)continue;
+  list.replaceChildren(...found.map((r,i)=>{const li=node('li'),game=catalog?.gameById.get(r.game_id);li.append(node('b',null,i+1),game?image(game,36):node('span','lr-noimg'),node('span',null,r.title),node('small',null,game?year(game):''));return li;}));
+ }
+}
+function skeleton(){if($('.rk-static'))return;$('#community-podium').replaceChildren();$('#community-list').replaceChildren(...Array.from({length:6},()=>{const li=node('li','lr-skeleton');li.setAttribute('aria-hidden','true');return li;}));$('#community-more').hidden=true;}
 async function loadResults(){
- if(!api){$('#community-status').textContent='El ranking global todavía no está habilitado. Acá no se muestran votos simulados.';$('#community-podium').replaceChildren();$('#community-list').replaceChildren(emptyState('Cuando se habilite la votación, acá vas a ver los juegos más votados.'));$('#community-more').hidden=true;return;}
- $('#community-status').textContent='Consultando el ranking…';skeleton();$('#refresh-ranking').disabled=true;
+ if(!api){$('#community-status').textContent='El Top Global todavía no está habilitado. Acá no se muestran votos simulados.';$('#community-podium').replaceChildren();$('#community-list').replaceChildren(emptyState('Cuando se habilite la votación, acá vas a ver los juegos más votados.'));$('#community-more').hidden=true;return;}
+ $('#community-status').textContent='';skeleton();
  try{
   const data=await api('results');rows=gameRows(data,known);scoring=data.scoring||POINTS;
-  $('#community-status').textContent=(data.environment==='local'?'PRUEBA LOCAL AISLADA · ':'Ranking histórico mundial · ')+(data.ballots===1?'1 votación válida':data.ballots+' votaciones válidas');
+  $('#community-status').textContent=(data.environment==='local'?'PRUEBA LOCAL AISLADA · ':'')+(data.ballots===1?'1 votación válida':data.ballots+' votaciones válidas');
   $('#points-info').textContent='Top 5: '+scoring[5].join(', ')+' puntos · Top 10: '+scoring[10].join(', ')+' puntos.';
-  communityLimit=PAGE;renderResults();render();
- }catch(e){rows=[];$('#community-podium').replaceChildren();$('#community-list').replaceChildren();$('#community-more').hidden=true;$('#community-status').textContent=e.message;}
- finally{$('#refresh-ranking').disabled=false;}
+  communityLimit=PAGE;$('#community-list').classList.remove('rk-static');$('#community-filters').hidden=!rows.length;renderResults();renderSagas();render();
+ }catch(e){rows=[];$('#community-status').textContent=e.message;}
+ 
 }
-function emptyState(text,cta){const li=node('li','fr-empty lr-empty',text);if(cta){const a=node('a','lr-cta','Crear mi Top');a.href='#top';li.append(a);}return li;}
+function emptyState(text,cta){const li=node('li','lr-empty',text);if(cta){const a=node('a','clas-cta','Armar mi Top');a.href='#top';li.append(a);}return li;}
 const PLATFORM_NAMES={PS1:'PlayStation',PS2:'PlayStation 2',PS3:'PlayStation 3',PS4:'PlayStation 4',PS5:'PlayStation 5'};
 const platformName=p=>PLATFORM_NAMES[p]||p;
 const plural=(n,w)=>n.toLocaleString('es')+' '+w+(n===1?'':'s');
@@ -199,7 +216,7 @@ function renderResults(){
   const row=node('li','fr-standing'),game=catalog?.gameById.get(r.game_id),v=shown(r);row.dataset.game=r.game_id;
   const head=button('',null,null,'lr-standing-head');head.setAttribute('aria-expanded','false');
   head.append(node('b','fr-position-number',platform?i+1:r.position),game?image(game,48):node('span','lr-noimg'));
-  const info=node('div','fr-standing-info');info.append(node('h3',null,r.title),node('p',null,summary(r)+(r.series&&r.series!=='Independientes'?' · '+r.series:'')));
+  const info=node('div','fr-standing-info');info.append(node('h3',null,r.title),node('p',null,summary(r)));
   const score=node('div','lr-score');score.append(node('strong','fr-score',v.points.toLocaleString('es')+' pts'+v.label),node('span','fr-voters',plural(v.voters,'votante')));
   head.append(info,score,node('span','lr-chevron','▾'));
   const box=breakdown(r);box.hidden=true;
@@ -232,12 +249,12 @@ function maybePromptVote(){
  if(!api||!identity||receipt||busy||promptDismissed()||filledCount()!==top.mode)return false;
  const s=slots(top),d=$('#vote-prompt');
  $('#vote-prompt-eyebrow').textContent='¡Tu Top '+top.mode+' está completo!';
- $('#vote-prompt-text').textContent='Sumalo al ranking histórico de la comunidad: '+known.get(s[0]).game.title+' recibe '+points(0)+' puntos y el resto según su puesto. Es anónimo y no necesitás cuenta.';
+ $('#vote-prompt-text').textContent='Sumalo al Top Global de la comunidad: '+known.get(s[0]).game.title+' recibe '+points(0)+' puntos y el resto según su puesto. Es anónimo y no necesitás cuenta.';
  $('#vote-prompt-list').replaceChildren(...s.map((id,i)=>{const v=known.get(id),li=node('li');li.append(node('b',null,i+1),image(v.game,54));li.title=v.game.title+' · '+v.platform;return li;}));
  d.showModal();$('#vote-prompt-yes').focus();return true;
 }
 $('#vote-prompt-yes').onclick=async()=>{$('#vote-prompt').close();await submitVote(true);};
-$('#vote-prompt-no').onclick=()=>{$('#vote-prompt').close();try{sessionStorage.setItem(PROMPT_KEY,'1');}catch{}notify('Cuando quieras, lo sumás desde «Sumá tu Top al ranking».');};
+$('#vote-prompt-no').onclick=()=>{$('#vote-prompt').close();try{sessionStorage.setItem(PROMPT_KEY,'1');}catch{}notify('Cuando quieras, lo sumás desde «Votar con este Top».');};
 $('#vote-prompt').addEventListener('cancel',()=>{try{sessionStorage.setItem(PROMPT_KEY,'1');}catch{}});
 $('#vote-rule').onchange=()=>render();
 for(const b of document.querySelectorAll('.lr-mode button'))b.onclick=()=>setMode(Number(b.dataset.mode));
@@ -246,7 +263,6 @@ $('#top-title').oninput=e=>{top.title=e.target.value;store();};
 $('#top-title').onkeydown=e=>{if(e.key==='Enter')e.target.blur();};
 for(const id of ['community-search','community-series','community-platform'])$('#'+id).addEventListener(id==='community-search'?'input':'change',()=>{communityLimit=PAGE;renderResults();});
 $('#community-more').onclick=()=>{communityLimit+=PAGE;renderResults();};
-$('#refresh-ranking').onclick=loadResults;
 $('#save-top').onclick=()=>{try{const copy=validateTop({...top,choices:compact(top.choices)},known);const next=[...history,copy].slice(-50);localStorage.setItem(HISTORY_KEY,JSON.stringify(next));history=next;renderHistory();notify('Guardado en «Mis Tops». Guardar copias no suma votos.');}catch(e){notify('No se pudo guardar la copia: '+e.message);}};
 $('#saved-tops').onchange=e=>{if(!e.target.value)return;const index=Number(e.target.value.split('.')[0])-1;if(filledCount()&&!confirm('¿Abrir este Top guardado en lugar del actual?')){e.target.value='';return;}top=structuredClone(history[index]);reserve=[];blocked=false;store();render();notify('Abriste «'+top.title+'».');};
 $('#top-png').onclick=async()=>{const b=$('#top-png');b.disabled=true;try{download(await poster(),'laqp-top-'+top.mode+'.png');notify('Imagen descargada.');}catch(e){notify(e.message);}finally{b.disabled=!filledCount();}};
@@ -256,26 +272,26 @@ window.addEventListener('storage',e=>{if(e.key===RECEIPT_KEY&&e.newValue==='coun
 async function poster(){
  const s=slots(top),W=1080,rowH=top.mode===10?118:150,head=230,H=head+s.length*rowH+70;
  const canvas=node('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
- const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#0b1a20');bg.addColorStop(1,'#07100f');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- ctx.strokeStyle='rgba(33,212,194,.08)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(W-40,120,190,0,Math.PI*2);ctx.stroke();ctx.strokeRect(-10,H-260,260,270);
+ const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#171717');bg.addColorStop(1,'#07100f');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(48, 223, 196,.08)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(W-40,120,190,0,Math.PI*2);ctx.stroke();ctx.strokeRect(-10,H-260,260,270);
  const font=(w,size)=>w+' '+size+'px Bahnschrift, "Segoe UI", Arial, sans-serif';
- ctx.fillStyle='#21d4c2';ctx.font=font(700,24);ctx.fillText('LAqP RANKINGS · MI TOP '+top.mode,56,78);
- ctx.fillStyle='#fff';ctx.font=font(800,52);ctx.fillText(top.title.slice(0,34)||'Mi Top de fútbol',56,146);
- ctx.fillStyle='#9fb5bd';ctx.font=font(400,22);ctx.fillText('Mi selección personal de videojuegos de fútbol',56,186);
+ ctx.fillStyle='#30dfc4';ctx.font=font(700,24);ctx.fillText((window.laqpT||String)('LAqP RANKINGS · MI TOP '+top.mode),56,78);
+ ctx.fillStyle='#fff';ctx.font=font(800,52);ctx.fillText(top.title.slice(0,34)||(window.laqpT||String)('Mi Top de fútbol'),56,146);
+ ctx.fillStyle='#b1b1b1';ctx.font=font(400,22);ctx.fillText((window.laqpT||String)('Mi selección personal de videojuegos de fútbol'),56,186);
  const imgs=await Promise.all(s.map(id=>{if(!id)return null;const img=new Image();img.src=cover(known.get(id).game);return img.decode().then(()=>img,()=>null);}));
  const medal=['#f5c451','#d5dde2','#d9935a'];
  s.forEach((id,i)=>{
   const y=head+i*rowH,h=rowH-14;
   ctx.fillStyle=i<3?'rgba(255,255,255,.06)':'rgba(255,255,255,.035)';ctx.beginPath();ctx.roundRect(40,y,W-80,h,14);ctx.fill();
-  ctx.fillStyle=medal[i]||'#21d4c2';ctx.font=font(800,h>110?64:50);ctx.textAlign='center';ctx.fillText(String(i+1),110,y+h/2+(h>110?22:17));ctx.textAlign='left';
+  ctx.fillStyle=medal[i]||'#30dfc4';ctx.font=font(800,h>110?64:50);ctx.textAlign='center';ctx.fillText(String(i+1),110,y+h/2+(h>110?22:17));ctx.textAlign='left';
   const ch=h-20,cw=ch*.75;
-  if(!id){ctx.strokeStyle='#33505a';ctx.setLineDash([6,6]);ctx.strokeRect(175,y+10,cw,ch);ctx.setLineDash([]);ctx.fillStyle='#5f7a84';ctx.font=font(400,26);ctx.fillText('—',175+cw+30,y+h/2+9);return;}
+  if(!id){ctx.strokeStyle='#4b4b4b';ctx.setLineDash([6,6]);ctx.strokeRect(175,y+10,cw,ch);ctx.setLineDash([]);ctx.fillStyle='#757575';ctx.font=font(400,26);ctx.fillText('—',175+cw+30,y+h/2+9);return;}
   const v=known.get(id);if(imgs[i])ctx.drawImage(imgs[i],175,y+10,cw,ch);
   const x=175+cw+30;ctx.fillStyle='#fff';ctx.font=font(700,h>110?32:27);
   let title=v.game.title;while(ctx.measureText(title).width>W-x-70&&title.length>4)title=title.slice(0,-2);if(title!==v.game.title)title=title.trimEnd()+'…';
   ctx.fillText(title,x,y+h/2-4);ctx.fillStyle='#8fd9cc';ctx.font=font(400,22);ctx.fillText([v.platform,year(v.game)].filter(Boolean).join(' · '),x,y+h/2+30);
  });
- ctx.fillStyle='#6f8790';ctx.font=font(400,20);ctx.fillText('Armá el tuyo en laqp.website/tier-list.html',56,H-30);
+ ctx.fillStyle='#838383';ctx.font=font(400,20);ctx.fillText((window.laqpT||String)('Armá el tuyo en laqp.website/games/football-games-ranking/'),56,H-30);
  const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)throw Error('El navegador no pudo crear la imagen.');return blob;
 }
 
@@ -295,9 +311,10 @@ try{
  options($('#community-platform'),[...new Set(catalog.games.flatMap(g=>g.platforms))].sort((a,b)=>a.localeCompare(b,'es')),'Todas las plataformas');
  api=createApi(config);
  if(api){try{identity=await (navigator.locks?navigator.locks.request('laqp-football-identity',()=>voterId(localStorage)):Promise.resolve(voterId(localStorage)));}catch{notify('El navegador no permite conservar el identificador. Podés crear Tops personales, pero no votar.');}}
- const state=$('#backend-state');state.textContent=api?(config.localTest?'PRUEBAS LOCALES · los votos no salen de esta computadora':'Votación anónima · sin cuenta'):'Ranking global pendiente de habilitar · podés crear y guardar Tops personales';state.dataset.state=api?(config.localTest?'local':'live'):'pending';
+ const state=$('#backend-state');state.textContent=api?(config.localTest?'PRUEBAS LOCALES · los votos no salen de esta computadora':''):'Top Global pendiente de habilitar · podés crear y guardar Tops personales';state.dataset.state=api?(config.localTest?'local':'live'):'pending';
+ panel=mountCatalog($('#fr-catalog'),{catalog,mark:g=>{const at=gameAt(g.id);return at<0?null:{text:String(at+1)};},onPick:addFromCatalog});
  renderHistory();render();selectView();
- if(api){if(identity){try{const status=await api('status',{voterId:identity});if(status.alreadyVoted)markReceipt();}catch(e){notify(e.message);}}if(location.hash!=='#community')await loadResults();}
+ if(api){if(identity){try{const status=await api('status',{voterId:identity});if(status.alreadyVoted)markReceipt();}catch(e){notify(e.message);}}}
 }catch(e){
- $('#top-order').replaceChildren(node('li','fr-empty lr-empty',e.message));$('#vote-top').disabled=true;notify(e.message);
+ $('#top-order').replaceChildren(node('li','lr-empty',e.message));$('#vote-top').disabled=true;notify(e.message);
 }

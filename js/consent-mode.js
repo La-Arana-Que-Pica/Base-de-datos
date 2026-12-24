@@ -6,6 +6,8 @@
   const key = 'laqp_cookie_consent_v1';
   const disableKey = 'ga-disable-' + id;
   const production = location.protocol === 'https:' && ['laqp.website', 'www.laqp.website'].includes(location.hostname);
+  const draftFullscreenFrame = location.pathname.startsWith('/draft/')
+    && window.frameElement?.hasAttribute('data-draft-fullscreen-frame');
   const adsDenied = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
   let started = false;
   let lastPage = '';
@@ -23,14 +25,16 @@
 
   function pageLocation() {
     const url = new URL(location.pathname, location.origin);
+    if (url.pathname === '/index.html') url.pathname = '/';
     const query = new URLSearchParams(location.search);
     const view = query.get('view');
-    if (url.pathname === '/database.html' && ['home', 'leagueTeams', 'search', 'favorites'].includes(view)) {
+    if ((url.pathname === '/spider-patch-db/' || /^\/(?:(?:en|pt|it|ar)\/)?spider-patch-db\/$/.test(url.pathname)) && ['home', 'leagueTeams', 'search', 'favorites'].includes(view)) {
       url.searchParams.set('view', view);
       const league = query.get('leagueId');
       if (view === 'leagueTeams' && /^\d{1,8}$/.test(league || '')) url.searchParams.set('leagueId', league);
     }
-    if (url.pathname === '/tier-list.html' && ['#community', '#tier-list'].includes(location.hash)) url.hash = location.hash;
+    if (url.pathname === '/games/football-games-ranking/' && location.hash === '#community') url.hash = location.hash;
+    if (url.pathname === '/games/tier-list/' && ['#juegos', '#jugadores'].includes(location.hash)) url.hash = location.hash;
     if (url.pathname.startsWith('/draft/')) {
       const mode = query.get('modo');
       if (mode && /^[a-z-]{1,32}$/.test(mode)) url.searchParams.set('modo', mode);
@@ -45,19 +49,24 @@
     if (!referrer && document.referrer) {
       try {
         const previous = new URL(document.referrer);
-        referrer = previous.origin === location.origin ? previous.origin + previous.pathname : previous.origin;
+        const path = previous.pathname === '/index.html' ? '/' : previous.pathname;
+        referrer = previous.origin === location.origin ? previous.origin + path : previous.origin;
       } catch {}
     }
     const query = new URLSearchParams(location.search);
     for (const field of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content']) {
       const value = query.get(field);
-      if (value && /^[\p{L}\p{N} ._+~-]{1,100}$/u.test(value)) url.searchParams.set(field, value);
+      if (value && /^[\p{L}\p{M}\p{N} ._+~/-]{1,100}$/u.test(value)) url.searchParams.set(field, value);
     }
-    return { page, context: { page_location: url.href, page_referrer: referrer, page_title: document.title } };
+    const title = /^\/profile\/(?:index\.html)?$/.test(url.pathname) ? 'Perfil de usuario | LAqP.website' : document.title;
+    return { page, context: { page_location: url.href, page_referrer: referrer, page_title: title } };
   }
 
   function pageView() {
     if (!started || choice !== 'accept') return;
+    // These legacy hashes forward to a different document.
+    if (location.pathname === '/games/tier-list/' && ['#top', '#community'].includes(location.hash)) return;
+    if (location.pathname === '/games/football-games-ranking/' && location.hash === '#tier-list') return;
     const { page, context } = pageContext();
     if (page === lastPage) return;
     lastPage = page;
@@ -76,11 +85,10 @@
   }
 
   function update() {
-    if (!production) return;
+    if (!production || draftFullscreenFrame) return;
     window[disableKey] = choice !== 'accept';
     if (choice !== 'accept') {
       if (started) window.gtag('consent', 'update', { analytics_storage: 'denied', ...adsDenied });
-      lastPage = '';
       return;
     }
     if (!started) {
@@ -126,7 +134,7 @@
         <p>LAqP usa almacenamiento técnico para recordar preferencias. Podés aceptar o rechazar la medición de visitas con Google Analytics.</p>
       </div>
       <div class="cookie-consent-actions">
-        <a href="/cookies.html">Ver detalles</a>
+        <a href="/legal/cookies/">Ver detalles</a>
         <button type="button" class="secondary" data-cookie-choice="reject">Rechazar</button>
         <button type="button" data-cookie-choice="accept">Aceptar</button>
       </div>`;
@@ -163,18 +171,35 @@
   }
 
   window.LAQPAnalytics = { event, download, pageView };
+  function refreshBanner() {
+    if (!production) return;
+    if (choice) document.querySelector('.cookie-consent')?.remove();
+    else renderConsent();
+  }
   window.addEventListener('storage', ({ key: changed }) => {
     if (changed !== key && changed !== null) return;
     const next = readChoice();
     if (next === choice) return;
     choice = next;
     update();
+    refreshBanner();
   });
-  window.addEventListener('popstate', pageView);
+  window.addEventListener('pageshow', ({ persisted }) => {
+    if (!persisted) return;
+    choice = readChoice();
+    lastPage = '';
+    update();
+    refreshBanner();
+  });
+  window.addEventListener('popstate', () => {
+    // Draft reports navigation after the requested screen has rendered.
+    if (!location.pathname.startsWith('/draft/')) pageView();
+  });
   window.addEventListener('hashchange', pageView);
   document.addEventListener('click', trackLink);
   document.addEventListener('auxclick', trackLink);
   function ready() {
+    if (document.documentElement?.dataset.analyticsRedirect === 'true') return;
     update();
     if (!choice && production) renderConsent();
     document.querySelector('[data-manage-analytics]')?.addEventListener('click', () => {

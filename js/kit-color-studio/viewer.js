@@ -127,7 +127,7 @@ export class Viewer {
     if (top < 4) top = Math.min(this.h - size - 40, y + 48);
     L.style.transform = `translate(${left}px, ${top}px)`;
     g.imageSmoothingEnabled = false;
-    g.fillStyle = '#0b1418'; g.fillRect(0, 0, size, size);
+    g.fillStyle = '#121212'; g.fillRect(0, 0, size, size);
     g.drawImage(this.image.bitmap, px - half, py - half, LOUPE_PX, LOUPE_PX, 0, 0, size, size);
     g.lineWidth = 2; g.strokeStyle = '#000'; g.strokeRect(half * cell - 1, half * cell - 1, cell + 2, cell + 2);
     g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.strokeRect(half * cell + 0.75, half * cell + 0.75, cell - 1.5, cell - 1.5);

@@ -1,0 +1,186 @@
+[
+[
+"Calculadora de medias PES 2018 por posición | LAqP",
+"PES 2018 Rating Calculator by Position | LAqP",
+"Calculadora de overall PES 2018 por posição | LAqP",
+"Calcolatore overall PES 2018 per posizione | LAqP",
+"حاسبة تقييم لاعبي PES 2018 حسب المركز | LAqP"
+],
+[
+"Calculá la media de un jugador de PES 2018 en las 13 posiciones. Editá los 23 atributos o copiá los de un jugador real y mirá cómo cambia.",
+"Calculate a PES 2018 player's overall rating in all 13 positions. Edit the 23 abilities or copy a real player's stats and see how it changes.",
+"Calcule o overall de um jogador de PES 2018 nas 13 posições. Edite os 23 atributos ou copie os de um jogador real e veja como ele muda.",
+"Calcola l’overall di un giocatore di PES 2018 nelle 13 posizioni. Modifica i 23 attributi o copia quelli di un giocatore reale e guarda come cambia.",
+"احسب التقييم العام للاعب PES 2018 في المراكز الـ13. عدّل القدرات الـ23 أو انسخ قدرات لاعب حقيقي وشاهد كيف يتغير."
+],
+[
+"Editá atributos y compará la media de cada posición con la calculadora de PES 2018 de LAqP.",
+"Edit abilities and compare the rating in every position with the LAqP PES 2018 calculator.",
+"Edite atributos e compare o overall de cada posição com a calculadora de PES 2018 da LAqP.",
+"Modifica gli attributi e confronta l’overall in ogni posizione con il calcolatore PES 2018 di LAqP.",
+"عدّل القدرات وقارن التقييم في كل مركز باستخدام حاسبة PES 2018 من LAqP."
+],
+[
+"Saltar a la calculadora",
+"Skip to the calculator",
+"Pular para a calculadora",
+"Vai al calcolatore",
+"انتقل إلى الحاسبة"
+],
+[
+"Herramientas",
+"Tools",
+"Ferramentas",
+"Strumenti",
+"الأدوات"
+],
+[
+"Calculadora de medias PES 2018",
+"PES 2018 rating calculator",
+"Calculadora de overall PES 2018",
+"Calcolatore overall PES 2018",
+"حاسبة تقييمات PES 2018"
+],
+[
+"Editá los atributos y compará la media en cada posición.",
+"Edit the abilities and compare the rating in each position.",
+"Edite os atributos e compare o overall em cada posição.",
+"Modifica gli attributi e confronta l’overall in ogni posizione.",
+"عدّل القدرات وقارن التقييم في كل مركز."
+],
+[
+"Media PES 2018",
+"PES 2018 rating",
+"Overall PES 2018",
+"Overall PES 2018",
+"تقييم PES 2018"
+],
+[
+"Cargando calculadora…",
+"Loading calculator…",
+"Carregando calculadora…",
+"Caricamento calcolatore…",
+"جارٍ تحميل الحاسبة…"
+],
+[
+"Cómo se calculan las medias en PES 2018",
+"How PES 2018 ratings are calculated",
+"Como o overall é calculado no PES 2018",
+"Come si calcola l’overall in PES 2018",
+"كيف تُحسب التقييمات في PES 2018"
+],
+[
+"Activá JavaScript para utilizar la calculadora.",
+"Enable JavaScript to use the calculator.",
+"Ative o JavaScript para usar a calculadora.",
+"Attiva JavaScript per usare il calcolatore.",
+"فعّل JavaScript لاستخدام الحاسبة."
+],
+[
+"Calculá la media de un jugador de PES 2018 en cada posición a partir de sus 23 atributos.",
+"Calculate a PES 2018 player's rating in every position from his 23 abilities.",
+"Calcule o overall de um jogador de PES 2018 em cada posição a partir dos seus 23 atributos.",
+"Calcola l’overall di un giocatore di PES 2018 in ogni posizione a partire dai suoi 23 attributi.",
+"احسب تقييم لاعب PES 2018 في كل مركز انطلاقاً من قدراته الـ23.",
+"js"
+],
+[
+"LAqP · PES 2018"
+],
+[
+"Attacking Prowess"
+],
+[
+"Ball Control"
+],
+[
+"Dribbling"
+],
+[
+"Low Pass"
+],
+[
+"Lofted Pass"
+],
+[
+"Finishing"
+],
+[
+"Place Kicking"
+],
+[
+"Controlled Spin"
+],
+[
+"Header"
+],
+[
+"Defensive Prowess"
+],
+[
+"Ball Winning"
+],
+[
+"Kicking Power"
+],
+[
+"Speed"
+],
+[
+"Explosive Power"
+],
+[
+"Body Control"
+],
+[
+"Physical Contact"
+],
+[
+"Jump"
+],
+[
+"Stamina"
+],
+[
+"Goalkeeping"
+],
+[
+"Catching"
+],
+[
+"Clearing"
+],
+[
+"Reflexes"
+],
+[
+"Coverage"
+],
+[
+"database/All players exported.csv"
+],
+[
+"database/All teams exported.csv"
+],
+[
+"database/All squads exported.csv"
+],
+[
+"database/All leagues exported.csv"
+],
+[
+"Invalid PES stat: {0}"
+],
+[
+"Player {0}"
+],
+[
+"Enter"
+],
+[
+"Escape"
+],
+[
+"{0} | LAqP"
+]
+]

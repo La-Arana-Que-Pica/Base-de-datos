@@ -4,6 +4,7 @@ from datetime import date
 import copy, csv, json, re, os, tempfile, shutil
 from urllib.parse import urlsplit
 from guide_components import COMPONENTS, load_components
+from externo import salidas
 ROOT=Path(__file__).resolve().parents[2]
 KINDS={'paragraph','section','subsection','list','steps','image','gallery','note','tip','warning','code','download','video','component'}
 ARCHIVED='instalar-option-file-pes-2018-2026'
@@ -54,7 +55,7 @@ def migrate(root):
   g=copy.deepcopy(g);g.update({'status':'published','visibility':'archive' if g['id']==ARCHIVED else 'catalog','indexable':g['id']!=ARCHIVED,'locale':'es','author':'Agustín Segade','seo':{},'toc':'auto','blocks':legacy_blocks(g,placements.get(g['id']))})
   g['category']={'Edicion':'Edición'}.get(g.get('category'),g.get('category'))
   g['thumbnail']=g['image'];g['thumbnailPosition']='center'
-  if g['id']=='importar-kits-pes-2018':g['thumbnail']='assets/images/guias/configurar-kits/muestra-kit-final.png'
+  if g['id']=='importar-kits-pes-2018':g['thumbnail']='assets/images/guias/configurar-kits/muestra-kit-final.webp'
   if g['id']=='consejos-crear-caras-pes-2018-editor-interno':g['thumbnail']='assets/images/guias/consejos-caras/imagen-referencia.webp'
   model['guides'].append(g);model['identities'][g['id']]={'slug':g['id'],'aliases':[f'section-{i}' for i in range(1,len(g.get('sections',[]))+1)]}
  return model
@@ -170,7 +171,7 @@ def _validate_guide(g,model,root,strict,ids,routes,errors):
    if public and kind in {'list','steps'} and not any(str(i).strip() for i in b.get('items',[])):bad('La lista está vacía')
    if public and kind=='code' and not b.get('code','').strip():bad('El bloque de código está vacío')
    if public and kind=='gallery' and not b.get('images'):bad('La galería no tiene imágenes')
-   if b.get('href') and not (web_url(b['href']) or b['href'].startswith(('/guia/','/option-files/','/downloads.html','/calculadora-medias.html'))):bad('Enlace de bloque no autorizado')
+   if b.get('href') and not (web_url(b['href']) or b['href'].startswith(('/guia/','/guides/','/option-files/','/spider-patch/','/tools/pes-2018-rating-calculator/'))):bad('Enlace de bloque no autorizado')
   errors.extend(found)
 
 def load_published(root=ROOT):
@@ -191,11 +192,11 @@ def initialize(root=ROOT):
  if source.exists() or snapshot.exists():raise ValueError('La biblioteca ya está importada; no se sobrescribe el contenido')
  model=validate(migrate(root),root)
  from datetime import datetime,timezone
- backup=root/'Herramientas/Salidas/Guias/respaldos'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
- for name in ['database/guias.json','database/guia-componentes.csv','database/tutoriales.csv','guias.html','sitemap.xml','index.html']:
+ backup=salidas(root)/'Guias/respaldos'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+ for name in ['database/guias.json','database/guia-componentes.csv','database/tutoriales.csv','guides/index.html','sitemap.xml','index.html']:
   p=root/name
   if p.exists():dest=backup/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest)
- for p in root.glob('guia/*/index.html'):
+ for p in root.glob('guides/*/index.html'):
   dest=backup/p.relative_to(root);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest)
  atomic(source,json_text(model));atomic(snapshot,json_text(model));return model
 

@@ -1,0 +1,71 @@
+.quick-match {
+  width: min(100%, 720px);
+  margin: clamp(12px, 5vh, 56px) auto;
+  padding: clamp(12px, 3vw, 28px);
+  border: 1px solid #3a776c;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at top, #20634f, #102729 60%, #101a24);
+  color: #fff;
+  text-align: center;
+}
+.quick-score {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(8px, 3vw, 28px);
+  overflow-wrap: anywhere;
+}
+.quick-score b { font-size: clamp(32px, 11vw, 72px); white-space: nowrap; }
+.quick-match button { min-height: 48px; }
+.quick-classic .candidate-card { touch-action: manipulation; }
+@media (prefers-reduced-motion: no-preference) {
+  .quick-classic .candidate-card.legend-card { animation: quick-rare-glow 420ms ease-out; }
+  @keyframes quick-rare-glow {
+    from { box-shadow: inset 0 0 22px #ffd28a; }
+    to { box-shadow: inset 0 0 0 transparent; }
+  }
+}
+body:has(#app.quick-classic) .mobile-game-hint { display: none; }
+@media (max-width: 600px) {
+  html.draft-mobile .quick-classic .drafting-screen .pick-panel.pick-scene .candidates-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+  html.draft-mobile .quick-classic .drafting-screen .pick-panel.pick-scene .pick-option {
+    height: clamp(142px, 24dvh, 196px);
+  }
+}
+.quick-match header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.quick-match header h1 { margin:0; font-size:clamp(19px,4vw,30px); }
+.quick-match header span { color:#c5ffec; font-variant-numeric:tabular-nums; }
+.quick-match-final { border-color:#c4a461; box-shadow:0 0 24px #ceb16044; }
+.quick-score strong { display:grid; gap:5px; justify-items:center; font-size:clamp(12px,2.7vw,18px); }
+.quick-score img { width:clamp(24px,7vw,48px); height:clamp(24px,7vw,48px); object-fit:contain; }
+.quick-pitch { position:relative; isolation:isolate; min-height:155px; overflow:hidden; border:1px solid #a1e4b8; border-radius:9px; background:repeating-linear-gradient(90deg,#195b40 0 12.5%,#216447 12.5% 25%); }
+.quick-pitch::before,.quick-center,.quick-box { position:absolute; border:1px solid #d9ffe577; }
+.quick-pitch::before { content:''; inset:10px 5%; }
+.quick-center { width:1px; top:10px; bottom:10px; left:50%; }
+.quick-center::after { content:''; position:absolute; width:42px; height:42px; border:1px solid #d9ffe577; border-radius:50%; top:50%; left:50%; translate:-50% -50%; }
+.quick-box { width:14%; height:49%; top:25%; }
+.quick-box.home { left:5%; }
+.quick-box.away { right:5%; }
+.quick-play-marker { position:absolute; width:11px; height:11px; border-radius:50%; top:30%; left:50%; background:#f7fff8; box-shadow:0 0 0 5px #f7fff835; transition:left .25s ease; }
+.quick-pitch[data-attack=user] .quick-play-marker { left:81%; background:#70e8ff; }
+.quick-pitch[data-attack=rival] .quick-play-marker { left:18%; background:#ffcf86; }
+.quick-pitch[data-event=goal] .quick-play-marker { box-shadow:0 0 0 8px #ffe66c7a; }
+.quick-highlight { position:absolute; inset:auto 5% 10px; display:flex; justify-content:center; align-items:center; gap:8px; padding:6px; min-height:48px; background:#071722ee; border-radius:8px; font-size:clamp(12px,2.8vw,16px); }
+.quick-pitch[data-event=goal] .quick-highlight { box-shadow:inset 0 0 0 1px #ffe6a2; color:#fff0aa; }
+.quick-highlight img { object-fit:contain; width:37px; height:37px; }
+.quick-highlight img[hidden] { display:none; }
+.quick-live-stat { display:grid; grid-template-columns:1fr 2fr 1fr; gap:6px; margin-top:6px; font-size:.8rem; color:#cce5db; font-variant-numeric:tabular-nums; }
+.quick-live-stat b:first-child { color:#70e8ff; }
+.quick-live-stat b:last-child { color:#ffcf86; }
+.quick-timeline { min-block-size:4.7em; list-style:none; text-align:left; padding:0; margin:10px 0; color:#d2e8df; font-size:.86rem; }
+.quick-timeline li { padding:2px 4px; }
+.quick-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+body:has(#app.quick-classic) .cup-eliminated { opacity:.68; }
+html[data-motion=reduced] .quick-play-marker { transition:none; }
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion=reduced]) .quick-classic .pick-option[data-turn=in] :is(.quality-future,.quality-moment,.quality-icon) { animation:quick-special-reveal 360ms ease-out; }
+  @keyframes quick-special-reveal { from { filter:brightness(1.75); } to { filter:brightness(1); } }
+}

@@ -1,12 +1,21 @@
 """Variantes WebP de guías. Conserva los originales; requiere Pillow."""
 from pathlib import Path
 import json
+import sys
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-guides = json.loads((ROOT / 'database/guias.json').read_text(encoding='utf-8-sig'))
-sources = {g['image'] for g in guides}
-sources.update(s['figure']['image'] for g in guides for s in g['sections'] if s.get('figure', {}).get('image'))
+sys.path.insert(0, str(ROOT / 'Herramientas/Generadores'))
+from guide_content import load_published, walk
+
+# Portadas e imágenes de las guías publicadas y archivadas. Claves del manifiesto sin barra inicial.
+model = load_published(ROOT)
+sources = set()
+for g in model['guides'] + model['legacy']['guides']:
+    sources.update(filter(None, (g.get('image'), g.get('thumbnail'))))
+    sources.update(b['src'] for b in walk(g.get('blocks', [])) if b.get('type') == 'image')
+    sources.update(s['figure']['image'] for s in g.get('sections', []) if (s.get('figure') or {}).get('image'))
+sources = {s.lstrip('/') for s in sources if not s.lower().endswith('.webp')}
 output = ROOT / 'assets/images/guias/optimized'
 output.mkdir(parents=True, exist_ok=True)
 manifest = {}

@@ -1,0 +1,42 @@
+{
+  "readme": "Sprites generados de hojas de referencia, con fondo RGBA, sin sombras agregadas; los sprites no sustituyen validación visual de las articulaciones y tiempos.",
+  "canvas_pateador": [
+    950,
+    950
+  ],
+  "canvas_arquero": [
+    700,
+    770
+  ],
+  "sheets": {
+    "Pateador": "Pateador_hoja_transparente.png",
+    "Arquero": "Arquero_hoja_transparente.png"
+  },
+  "poses": {
+    "Pateador": [
+      "01_festejo_transicion",
+      "02_lamento_mano_nuca",
+      "03_flexion_saltito",
+      "04_carrera_apoyo_izquierdo",
+      "05_carrera_vuelo_1",
+      "06_carrera_apoyo_derecho",
+      "07_carrera_vuelo_2",
+      "08_apoyo_previo",
+      "09_remate_contacto",
+      "10_finalizacion",
+      "11_pierna_bajando"
+    ],
+    "Arquero": [
+      "01_espera_referencia",
+      "02_atajada_central_media",
+      "03_atajada_central_baja",
+      "04_atajada_central_alta",
+      "05_estirada_media_izquierda",
+      "06_estirada_media_derecha",
+      "07_caida_izquierda",
+      "08_caida_derecha",
+      "09_levantandose",
+      "10_preparacion_referencia"
+    ]
+  }
+}

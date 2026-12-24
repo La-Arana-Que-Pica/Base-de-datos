@@ -115,6 +115,22 @@ function teamAvgOvr(players) {
 
 function renderLeaguePage(league, teams) {
   const content = document.getElementById('league-content');
+  const members = new Map();
+  for (const team of teams) {
+    for (const player of team.players) {
+      if (!members.has(player.Id)) members.set(player.Id, {player, team});
+    }
+  }
+  const ranked = [...members.values()].sort((a,b) => Number(b.player.OverallStats)-Number(a.player.OverallStats));
+  function highlights(title, list) {
+    if (!list.length) return '';
+    return `<section class="db-section sp-league-list"><h2>${t(title)}</h2>
+      ${list.slice(0,6).map(({player,team}) => `<a href="${escapeHtml(laqpPlayerUrl(player.Id,team.id,player.Name))}">
+        <img loading="lazy" width="46" height="46" alt="" src="${escapeHtml(LAQPMinifaces.sourceFor(player.Id))}" onerror="this.onerror=null;this.src='img/players/default.webp'">
+        <span><strong>${escapeHtml(player.Name)}</strong><small>${escapeHtml(team.displayName)}</small></span>
+        <span class="db-rating ${dbRatingClass(player.OverallStats)}">${escapeHtml(String(player.OverallStats))}</span>
+      </a>`).join('')}</section>`;
+  }
   const cardsHtml = teams.map(team => {
     const avg = teamAvgOvr(team.players);
     const avgHtml = avg !== null
@@ -135,12 +151,7 @@ function renderLeaguePage(league, teams) {
   const playerCount = teams.reduce((sum, team) => sum + team.players.length, 0);
 
   content.innerHTML = `
-    <div class="breadcrumb-row"><nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="${typeof laqpPageUrl === 'function' ? laqpPageUrl('index.html') : 'index.html'}">${t('common.home')}</a>
-      <a href="${typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html'}">${t('common.database')}</a>
-      <span>${escapeHtml(league.name)}</span>
-    </nav></div>
-    <button class="back-btn" onclick="window.location.href='${typeof laqpDatabaseUrl === 'function' ? laqpDatabaseUrl('leagues') : 'database.html?view=leagues'}'">${t('common.backToLeagues')}</button>
+    <div class="breadcrumb-row"><a class="back-btn spdb-back" href="${typeof laqpDatabaseUrl === 'function' ? laqpDatabaseUrl('leagues') : '/spider-patch-db/?view=leagues'}" data-spdb-back>${t('common.back')}</a></div>
 
     <header class="league-hero db-hero">
       <img width="112" height="112"
@@ -155,6 +166,10 @@ function renderLeaguePage(league, teams) {
     </header>
 
     <section class="db-section league-clubs"><div class="db-section-heading"><h2>${t('common.teams')}</h2><span>${teams.length} ${t('league.clubs')}</span></div><div class="db-club-grid">${cardsHtml}</div></section>
+    <div class="sp-league-highlights">
+      ${highlights('db.featuredPlayers',ranked)}
+      ${highlights('spdb.faces',ranked.filter(({player}) => window.LAQPEditedFaces.isEdited(player)))}
+    </div>
     `;
 
   document.documentElement.classList.add('laqp-hydrated');
@@ -164,7 +179,8 @@ function renderLeaguePage(league, teams) {
     loadingOverlay.classList.remove('js-hydration-loader');
     loadingOverlay.style.display = 'none';
   }
-  document.title = `${league.name} - ${t('common.database')} PES`;
+  // Spider Patch DB ya trae el título SEO localizado desde el generador.
+  if (!(typeof laqpIsSpdbPage === 'function' && laqpIsSpdbPage())) document.title = `${league.name} - ${t('common.database')} PES`;
   const leaguePath = typeof laqpLeagueUrl === 'function' ? laqpLeagueUrl(league.id, league.name) : `/league.html?id=${encodeURIComponent(league.id)}`;
   const leagueUrl = typeof laqpAbsoluteUrl === 'function' ? laqpAbsoluteUrl(leaguePath) : `https://laqp.website${leaguePath}`;
   const canonical = document.querySelector('link[rel="canonical"]');
@@ -195,7 +211,7 @@ function showError(message) {
   const backLink = document.createElement('p');
   backLink.style.marginTop = '16px';
   const anchor = document.createElement('a');
-  anchor.href = typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html';
+  anchor.href = typeof laqpPageUrl === 'function' ? laqpPageUrl('/spider-patch-db/') : '/spider-patch-db/';
   anchor.style.color = 'var(--color-highlight)';
   anchor.textContent = t('common.backToDatabase');
   backLink.appendChild(anchor);
@@ -230,7 +246,7 @@ async function boot() {
 
   const [teamsText, playersText, squadsText, leaguesText] = await Promise.all([
     fetchText('database/All teams exported.csv'),
-    fetchText('database/All players exported.csv'),
+    fetchText('database/spdb/players.csv'),
     fetchText('database/All squads exported.csv'),
     fetchText('database/All leagues exported.csv'),
   ]);

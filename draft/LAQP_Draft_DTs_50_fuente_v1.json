@@ -1,0 +1,1639 @@
+{
+  "source": "LAqP_Draft_DTs_balanceados_v1.xlsx",
+  "version": 1,
+  "status": "Diseño original pendiente de calibración",
+  "coaches": [
+    {
+      "ID": "1",
+      "Entrenador": "Pep Guardiola",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Posesion",
+      "Habilidad pasiva": "Control posicional",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Más ocasiones con Equilibrado mediante elaboración.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "2",
+      "Entrenador": "Mikel Arteta",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Estratega",
+      "Habilidad pasiva": "Estructura organizada",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "-0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Equilibrado, el rival genera menos ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "3",
+      "Entrenador": "Carlo Ancelotti",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "AMB",
+      "Arquetipo": "Motivador",
+      "Habilidad pasiva": "Calma bajo presión",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Cuando pierde",
+      "Efecto": "0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Mejora la creación de ocasiones cuando va perdiendo.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "4",
+      "Entrenador": "Diego Simeone",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "AMB",
+      "Arquetipo": "Defensivo",
+      "Habilidad pasiva": "Cerrojo del Cholo",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Táctica Defensivo",
+      "Efecto": "-0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Defensivo, concede menos ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "5",
+      "Entrenador": "Lionel Scaloni",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "SA",
+      "Arquetipo": "Copero",
+      "Habilidad pasiva": "Control de momentos",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Empate desde el 75'",
+      "Efecto": "-0.07",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Desde el 75', empatando, sostiene mejor la defensa.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "6",
+      "Entrenador": "Hansi Flick",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Presion Alta",
+      "Habilidad pasiva": "Presión intensa",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "0.045",
+      "Riesgo / contrapartida": "Desgaste de energía",
+      "Contrapartida": "0.03",
+      "Duración (min)": "",
+      "Qué hace": "Genera más ocasiones en Ofensivo a costa de energía.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "7",
+      "Entrenador": "Luis Enrique",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Ofensivo",
+      "Habilidad pasiva": "Ataque vertical",
+      "Variable principal": "Conversión de tiros propios",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "0.035",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Mejora ligeramente la efectividad de tiros en Ofensivo.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "8",
+      "Entrenador": "Arne Slot",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Transiciones",
+      "Habilidad pasiva": "Salida al espacio",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Defensivo",
+      "Efecto": "0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Defensivo, los ataques a la contra producen más ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "9",
+      "Entrenador": "Simone Inzaghi",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Transiciones",
+      "Habilidad pasiva": "Progresión por bandas",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Aumenta la creación de ocasiones en Equilibrado.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "10",
+      "Entrenador": "Gian Piero Gasperini",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Gestor Fisico",
+      "Habilidad pasiva": "Duelos intensos",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Todo el partido",
+      "Efecto": "-0.03",
+      "Riesgo / contrapartida": "Desgaste de energía",
+      "Contrapartida": "0.02",
+      "Duración (min)": "",
+      "Qué hace": "Reduce ocasiones rivales, con mayor desgaste.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "11",
+      "Entrenador": "Unai Emery",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Balon Parado",
+      "Habilidad pasiva": "Laboratorio de pelota parada",
+      "Variable principal": "Conversión de faltas/córners",
+      "Condición": "Todo el partido",
+      "Efecto": "0.12",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Eleva la eficacia de faltas y córners; no penales.",
+      "Estado técnico": "REVISAR MOTOR",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "12",
+      "Entrenador": "Luciano Spalletti",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Estratega",
+      "Habilidad pasiva": "Movilidad entre líneas",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Facilita encontrar ocasiones en Equilibrado.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "13",
+      "Entrenador": "Julian Nagelsmann",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Estratega",
+      "Habilidad pasiva": "Adaptabilidad",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Todo el partido",
+      "Efecto": "0.03",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Pequeña mejora constante en la creación de ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "14",
+      "Entrenador": "Didier Deschamps",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Copero",
+      "Habilidad pasiva": "Pragmatismo copero",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Cuando gana",
+      "Efecto": "-0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con ventaja en el marcador, concede menos ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "15",
+      "Entrenador": "Marcelo Bielsa",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "AMB",
+      "Arquetipo": "Presion Alta",
+      "Habilidad pasiva": "Ritmo frenético",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "0.05",
+      "Riesgo / contrapartida": "Desgaste de energía",
+      "Contrapartida": "0.04",
+      "Duración (min)": "",
+      "Qué hace": "Más ocasiones al atacar, pero fatiga mayor.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "16",
+      "Entrenador": "Marcelo Gallardo",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "SA",
+      "Arquetipo": "Revulsivo",
+      "Habilidad pasiva": "Reacción desde el banco",
+      "Variable principal": "Rendimiento temporal del suplente",
+      "Condición": "Suplente entra desde 46'",
+      "Efecto": "0.05",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "30",
+      "Qué hace": "Los ingresados desde el 46' rinden algo más durante 30 minutos.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "17",
+      "Entrenador": "Abel Ferreira",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "AMB",
+      "Arquetipo": "Copero",
+      "Habilidad pasiva": "Proteger la ventaja",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Cuando gana",
+      "Efecto": "-0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con ventaja, el rival genera menos ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "18",
+      "Entrenador": "Gustavo Alfaro",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "AMB",
+      "Arquetipo": "Defensivo",
+      "Habilidad pasiva": "Bloque compacto",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Táctica Defensivo",
+      "Efecto": "-0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Menos ocasiones concedidas en Defensivo.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "19",
+      "Entrenador": "Néstor Lorenzo",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "SA",
+      "Arquetipo": "Revulsivo",
+      "Habilidad pasiva": "Reacción desde el banco",
+      "Variable principal": "Rendimiento temporal del suplente",
+      "Condición": "Suplente entra desde 46'",
+      "Efecto": "0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "30",
+      "Qué hace": "Los ingresados después del descanso rinden más durante 30 minutos.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "20",
+      "Entrenador": "Gabriel Milito",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "SA",
+      "Arquetipo": "Posesion",
+      "Habilidad pasiva": "Salida precisa",
+      "Variable principal": "Conversión de tiros propios",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.034",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Equilibrado, mejora moderadamente la eficacia de los tiros.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "21",
+      "Entrenador": "Renato Gaucho",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "SA",
+      "Arquetipo": "Motivador",
+      "Habilidad pasiva": "Confianza en ataque",
+      "Variable principal": "Conversión de tiros propios",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "0.032",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Leve mejora de efectividad ofensiva al atacar.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "22",
+      "Entrenador": "Eduardo Coudet",
+      "Categoría de fuente": "Sin equipo",
+      "Región propuesta": "AMB",
+      "Arquetipo": "Presion Alta",
+      "Habilidad pasiva": "Presión constante",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "0.04",
+      "Riesgo / contrapartida": "Desgaste de energía",
+      "Contrapartida": "0.03",
+      "Duración (min)": "",
+      "Qué hace": "Crea más ocasiones en Ofensivo y gasta más energía.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "23",
+      "Entrenador": "Fernando Diniz",
+      "Categoría de fuente": "Sin equipo",
+      "Región propuesta": "SA",
+      "Arquetipo": "Posesion",
+      "Habilidad pasiva": "Asociaciones cortas",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Genera ocasiones adicionales sin simular una posesión inexistente.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "24",
+      "Entrenador": "Thiago Motta",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Posesion",
+      "Habilidad pasiva": "Fluidez sin desgaste",
+      "Variable principal": "Desgaste de energía",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "-0.08",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Consume menos energía jugando Equilibrado.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "25",
+      "Entrenador": "Ange Postecoglou",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Ofensivo",
+      "Habilidad pasiva": "Todo al ataque",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "0.05",
+      "Riesgo / contrapartida": "Creación de ocasiones del rival",
+      "Contrapartida": "0.03",
+      "Duración (min)": "",
+      "Qué hace": "Más ataque, pero regala espacios al rival.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "26",
+      "Entrenador": "Kieran McKenna",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Transiciones",
+      "Habilidad pasiva": "Contraataque veloz",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Defensivo",
+      "Efecto": "0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Defensivo, mejora la producción de ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "27",
+      "Entrenador": "Mauricio Pochettino",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Gestor Fisico",
+      "Habilidad pasiva": "Preparación atlética",
+      "Variable principal": "Desgaste de energía",
+      "Condición": "Todo el partido",
+      "Efecto": "-0.075",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Reduce de forma moderada el desgaste.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "28",
+      "Entrenador": "Vincenzo Italiano",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Ofensivo",
+      "Habilidad pasiva": "Asedio ofensivo",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Aumenta las ocasiones en Ofensivo.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "29",
+      "Entrenador": "Ruben Amorim",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Transiciones",
+      "Habilidad pasiva": "Estructura central",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "-0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Equilibrado, concede menos ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "30",
+      "Entrenador": "Sebastian Hoeness",
+      "Categoría de fuente": "Actual",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Posesion",
+      "Habilidad pasiva": "Llegada interior",
+      "Variable principal": "Conversión de tiros propios",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.035",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Equilibrado, mejora la conversión de ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "31",
+      "Entrenador": "Sir Alex Ferguson",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Revulsivo",
+      "Habilidad pasiva": "Fergie Time",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Pierde desde el 75'",
+      "Efecto": "0.08",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Desde el 75', si pierde, genera más ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "32",
+      "Entrenador": "Rinus Michels",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Posesion",
+      "Habilidad pasiva": "Fútbol total",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.042",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Mejora la producción ofensiva desde Equilibrado.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "33",
+      "Entrenador": "Johan Cruyff",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Ofensivo",
+      "Habilidad pasiva": "Escuela ofensiva",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Aumenta las ocasiones en Ofensivo.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "34",
+      "Entrenador": "Arrigo Sacchi",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Defensivo",
+      "Habilidad pasiva": "Bloque sincronizado",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "-0.042",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Reduce las ocasiones rivales con Equilibrado.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "35",
+      "Entrenador": "Tele Santana",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "SA",
+      "Arquetipo": "Ofensivo",
+      "Habilidad pasiva": "Jogo bonito",
+      "Variable principal": "Conversión de tiros propios",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.034",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Mejora ligeramente la efectividad ofensiva con Equilibrado.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "36",
+      "Entrenador": "Carlos Bianchi",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "AMB",
+      "Arquetipo": "Copero",
+      "Habilidad pasiva": "Frialdad copera",
+      "Variable principal": "Conversión de tiros propios",
+      "Condición": "Empate desde el 75'",
+      "Efecto": "0.07",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Desde el 75', empatando, mejora la conversión de tiros.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "37",
+      "Entrenador": "Helenio Herrera",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Defensivo",
+      "Habilidad pasiva": "Catenaccio",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Táctica Defensivo",
+      "Efecto": "-0.05",
+      "Riesgo / contrapartida": "Creación de ocasiones propias",
+      "Contrapartida": "-0.02",
+      "Duración (min)": "",
+      "Qué hace": "Bloquea mejor, pero también produce menos ataque.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "38",
+      "Entrenador": "Marcello Lippi",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Estratega",
+      "Habilidad pasiva": "Equilibrio competitivo",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "-0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Mayor solidez con Equilibrado.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "39",
+      "Entrenador": "Ottmar Hitzfeld",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Copero",
+      "Habilidad pasiva": "Cierre de partido",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Cuando gana",
+      "Efecto": "-0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con ventaja, el rival genera menos ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "40",
+      "Entrenador": "Jose Mourinho",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Transiciones",
+      "Habilidad pasiva": "Golpear al espacio",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Defensivo",
+      "Efecto": "0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Defensivo, genera más ocasiones a la contra.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "41",
+      "Entrenador": "Vicente del Bosque",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Motivador",
+      "Habilidad pasiva": "Templanza",
+      "Variable principal": "Desgaste de energía",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "-0.08",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "En Equilibrado, la plantilla se desgasta menos.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "42",
+      "Entrenador": "Arsene Wenger",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Ofensivo",
+      "Habilidad pasiva": "Toque decisivo",
+      "Variable principal": "Conversión de tiros propios",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.033",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Equilibrado, las jugadas elaboradas terminan con mayor eficacia.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "43",
+      "Entrenador": "Jupp Heynckes",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Gestor Fisico",
+      "Habilidad pasiva": "Intensidad sostenible",
+      "Variable principal": "Desgaste de energía",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "-0.09",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Hace menos agotador sostener el modo Ofensivo.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "44",
+      "Entrenador": "Brian Clough",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Motivador",
+      "Habilidad pasiva": "Partido grande",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Rival ≥4 OVR superior al inicio",
+      "Efecto": "0.06",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Si el rival es al menos 4 puntos más fuerte, crea más ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "45",
+      "Entrenador": "Osvaldo Zubeldia",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "SA",
+      "Arquetipo": "Balon Parado",
+      "Habilidad pasiva": "Pizarra decisiva",
+      "Variable principal": "Conversión de faltas/córners",
+      "Condición": "Todo el partido",
+      "Efecto": "0.12",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Mejora la eficacia de faltas y córners; no penales.",
+      "Estado técnico": "REVISAR MOTOR",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "46",
+      "Entrenador": "Luiz Felipe Scolari",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "AMB",
+      "Arquetipo": "Motivador",
+      "Habilidad pasiva": "Espíritu de remontada",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Cuando pierde",
+      "Efecto": "0.045",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "El equipo crea más ocasiones cuando va perdiendo.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "47",
+      "Entrenador": "Valeriy Lobanovskyi",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Gestor Fisico",
+      "Habilidad pasiva": "Preparación científica",
+      "Variable principal": "Desgaste de energía",
+      "Condición": "Todo el partido",
+      "Efecto": "-0.08",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Reduce el desgaste físico de forma sostenida.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "48",
+      "Entrenador": "Cesar Luis Menotti",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "AMB",
+      "Arquetipo": "Ofensivo",
+      "Habilidad pasiva": "Protagonismo ofensivo",
+      "Variable principal": "Creación de ocasiones propias",
+      "Condición": "Táctica Ofensivo",
+      "Efecto": "0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Potencia ligeramente la creación de ocasiones en Ofensivo.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "49",
+      "Entrenador": "Mario Zagallo",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "SA",
+      "Arquetipo": "Copero",
+      "Habilidad pasiva": "Equilibrio de figuras",
+      "Variable principal": "Conversión de tiros propios",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "0.035",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Mejora la eficacia de tiros con Equilibrado.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    },
+    {
+      "ID": "50",
+      "Entrenador": "Sven-Goran Eriksson",
+      "Categoría de fuente": "Historico",
+      "Región propuesta": "EUR",
+      "Arquetipo": "Estratega",
+      "Habilidad pasiva": "Orden zonal",
+      "Variable principal": "Creación de ocasiones del rival",
+      "Condición": "Táctica Equilibrado",
+      "Efecto": "-0.04",
+      "Riesgo / contrapartida": "—",
+      "Contrapartida": "",
+      "Duración (min)": "",
+      "Qué hace": "Con Equilibrado, concede menos ocasiones.",
+      "Estado técnico": "PROPUESTA",
+      "Datos reales": "PENDIENTE"
+    }
+  ],
+  "guide": [
+    [
+      [
+        "A1",
+        "LAqP DRAFT | ENTRENADORES · BALANCE V1"
+      ],
+      [
+        "B1",
+        ""
+      ],
+      [
+        "C1",
+        ""
+      ],
+      [
+        "D1",
+        ""
+      ],
+      [
+        "E1",
+        ""
+      ],
+      [
+        "F1",
+        ""
+      ]
+    ],
+    [
+      [
+        "A2",
+        ""
+      ],
+      [
+        "B2",
+        ""
+      ],
+      [
+        "C2",
+        ""
+      ],
+      [
+        "D2",
+        ""
+      ],
+      [
+        "E2",
+        ""
+      ],
+      [
+        "F2",
+        ""
+      ]
+    ],
+    [
+      [
+        "A4",
+        "Modelo propuesto, NO integrado ni validado con el motor actual"
+      ],
+      [
+        "B4",
+        ""
+      ],
+      [
+        "C4",
+        ""
+      ],
+      [
+        "D4",
+        ""
+      ],
+      [
+        "E4",
+        ""
+      ],
+      [
+        "F4",
+        ""
+      ]
+    ],
+    [
+      [
+        "A6",
+        "DTs diseñados"
+      ],
+      [
+        "B6",
+        "50"
+      ]
+    ],
+    [
+      [
+        "A7",
+        "Familias mecánicas"
+      ],
+      [
+        "B7",
+        "6"
+      ]
+    ],
+    [
+      [
+        "A8",
+        "Arquetipos originales"
+      ],
+      [
+        "B8",
+        "11"
+      ]
+    ],
+    [
+      [
+        "A9",
+        "DTs con balón parado por verificar"
+      ],
+      [
+        "B9",
+        "2"
+      ]
+    ],
+    [
+      [
+        "A10",
+        "Pasivas por DT"
+      ],
+      [
+        "B10",
+        "1"
+      ]
+    ],
+    [
+      [
+        "A11",
+        "Química otorgada por DT"
+      ],
+      [
+        "B11",
+        "0"
+      ]
+    ],
+    [
+      [
+        "A13",
+        "REGLAS DE BALANCE"
+      ],
+      [
+        "B13",
+        ""
+      ],
+      [
+        "C13",
+        ""
+      ],
+      [
+        "D13",
+        ""
+      ],
+      [
+        "E13",
+        ""
+      ],
+      [
+        "F13",
+        ""
+      ]
+    ],
+    [
+      [
+        "A14",
+        "Efectos relativos"
+      ],
+      [
+        "B14",
+        "Ejemplo: +4% creación multiplica la tasa de ocasiones por 1,04; no añade 4 goles."
+      ]
+    ],
+    [
+      [
+        "A15",
+        "Pasivas típicas"
+      ],
+      [
+        "B15",
+        "Aproximadamente 3–5% mientras se cumpla una condición."
+      ]
+    ],
+    [
+      [
+        "A16",
+        "Efectos finales"
+      ],
+      [
+        "B16",
+        "Hasta +8% solo en tramo corto y bajo marcador específico (Ferguson/Bianchi)."
+      ]
+    ],
+    [
+      [
+        "A17",
+        "Fatiga"
+      ],
+      [
+        "B17",
+        "Reducción del desgaste, no energía gratis; ejemplo −8% sobre consumo por minuto."
+      ]
+    ],
+    [
+      [
+        "A18",
+        "Super Refuerzo"
+      ],
+      [
+        "B18",
+        "Bonificación total DT + habilidad individual Super Refuerzo: máximo +10%."
+      ]
+    ],
+    [
+      [
+        "A19",
+        "Balón parado"
+      ],
+      [
+        "B19",
+        "+12% relativo solo en faltas directas/córners, sin penales; revisar soporte real del motor."
+      ]
+    ],
+    [
+      [
+        "A20",
+        "Históricos"
+      ],
+      [
+        "B20",
+        "Más difíciles de conseguir en el futuro, NO más fuertes por ser históricos."
+      ]
+    ],
+    [
+      [
+        "A21",
+        "Química / calificaciones"
+      ],
+      [
+        "B21",
+        "No alterar química directamente; no subir notas de jugador como efecto primario."
+      ]
+    ],
+    [
+      [
+        "A22",
+        "Compatibilidad"
+      ],
+      [
+        "B22",
+        "Reutilizar creación, conversión, ocasiones concedidas, fatiga y sustituciones."
+      ]
+    ],
+    [
+      [
+        "A23",
+        "Región"
+      ],
+      [
+        "B23",
+        "Región informativa/provisional; no restringir DTs por región hasta decidirlo."
+      ]
+    ],
+    [
+      [
+        "A24",
+        "Rival IA"
+      ],
+      [
+        "B24",
+        "El mismo efecto debe poder aplicarse a equipos de usuario y NPC si luego llevan DT."
+      ]
+    ],
+    [
+      [
+        "A25",
+        "Validación"
+      ],
+      [
+        "B25",
+        "Comparar resultados con/sin DT usando misma seed, XI, táctica y decisiones."
+      ]
+    ]
+  ],
+  "mechanics": [
+    [
+      [
+        "A1",
+        "Clave"
+      ],
+      [
+        "B1",
+        "Variable existente/propuesta"
+      ],
+      [
+        "C1",
+        "Aplicación"
+      ],
+      [
+        "D1",
+        "¿MVP viable?"
+      ],
+      [
+        "E1",
+        "Precaución"
+      ]
+    ],
+    [
+      [
+        "A2",
+        "chance_creation"
+      ],
+      [
+        "B2",
+        "Creación de ocasiones"
+      ],
+      [
+        "C2",
+        "tasa propia × (1 + efecto)"
+      ],
+      [
+        "D2",
+        "Sí"
+      ],
+      [
+        "E2",
+        "Ningún aumento de OVR o química"
+      ]
+    ],
+    [
+      [
+        "A3",
+        "shot_conversion"
+      ],
+      [
+        "B3",
+        "Conversión de remates"
+      ],
+      [
+        "C3",
+        "prob. gol por tiro × (1 + efecto)"
+      ],
+      [
+        "D3",
+        "Sí"
+      ],
+      [
+        "E3",
+        "Sujeto a límites 0–1"
+      ]
+    ],
+    [
+      [
+        "A4",
+        "opponent_chance_creation"
+      ],
+      [
+        "B4",
+        "Ocasiones concedidas"
+      ],
+      [
+        "C4",
+        "tasa de ocasiones rival × (1 + efecto)"
+      ],
+      [
+        "D4",
+        "Sí"
+      ],
+      [
+        "E4",
+        "Valores negativos protegen"
+      ]
+    ],
+    [
+      [
+        "A5",
+        "fatigue_loss"
+      ],
+      [
+        "B5",
+        "Desgaste energético"
+      ],
+      [
+        "C5",
+        "consumo base × (1 + efecto)"
+      ],
+      [
+        "D5",
+        "Sí"
+      ],
+      [
+        "E5",
+        "No modificar el cansancio del arquero sin su lógica"
+      ]
+    ],
+    [
+      [
+        "A6",
+        "substitute_performance"
+      ],
+      [
+        "B6",
+        "Impulso del suplente"
+      ],
+      [
+        "C6",
+        "rend. suplente × (1 + efecto)"
+      ],
+      [
+        "D6",
+        "Sí"
+      ],
+      [
+        "E6",
+        "30 min desde ingreso; Super Refuerzo total ≤10%"
+      ]
+    ],
+    [
+      [
+        "A7",
+        "set_piece_conversion"
+      ],
+      [
+        "B7",
+        "Eficacia a balón parado"
+      ],
+      [
+        "C7",
+        "prob. convertir falta/córner × (1 + efecto)"
+      ],
+      [
+        "D7",
+        "Verificar"
+      ],
+      [
+        "E7",
+        "No afecta penales ni faltas sin tiro/córner"
+      ]
+    ]
+  ],
+  "conditions": [
+    [
+      [
+        "A1",
+        "Código"
+      ],
+      [
+        "B1",
+        "Condición exacta"
+      ],
+      [
+        "C1",
+        "Regla técnica"
+      ]
+    ],
+    [
+      [
+        "A2",
+        "always"
+      ],
+      [
+        "B2",
+        "Siempre que haya un partido"
+      ],
+      [
+        "C2",
+        "Un único efecto; sin duplicarse en cada tick"
+      ]
+    ],
+    [
+      [
+        "A3",
+        "offensive"
+      ],
+      [
+        "B3",
+        "Mientras el usuario eligió Ofensivo"
+      ],
+      [
+        "C3",
+        "Se aplica a cada cálculo de evento relevante"
+      ]
+    ],
+    [
+      [
+        "A4",
+        "balanced"
+      ],
+      [
+        "B4",
+        "Mientras eligió Equilibrado"
+      ],
+      [
+        "C4",
+        "No incluye Defensivo ni Ofensivo"
+      ]
+    ],
+    [
+      [
+        "A5",
+        "defensive"
+      ],
+      [
+        "B5",
+        "Mientras eligió Defensivo"
+      ],
+      [
+        "C5",
+        "La contrapartida, si existe, funciona igual"
+      ]
+    ],
+    [
+      [
+        "A6",
+        "leading"
+      ],
+      [
+        "B6",
+        "El equipo va ganando en el instante evaluado"
+      ],
+      [
+        "C6",
+        "No se aplica si el resultado cambia"
+      ]
+    ],
+    [
+      [
+        "A7",
+        "trailing"
+      ],
+      [
+        "B7",
+        "El equipo va perdiendo en el instante evaluado"
+      ],
+      [
+        "C7",
+        "No se aplica si empata/remonta"
+      ]
+    ],
+    [
+      [
+        "A8",
+        "late_tied"
+      ],
+      [
+        "B8",
+        "Minuto >=75 y marcador empatado"
+      ],
+      [
+        "C8",
+        "También puede afectar al alargue"
+      ]
+    ],
+    [
+      [
+        "A9",
+        "late_trailing"
+      ],
+      [
+        "B9",
+        "Minuto >=75 y va perdiendo"
+      ],
+      [
+        "C9",
+        "También puede afectar al alargue"
+      ]
+    ],
+    [
+      [
+        "A10",
+        "underdog"
+      ],
+      [
+        "B10",
+        "Fuerza base del rival >= propia +4 OVR"
+      ],
+      [
+        "C10",
+        "Comparar antes del pitido, sin química/DT"
+      ]
+    ],
+    [
+      [
+        "A11",
+        "sub_after_45"
+      ],
+      [
+        "B11",
+        "Ingresado desde 46' (no titular)"
+      ],
+      [
+        "C11",
+        "30 minutos de juego desde ingreso"
+      ]
+    ]
+  ],
+  "qa": [
+    [
+      [
+        "A1",
+        "Prioridad"
+      ],
+      [
+        "B1",
+        "Verificación/decisión"
+      ],
+      [
+        "C1",
+        "Detalle"
+      ]
+    ],
+    [
+      [
+        "A2",
+        "ALTA"
+      ],
+      [
+        "B2",
+        "Auditar motor actual"
+      ],
+      [
+        "C2",
+        "Confirmar variables reales y cuándo se evalúan durante el minuto."
+      ]
+    ],
+    [
+      [
+        "A3",
+        "ALTA"
+      ],
+      [
+        "B3",
+        "Revisar datos de equipos de DT"
+      ],
+      [
+        "C3",
+        "Gemini contiene destinos/cargos no verificados o erróneos: no importar como hechos."
+      ]
+    ],
+    [
+      [
+        "A4",
+        "ALTA"
+      ],
+      [
+        "B4",
+        "Comprobar balón parado"
+      ],
+      [
+        "C4",
+        "Habilitar efectos de Emery y Zubeldía solo si existen eventos reales de faltas/córners."
+      ]
+    ],
+    [
+      [
+        "A5",
+        "ALTA"
+      ],
+      [
+        "B5",
+        "Pruebas de equilibrio"
+      ],
+      [
+        "C5",
+        "2.000 seeds pareadas por DT vs neutral, mismo XI/rival/decisiones."
+      ]
+    ],
+    [
+      [
+        "A6",
+        "ALTA"
+      ],
+      [
+        "B6",
+        "Límites de acumulación"
+      ],
+      [
+        "C6",
+        "Evitar doble aplicación por tick y limitar DT+Super Refuerzo a +10%."
+      ]
+    ],
+    [
+      [
+        "A7",
+        "MEDIA"
+      ],
+      [
+        "B7",
+        "Ajustar condiciones raras"
+      ],
+      [
+        "C7",
+        "Fergie/Bianchi/Clough podrían activarse poco: medir frecuencia y utilidad."
+      ]
+    ],
+    [
+      [
+        "A8",
+        "MEDIA"
+      ],
+      [
+        "B8",
+        "Arqueros y resistencia"
+      ],
+      [
+        "C8",
+        "El pasivo de fatiga nunca debe romper el tratamiento específico de GK."
+      ]
+    ],
+    [
+      [
+        "A9",
+        "MEDIA"
+      ],
+      [
+        "B9",
+        "Regiones"
+      ],
+      [
+        "C9",
+        "Mantener EUR/SA/AMB como orientación; decidir si restringen el selector."
+      ]
+    ],
+    [
+      [
+        "A10",
+        "MEDIA"
+      ],
+      [
+        "B10",
+        "Selección inicial de DT"
+      ],
+      [
+        "C10",
+        "3 DT aleatorios; colección permite luego elegir uno permanente."
+      ]
+    ],
+    [
+      [
+        "A11",
+        "MEDIA"
+      ],
+      [
+        "B11",
+        "Rareza/desbloqueo"
+      ],
+      [
+        "C11",
+        "Definir en otra etapa: una oportunidad al ser campeón, sin probabilidades hoy."
+      ]
+    ],
+    [
+      [
+        "A12",
+        "BAJA"
+      ],
+      [
+        "B12",
+        "Visuales/licencias"
+      ],
+      [
+        "C12",
+        "Fotos y retratos de DT requerirán assets y derechos apropiados."
+      ]
+    ],
+    [
+      [
+        "A13",
+        "BAJA"
+      ],
+      [
+        "B13",
+        "Revisar términos realistas"
+      ],
+      [
+        "C13",
+        "Arquetipos son interpretaciones de juego, no evaluaciones reales cuantificadas."
+      ]
+    ]
+  ]
+}

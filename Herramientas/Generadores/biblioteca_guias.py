@@ -5,27 +5,29 @@ from html import escape
 from datetime import date,datetime,timezone
 import argparse,csv,json,re,copy,shutil,xml.etree.ElementTree as ET,importlib.util
 from guide_components import component_resources,render_components
+from rutas import guide_route
+from externo import salidas
 from guide_content import project_lock,ROOT,ARCHIVED,load_published,initialize,validate,walk,atomic,json_text
 SITE='https://laqp.website'
 TEMPLATES=Path(__file__).parent/'templates/guias'
 
 def esc(value):return escape(str(value or ''),quote=True)
 def js(value):return json.dumps(value,ensure_ascii=False).replace('<','\\u003c')
-def url(guide):return '/guia/'+(guide.get('slug') or guide['id'])+'/'
+def url(guide):return guide_route(guide.get('slug') or guide['id'])
 def date_label(value):return '/'.join(reversed(str(value).split('-')))
 def tpl(name,**data):return Template((TEMPLATES/(name+'.html')).read_text('utf-8')).substitute(data)
 def image_data(root,source):
  if not source:return '/img/logo.webp'
  manifest=Path(root)/'assets/images/guias/optimized/manifest.json'
  entries=json.loads(manifest.read_text('utf-8')) if manifest.exists() else {}
- return entries.get(source,{}).get('src') or '/'+source.lstrip('/')
+ return entries.get(source.lstrip('/'),{}).get('src') or '/'+source.lstrip('/')
 def image_dimensions(root,source):
  manifest=Path(root)/'assets/images/guias/optimized/manifest.json'
- entry=json.loads(manifest.read_text('utf-8')).get(source,{}) if manifest.exists() else {}
+ entry=json.loads(manifest.read_text('utf-8')).get((source or '').lstrip('/'),{}) if manifest.exists() else {}
  return f'width="{int(entry["width"])}" height="{int(entry["height"])}"' if entry else ''
 def visible(g):return g.get('status')=='published' and g.get('visibility')=='catalog'
 def shell(title,description,canonical,content,schema=None,extra_head='',article=False,image='/assets/images/guias/optimized/configurar-kits.webp',resources='',noindex=False):
- return tpl('shell',title=esc(title),description=esc(description),canonical=esc(SITE+canonical),content=content,nav=tpl('nav'),footer=tpl('footer'),schema='<script type="application/ld+json">'+js(schema)+'</script>' if schema else '',extra_head=extra_head,og_type='article' if article else 'website',social_image=esc(image if image.startswith('https://') else SITE+'/'+image.lstrip('/')),resources=resources,robots='<meta name="robots" content="noindex,follow">' if noindex else '')
+ return tpl('shell',title=esc(title),page_title=esc(title if title.endswith('| LAqP') else title+' | LAqP'),description=esc(description),canonical=esc(SITE+canonical),content=content,schema='<script type="application/ld+json">'+js(schema)+'</script>' if schema else '',extra_head=extra_head,og_type='article' if article else 'website',social_image=esc(image if image.startswith('https://') else SITE+'/'+image.lstrip('/')),resources=resources,robots='<meta name="robots" content="noindex,follow">' if noindex else '')
 def card(g,root,compact=False):
  position=g.get('thumbnailPosition','center')
  if position not in {'center','top','bottom','left','right'} and not re.fullmatch(r'(?:100|[0-9]{1,2})(?:\.[0-9]+)?% (?:100|[0-9]{1,2})(?:\.[0-9]+)?%',position):position='center'
@@ -49,7 +51,7 @@ def latest_installation(root):
  links=[]
  for e in v['editions']:
   if e.get('status')!='published':continue
-  name='PC' if e['platform']=='pc' else 'PS4 / PS5';links.append('<a href="/option-files/'+esc(e['slug'])+'/">Contenido y descarga '+name+'</a>')
+  name='PC' if e['platform']=='pc' else 'PS4 / PS5';links.append('<a href="/spider-patch/'+esc(v['season_id'])+'/'+esc(v['version'].lower())+'/'+('pc/' if e['platform']=='pc' else 'option-file/')+'">Contenido y descarga '+name+'</a>')
   tutorial=e.get('tutorial') or {};link=tutorial.get('url','');seconds=tutorial.get('start_seconds')
   if link and isinstance(seconds,int):
    video_id=re.search(r'(?:v=|youtu.be/)([A-Za-z0-9_-]{11})',link)
@@ -96,7 +98,7 @@ def article(g,guides,root,tutorials,components=None,preview=False):
     key=('video',item.get('video_id'),item.get('start_seconds',0)) if item['type']=='video' else ('download',item.get('url'))
     add_resource(key,render_block(item,root,2));continue
    if item.get('href'):
-    href=item.pop('href');label=item.pop('link_text',None) or 'Abrir herramienta'
+    href=item.pop('href').removeprefix(SITE);label=item.pop('link_text',None) or 'Abrir herramienta'
     add_resource(('link',href),'<a class="gl-resource-link" href="'+esc(href)+'"><span aria-hidden="true">↗</span><span><small>Herramienta</small><strong>'+esc(label)+'</strong></span></a>')
    if item.get('children') is not None:item['children']=reading_blocks(item['children'])
    result.append(item)
@@ -115,8 +117,8 @@ def article(g,guides,root,tutorials,components=None,preview=False):
  cover='<span class="gl-cover-stage" aria-hidden="true"><img class="gl-article-cover" src="'+esc(image_data(root,g.get('thumbnail') or g['image']))+'" alt="" width="180" height="144"></span>' if g.get('image') else ''
  # Preserve legacy section anchors even after an editorial rewrite.
  old_aliases=g.get('_aliases',[]);present={b['id'] for b in walk(blocks)};aliases=''.join('<span id="'+esc(a)+'" class="gl-anchor-alias" aria-hidden="true"></span>' for a in old_aliases if a not in present)
- body=tpl('article',breadcrumb=esc(g['title']),category=esc('Archivo histórico' if archived else g.get('category','Guía PES 2018')),heading=esc(g['title']),description=esc(g['description']),author=esc(g.get('author','LAqP')),dates=dates,read_time=esc(g.get('readTime','')),cover=cover,notice=latest_installation(root) if archived and g['id']==ARCHIVED else '',useful_resources=useful_resources,resource_class=' gl-has-resources' if useful_resources else '',blocks=aliases+''.join(render_block(b,root) for b in blocks),videos=videos,faq=faq,related=related_html)
- schema=[{'@context':'https://schema.org','@type':'Article','headline':g['title'],'description':g['description'],'image':SITE+'/'+g['image'].lstrip('/'),'datePublished':g['date'],'dateModified':g.get('updatedAt') or g['date'],'inLanguage':'es','author':{'@type':'Person','name':g.get('author','Agustín Segade')},'publisher':{'@type':'Organization','name':'LAqP','url':SITE},'mainEntityOfPage':SITE+url(g)},{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Inicio','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Guías','item':SITE+'/guias.html'},{'@type':'ListItem','position':3,'name':g['title'],'item':SITE+url(g)}]}]
+ body=tpl('article',category=esc('Archivo histórico' if archived else g.get('category','Guía PES 2018')),heading=esc(g['title']),description=esc(g['description']),author=esc(g.get('author','LAqP')),dates=dates,read_time=esc(g.get('readTime','')),cover=cover,notice=latest_installation(root) if archived and g['id']==ARCHIVED else '',useful_resources=useful_resources,resource_class=' gl-has-resources' if useful_resources else '',blocks=aliases+''.join(render_block(b,root) for b in blocks),videos=videos,faq=faq,related=related_html)
+ schema=[{'@context':'https://schema.org','@type':'Article','headline':g['title'],'description':g['description'],'image':SITE+'/'+g['image'].lstrip('/'),'datePublished':g['date'],'dateModified':g.get('updatedAt') or g['date'],'inLanguage':'es','author':{'@type':'Person','name':g.get('author','Agustín Segade')},'publisher':{'@type':'Organization','name':'LAqP','url':SITE},'mainEntityOfPage':SITE+url(g)},{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Inicio','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Guías','item':SITE+'/guides/'},{'@type':'ListItem','position':3,'name':g['title'],'item':SITE+url(g)}]}]
  used=[b['component'] for b in walk(blocks) if b['type']=='component'];resources=component_resources({(1,0):used})
  if not g.get('image'):schema[0].pop('image',None)
  seo=g.get('seo',{})
@@ -126,7 +128,7 @@ def library(guides,root,tutorials,preview=False):
  catalog=[g for g in guides if visible(g) or preview and g.get('status')=='draft' and g.get('visibility')=='catalog'];archived=[g for g in guides if g.get('status')=='published' and g.get('visibility')=='archive']
  archive=''.join('<li><a href="'+url(g)+'">'+esc(g['title'])+' · Archivo escrito</a></li>' for g in archived)+''.join('<li><a href="https://www.youtube.com/watch?v='+esc(t['video_id'])+'" target="_blank" rel="noopener noreferrer">'+esc(t['titulo'])+' ↗</a><span>'+esc(t['fecha'])+'</span></li>' for t in tutorials)
  content=tpl('library',count=len(catalog),cards=''.join(card(g,root) for g in catalog),archive=archive,community=community(root))
- return shell('Guías de PES 2018 — Biblioteca LAqP','Aprendé a configurar kits, crear caras, entender las medias y trabajar con herramientas de PES 2018. Guías escritas de LAqP.','/guias.html',content,{'@context':'https://schema.org','@type':'CollectionPage','name':'Guías LAqP','url':SITE+'/guias.html','inLanguage':'es'},noindex=preview)
+ return shell('Guías de PES 2018: minifaces, caras, kits y parches | LAqP','Guías escritas de PES 2018: cómo crear minifaces y caras, configurar kits, entender las medias y elegir entre Option File, CPK y Sider.','/guides/',content,{'@context':'https://schema.org','@type':'CollectionPage','name':'Guías de PES 2018','url':SITE+'/guides/','inLanguage':'es'},noindex=preview)
 
 def plain(g):
  parts=[g['description']]
@@ -139,9 +141,10 @@ def patch_sitemap(source,guides):
  ns='http://www.sitemaps.org/schemas/sitemap/0.9';ET.register_namespace('',ns);tree=ET.fromstring(source)
  for n in list(tree):
   loc=n.find('{'+ns+'}loc');value=loc.text if loc is not None else ''
-  if value and (value==SITE+'/guias.html' or value==SITE+'/tutorials.html' or value==SITE+'/articulo.html' or value.startswith(SITE+'/guia/')):tree.remove(n)
+  if value and re.match(re.escape(SITE)+r'(?:/(?:en|pt|it|ar))?/(?:guides|guia)/',value):  # las versiones por idioma las repone rutas.py
+   tree.remove(n)
  indexable=[g for g in guides if g.get('status')=='published' and g.get('indexable',True)]
- for route,modified in [('/guias.html',max((g.get('updatedAt') or g['date'] for g in indexable),default=''))]+[(url(g),g.get('updatedAt') or g['date']) for g in indexable]:
+ for route,modified in [('/guides/',max((g.get('updatedAt') or g['date'] for g in indexable),default=''))]+[(url(g),g.get('updatedAt') or g['date']) for g in indexable]:
   n=ET.SubElement(tree,'{'+ns+'}url');ET.SubElement(n,'{'+ns+'}loc').text=SITE+route
   if modified:ET.SubElement(n,'{'+ns+'}lastmod').text=modified
  return '<?xml version="1.0" encoding="utf-8"?>\n'+ET.tostring(tree,encoding='unicode')+'\n'
@@ -151,19 +154,15 @@ def render_outputs(root=ROOT,model=None,output_root=None,preview=False):
  guides=model['guides'];live=[g for g in guides if g.get('status')=='published' or preview and g.get('status')=='draft']
  for g in live:g['_aliases']=model.get('identities',{}).get(g['id'],{}).get('aliases',[])
  with (root/'database/tutoriales.csv').open(encoding='utf-8-sig',newline='') as f:tutorials=list(csv.DictReader(f,delimiter=';'))
- files={'guias.html':library(live,root,tutorials,preview)}
- files['tutorials.html']=shell('Los tutoriales están en Guías LAqP','Los videos anteriores se conservan en el archivo de la biblioteca.','/guias.html','<header class="gl-hero"><div><h1>Los tutoriales están en Guías LAqP</h1><p>Los artículos escritos y sus videos se reúnen en la biblioteca.</p><a href="/guias.html#videos">Abrir el archivo de videos →</a></div></header>',extra_head='<meta http-equiv="refresh" content="0;url=/guias.html#videos">')
- files['articulo.html']=shell('Guías LAqP','Biblioteca de guías de PES 2018.','/guias.html','<header class="gl-hero"><div><h1>Guías LAqP</h1><p id="guide-legacy-status">Este enlace necesita JavaScript. Buscá tu guía en la biblioteca.</p><a href="/guias.html">Abrir la biblioteca</a></div></header>',extra_head='<script src="/js/guides-legacy.js" defer></script>',noindex=True)
- for g in live:files['guia/'+(g.get('slug') or g['id'])+'/index.html']=article(g,live,root,tutorials,preview=preview)
+ files={'guides/index.html':library(live,root,tutorials,preview)}
+ for g in live:files[url(g).strip('/')+'/index.html']=article(g,live,root,tutorials,preview=preview)
  for key,identity in model.get('identities',{}).items():
-  if not any(g['id']==key for g in live):files['guia/'+identity['slug']+'/index.html']=shell('Guía no disponible','Esta guía no está disponible.','/guia/'+identity['slug']+'/','<header class="gl-hero"><div><h1>Guía no disponible</h1><a href="/guias.html">Explorar la biblioteca</a></div></header>',noindex=True)
+  if not any(g['id']==key for g in live):files[guide_route(identity['slug']).strip('/')+'/index.html']=shell('Guía no disponible','Esta guía no está disponible.',guide_route(identity['slug']),'<header class="gl-hero"><div><h1>Guía no disponible</h1><a href="/guides/">Explorar la biblioteca</a></div></header>',noindex=True)
  catalog=[g for g in live if visible(g) or preview and g.get('status')=='draft' and g.get('visibility')=='catalog'];docs=[{'id':g['id'],'url':url(g),'title':g['title'],'description':g['description'],'content':plain(g),'category':g['category'],'platforms':g.get('platforms',[]),'date':g.get('updatedAt') or g['date'],'image':image_data(root,g.get('thumbnail') or g['image']),'readTime':g.get('readTime',''),'thumbnailPosition':g.get('thumbnailPosition','center'),'thumbnailFit':g.get('thumbnailFit','cover')} for g in catalog]
  files['database/guides-search.json']=js({'version':2,'documents':docs})+'\n'
  compat=[{k:v for k,v in g.items() if k not in {'_aliases','blocks'}} for g in catalog]
  for g in compat:g['related']=[key for key in g.get('related',[]) if any(x['id']==key for x in catalog)]
  files['database/guias.json']=json_text(compat)
- files['js/articles-data.js']="'use strict';\n// Exportación publicada. Administrar desde la fuente editorial privada.\nwindow.LAQP_ARTICLES = "+js(compat)+";\nwindow.loadLAQPArticles = async function(){return window.LAQP_ARTICLES;};\n"
- files['js/guides-legacy.js']="'use strict';\n(function(){var id=new URLSearchParams(location.search).get('id');var routes="+js({key:'/guia/'+i['slug']+'/' for key,i in model.get('identities',{}).items()})+";if(id&&Object.prototype.hasOwnProperty.call(routes,id))location.replace(routes[id]+location.hash);else document.getElementById('guide-legacy-status').textContent=id?'No encontramos esa guía. Buscala en la biblioteca.':'Elegí una guía en la biblioteca.';})();\n"
  def source(name):return (output/name if (output/name).exists() else root/name).read_text('utf-8-sig')
  if (root/'sitemap.xml').exists():files['sitemap.xml']=patch_sitemap(source('sitemap.xml'),live)
  # Reuse the existing, small DOM utility; no application or service is initialized.
@@ -183,6 +182,9 @@ def render_outputs(root=ROOT,model=None,output_root=None,preview=False):
    if name.startswith('assets/guias-editor/'):
     private=root/'Herramientas/Recursos/Guias/archivos'/Path(name).name
     if private.is_file():files[name]=private.read_bytes()
+ # Con <base href="/"> un ancla suelta llevaría a la portada: se completa con la ruta de la página.
+ for name,html in list(files.items()):
+  if name.endswith('/index.html') and name.startswith('guides/'):files[name]=re.sub(r'href="#(?=[^"])','href="/'+name[:-len('index.html')]+'#',html)
  for name,html in files.items():
   if name.endswith('.html') and name not in {'index.html'}:
    doc=dom.parse(html);ids=[n.attrs['id'] for n in doc.walk() if n.attrs.get('id')]
@@ -195,7 +197,7 @@ def write_outputs(files,root=ROOT,output_root=None,write=None):
  changed={name:text for name,text in files.items() if not (output/name).exists() or (output/name).read_bytes()!=(text if isinstance(text,bytes) else text.encode('utf-8'))}
  backup=None
  if output.resolve()==root.resolve() and changed:
-  backup=root/'Herramientas/Salidas/Guias/respaldos'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ-generacion')
+  backup=salidas(root)/'Guias/respaldos'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ-generacion')
   for name in changed:
    p=output/name
    if p.exists():dest=backup/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,dest)

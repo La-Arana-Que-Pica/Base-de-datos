@@ -1,0 +1,734 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://laqp.website/schemas/guide-exchange-v1.json",
+  "title": "Guías LAqP · intercambio v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schema_version",
+    "guide"
+  ],
+  "properties": {
+    "format": {
+      "const": "laqp.guide"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "guide": {
+      "$ref": "#/$defs/guide"
+    }
+  },
+  "$defs": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "image"
+        },
+        "src": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "width": {
+          "enum": [
+            "full",
+            "compact"
+          ]
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title",
+        "children"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "section"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "children": {
+          "$ref": "#/$defs/sectionChildren"
+        }
+      }
+    },
+    "subsection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "title",
+        "children"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "subsection"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "children": {
+          "$ref": "#/$defs/leafBlocks"
+        }
+      }
+    },
+    "paragraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "paragraph"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "href": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "link_text": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      }
+    },
+    "list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "list"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "type": "string",
+            "maxLength": 100000
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "steps"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "type": "string",
+            "maxLength": 100000
+          }
+        }
+      }
+    },
+    "gallery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "images"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "gallery"
+        },
+        "columns": {
+          "enum": [
+            1,
+            2,
+            3
+          ]
+        },
+        "images": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/galleryImage"
+          }
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "note"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      }
+    },
+    "tip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "tip"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      }
+    },
+    "warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "warning"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      }
+    },
+    "code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "code"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "code"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "video"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "video_id": {
+          "type": "string",
+          "pattern": "^(?:[A-Za-z0-9_-]{11})?$"
+        },
+        "start_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 604800
+        }
+      }
+    },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "download"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "size": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "component"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "type": {
+          "const": "component"
+        },
+        "component": {
+          "enum": [
+            "generador-powershell-minifaces"
+          ]
+        }
+      }
+    },
+    "leafBlocks": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/paragraph"
+          },
+          {
+            "$ref": "#/$defs/list"
+          },
+          {
+            "$ref": "#/$defs/steps"
+          },
+          {
+            "$ref": "#/$defs/image"
+          },
+          {
+            "$ref": "#/$defs/gallery"
+          },
+          {
+            "$ref": "#/$defs/note"
+          },
+          {
+            "$ref": "#/$defs/tip"
+          },
+          {
+            "$ref": "#/$defs/warning"
+          },
+          {
+            "$ref": "#/$defs/code"
+          },
+          {
+            "$ref": "#/$defs/video"
+          },
+          {
+            "$ref": "#/$defs/download"
+          },
+          {
+            "$ref": "#/$defs/component"
+          }
+        ]
+      }
+    },
+    "sectionChildren": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/paragraph"
+          },
+          {
+            "$ref": "#/$defs/list"
+          },
+          {
+            "$ref": "#/$defs/steps"
+          },
+          {
+            "$ref": "#/$defs/image"
+          },
+          {
+            "$ref": "#/$defs/gallery"
+          },
+          {
+            "$ref": "#/$defs/note"
+          },
+          {
+            "$ref": "#/$defs/tip"
+          },
+          {
+            "$ref": "#/$defs/warning"
+          },
+          {
+            "$ref": "#/$defs/code"
+          },
+          {
+            "$ref": "#/$defs/video"
+          },
+          {
+            "$ref": "#/$defs/download"
+          },
+          {
+            "$ref": "#/$defs/component"
+          },
+          {
+            "$ref": "#/$defs/subsection"
+          }
+        ]
+      }
+    },
+    "guide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "blocks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 140,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "author": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{4}-[0-9]{2}-[0-9]{2})?$"
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 5000
+        },
+        "locale": {
+          "const": "es"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "published",
+            "hidden"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "catalog",
+            "archive",
+            "unlisted"
+          ]
+        },
+        "indexable": {
+          "type": "boolean"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "thumbnail": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "thumbnailPosition": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "thumbnailFit": {
+          "enum": [
+            "cover",
+            "contain"
+          ]
+        },
+        "seo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "description": {
+              "type": "string",
+              "maxLength": 5000
+            },
+            "image": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          }
+        },
+        "blocks": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/paragraph"
+              },
+              {
+                "$ref": "#/$defs/list"
+              },
+              {
+                "$ref": "#/$defs/steps"
+              },
+              {
+                "$ref": "#/$defs/image"
+              },
+              {
+                "$ref": "#/$defs/gallery"
+              },
+              {
+                "$ref": "#/$defs/note"
+              },
+              {
+                "$ref": "#/$defs/tip"
+              },
+              {
+                "$ref": "#/$defs/warning"
+              },
+              {
+                "$ref": "#/$defs/code"
+              },
+              {
+                "$ref": "#/$defs/video"
+              },
+              {
+                "$ref": "#/$defs/download"
+              },
+              {
+                "$ref": "#/$defs/component"
+              },
+              {
+                "$ref": "#/$defs/section"
+              }
+            ]
+          }
+        },
+        "related": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "string",
+            "maxLength": 140,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "tutorialIds": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "uniqueItems": true
+        },
+        "platforms": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "enum": [
+              "PC",
+              "PS4",
+              "PS5"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "faq": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "string",
+                "maxLength": 100000
+              },
+              {
+                "type": "string",
+                "maxLength": 100000
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "showFaq": {
+          "type": "boolean"
+        },
+        "toc": {
+          "enum": [
+            "auto",
+            "on",
+            "off"
+          ]
+        }
+      }
+    },
+    "galleryImage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 100000
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 100000
+        }
+      }
+    }
+  }
+}

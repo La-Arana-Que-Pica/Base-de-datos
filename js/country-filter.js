@@ -18,6 +18,7 @@
     en: { europe: 'Europe', 'south-america': 'South America', 'north-america': 'North / Central America / Caribbean', africa: 'Africa', asia: 'Asia', oceania: 'Oceania', other: 'Other', search: 'Search country...', all: 'All countries', empty: 'No matching countries' },
     pt: { europe: 'Europa', 'south-america': 'América do Sul', 'north-america': 'América do Norte / Central / Caribe', africa: 'África', asia: 'Ásia', oceania: 'Oceania', other: 'Outros', search: 'Buscar país...', all: 'Todas as nacionalidades', empty: 'Nenhum país encontrado' },
     it: { europe: 'Europa', 'south-america': 'Sudamerica', 'north-america': 'Nord / Centro America / Caraibi', africa: 'Africa', asia: 'Asia', oceania: 'Oceania', other: 'Altri', search: 'Cerca paese...', all: 'Tutte le nazionalità', empty: 'Nessun paese trovato' },
+    ar: { europe: 'أوروبا', 'south-america': 'أمريكا الجنوبية', 'north-america': 'أمريكا الشمالية / الوسطى / الكاريبي', africa: 'أفريقيا', asia: 'آسيا', oceania: 'أوقيانوسيا', other: 'أخرى', search: 'ابحث عن بلد...', all: 'كل الجنسيات', empty: 'لا توجد بلدان مطابقة' },
   };
 
   const escape = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

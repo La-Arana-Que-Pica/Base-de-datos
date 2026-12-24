@@ -2,3 +2,11 @@
 # No changes to the existing draft-account function.
 [functions.football-rankings]
 verify_jwt = false
+
+# Cambio de foto de perfil: exige sesión y comprueba formato, dimensiones y peso en el servidor.
+[functions.avatar]
+verify_jwt = true
+
+# Eliminación voluntaria de la propia cuenta: exige sesión y haber vuelto a entrar hace instantes.
+[functions.account-delete]
+verify_jwt = true

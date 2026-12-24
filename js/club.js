@@ -15,12 +15,62 @@ if (typeof module !== 'undefined') module.exports = { compareRosterRows };
 if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {
   const club = document.querySelector('.club-detail');
   if (!club) return;
+  const kits = club.querySelectorAll('.club-kit');
+  if (kits.length) {
+    const rail = kits[0].parentElement;
+    const heading = rail.previousElementSibling;
+    const controls = document.createElement('span');
+    controls.className = 'sp-kit-controls';
+    heading.append(controls);
+    const rtl = document.documentElement.dir === 'rtl';
+    const arrows = [-1,1].map(direction => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', t(direction < 0 ? 'spdb.prev':'spdb.next'));
+      const sign = rtl ? -direction : direction;
+      button.textContent = sign < 0 ? '‹':'›';
+      button.onclick = () => rail.scrollBy({
+        left: sign * (kits[0].getBoundingClientRect().width + 10),
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      });
+      controls.append(button);
+      return button;
+    });
+    const sync = () => {
+      const end = rail.scrollWidth - rail.clientWidth;
+      controls.hidden = end <= 1;
+      arrows[0].disabled = Math.abs(rail.scrollLeft) < 1;
+      arrows[1].disabled = Math.abs(rail.scrollLeft) >= end - 1;
+    };
+    rail.addEventListener('scroll',sync,{passive:true});
+    new ResizeObserver(sync).observe(rail);
+    sync();
+    const viewer = document.createElement('dialog');
+    viewer.className = 'sp-kit-preview';
+    club.append(viewer);
+    kits.forEach(kit => {
+      const img = kit.querySelector('img');
+      const label = kit.querySelector('figcaption')?.textContent || img.alt;
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-label', label);
+      img.replaceWith(trigger);
+      trigger.append(img);
+      trigger.onclick = () => {
+        const close = document.createElement('button');
+        close.textContent = t('spdb.close');
+        close.onclick = () => viewer.close();
+        viewer.replaceChildren(img.cloneNode(), document.createTextNode(label), close);
+        viewer.showModal();
+      };
+    });
+  }
   const identity = club.querySelector('.club-identity');
   if (identity && !identity.querySelector('.club-builder-cta')) {
     const teamId = club.dataset.clubId || document.querySelector('meta[name="laqp-team-id"]')?.content || '';
     const cta = document.createElement('a');
     cta.className = 'club-builder-cta club-text-link';
-    cta.href = `alineaciones.html?team=${encodeURIComponent(teamId)}`;
+    cta.href = `/tools/football-lineup-builder/?team=${encodeURIComponent(teamId)}`;
     cta.textContent = typeof t === 'function' ? t('team.buildLineup') : 'Crear alineación con este equipo';
     identity.appendChild(cta);
   }

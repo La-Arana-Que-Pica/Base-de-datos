@@ -1,6 +1,7 @@
 export const KEY='laqp-football-tier-list-v1';
-export const colors=['#ff7f7f','#ffbf7f','#ffdf7f','#ffff7f','#bfff7f','#7fff7f'];
-export function initial(){return {version:1,title:'Mi Tier List de fútbol',tiers:['S','A','B','C','D','F'].map((label,i)=>({id:'tier-'+i,label,color:colors[i],games:[]})),pool:[],covers:{}};}
+export const colors=['#ff8069','#ffb454','#ece473','#3fe0c5','#a58cff','#7fbfff'];
+const localized=text=>globalThis.laqpT?globalThis.laqpT(text):text;
+export function initial(){return {version:1,title:localized('Mi Tier List de fútbol'),tiers:['S','A','B','C','D','F'].map((label,i)=>({id:'tier-'+i,label,color:colors[i],games:[]})),pool:[],covers:{}};}
 export function validate(value){
  if(!value||value.version!==1||typeof value.title!=='string'||value.title.length>100||!Array.isArray(value.tiers)||value.tiers.length<1||value.tiers.length>20)throw Error('Copia incompatible o inválida.');
  const ids=new Set(),games=new Set();for(const t of value.tiers){if(!t||typeof t.id!=='string'||!/^tier-[a-z0-9-]+$/.test(t.id)||ids.has(t.id)||typeof t.label!=='string'||!t.label.trim()||t.label.length>40||!/^#[0-9a-f]{6}$/i.test(t.color)||!Array.isArray(t.games))throw Error('Categoría inválida.');ids.add(t.id);for(const id of t.games){if(typeof id!=='string'||id.length>120||games.has(id))throw Error('Juego duplicado o inválido.');games.add(id);}}

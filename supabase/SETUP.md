@@ -95,6 +95,8 @@ Para una base ya creada, ejecutá también `supabase/account-features-production
 
 Si esas tablas ya existen y vas a habilitar favoritos/comentarios en fichas de DT, ejecutá además `supabase/manager-social-production.sql`. La migración solamente amplía los tipos admitidos a `manager`; no cambia datos, RLS ni permisos.
 
+Para amistades, likes, menciones, notificaciones y moderación, seguí `supabase/comunidad/README.md`. Tiene que aplicarse antes de publicar la web que los usa. Desde esa etapa las fotos se guardan con la función de servidor `supabase/functions/avatar` y no con una subida directa del navegador, y cada persona elimina su cuenta con `supabase/functions/account-delete`; lo que sigue describe el mecanismo anterior y el mantenimiento.
+
 Para habilitar fotos de perfil personalizadas en una base ya creada, ejecutá `supabase/storage-avatars-setup.sql` en el SQL Editor una sola vez. Configura el bucket `avatars` (público, límite 2MB, tipos jpeg/png/webp) y sus policies RLS para que cada usuario sólo suba y borre en `<user_id>/...`.
 
 ## 7. Convertir tu usuario en admin
@@ -239,10 +241,10 @@ La prueba se ejecutó con el rediseño actual: cero solicitudes de voto a produc
 
 ### Pruebas locales sin servicios adicionales
 
-Dependencias temporales en `.tmp`, con Node 24+, Edge/Playwright y Deno:
+Dependencias en `../../LAqP-externo/Dependencias-de-pruebas`, con Node 24+, Edge/Playwright y Deno:
 
 ```text
-npm install --prefix .tmp/laqp-rankings @electric-sql/pglite@0.5.15 @embedded-postgres/windows-x64@18.6.0-beta.19 pg@8.16.3 --ignore-scripts --no-audit --no-fund
+npm install --prefix ../../LAqP-externo/Dependencias-de-pruebas/laqp-rankings @electric-sql/pglite@0.5.15 @embedded-postgres/windows-x64@18.6.0-beta.19 pg@8.16.3 --ignore-scripts --no-audit --no-fund
 deno check supabase/functions/football-rankings/index.ts
 node --test Herramientas/Pruebas/football-rankings.test.mjs Herramientas/Pruebas/football-rankings-release.test.mjs
 node Herramientas/Pruebas/football-rankings.browser.mjs
@@ -250,7 +252,7 @@ node Herramientas/Pruebas/tier-list.browser.cjs
 node Herramientas/Pruebas/football-rankings-concurrency.mjs
 ```
 
-La integración `football-rankings-production.mjs` ejecuta el código real en Deno, PostgreSQL nativo y PostgREST 16.5, con Edge. Requiere el [binario oficial de Windows](https://github.com/PostgREST/postgrest/releases/download/v16.5/postgrest-v16.5-windows-x86-64.zip) en `.tmp/laqp-rankings/production/postgrest/postgrest.exe`:
+La integración `football-rankings-production.mjs` ejecuta el código real en Deno, PostgreSQL nativo y PostgREST 16.5, con Edge. Requiere el [binario oficial de Windows](https://github.com/PostgREST/postgrest/releases/download/v16.5/postgrest-v16.5-windows-x86-64.zip) en `../../LAqP-externo/Dependencias-de-pruebas/laqp-rankings/production/postgrest/postgrest.exe`:
 
 ```text
 node Herramientas/Pruebas/football-rankings-production.mjs
@@ -277,3 +279,17 @@ Pasos (SQL Editor, rol propietario):
 5. Reversión: `rankings-games-rollback.sql`.
 
 El frontend funciona con las dos versiones del backend. Si la migración todavía no está aplicada, agrupa por juego en el navegador y marca los votantes como «aprox.», porque no se puede saber cuántos son únicos.
+
+
+## Avatares: mantenimiento
+
+Las fotos entran sólo por la función `supabase/functions/avatar` (WebP de hasta 400 × 400 y 300 KB, sin metadatos), que borra la anterior. Un archivo sólo se puede borrar si ningún perfil ni alineación de su dueño lo usa: lo asegura `avatar-lifecycle.sql`.
+
+Para convertir las fotos anteriores a este sistema y borrar las que quedaron sin uso está `Herramientas/Mantenimiento/avatars.py`. Necesita la clave administrativa en la variable de entorno `SUPABASE_SERVICE_ROLE_KEY`, nunca en un archivo. **Cada paso con escritura requiere autorización propia.**
+
+1. `python Herramientas/Mantenimiento/avatars.py`: inventario y simulación. No escribe.
+2. `--migrate --approve-production-change`: guarda una copia de cada original, sube la versión optimizada con otro nombre, la comprueba y recién entonces actualiza el perfil. No borra originales.
+3. Revisar perfiles, menú, comentarios y Draft.
+4. `--cleanup --approve-production-change`: borra lo que ya no se usa. Vuelve a comprobar cada archivo y nunca toca los de las últimas 24 horas.
+
+Las copias y el diario de cada ejecución son datos privados: quedan fuera del proyecto, en `D:/Agustín/Respaldos/LAqP-avatares-privado/`. Para volver atrás, se restaura en el perfil la dirección anterior que figura en el diario; si el original ya se borró, primero se vuelve a subir desde la copia.

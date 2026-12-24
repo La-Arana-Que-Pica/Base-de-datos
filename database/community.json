@@ -4,9 +4,9 @@
     "description": null
   },
   "support": {
-    "_info": "Enlaces oficiales de apoyo voluntario. Un valor null oculta esa opción (nunca se muestra un botón sin destino). Hosts admitidos: Mercado Pago (link.mercadopago.com.ar, mpago.la, mpago.li, mercadopago.com.ar), PayPal (paypal.com, paypal.me) y YouTube (youtube.com/.../join). La membresía de YouTube queda en null hasta que el canal muestre el botón «Unirme» (verificado 2026-11-10: no aparece).",
+    "_info": "Enlaces oficiales de apoyo voluntario. Un valor null oculta esa opción (nunca se muestra un botón sin destino). Hosts admitidos: Mercado Pago (link.mercadopago.com.ar, mpago.la, mpago.li, mercadopago.com.ar), PayPal (paypal.com, paypal.me) y YouTube (youtube.com/.../join). Membresía de YouTube: página /join del canal (activada por el autor, 2026-12-19). La página /support/ se genera con Herramientas/Generadores/support_page.py a partir de estos enlaces.",
     "mercadoPagoUrl": "https://link.mercadopago.com.ar/laqp",
     "paypalUrl": "https://paypal.me/LAqP2018",
-    "youtubeMembershipUrl": null
+    "youtubeMembershipUrl": "https://www.youtube.com/@L.A.q.P/join"
   }
 }

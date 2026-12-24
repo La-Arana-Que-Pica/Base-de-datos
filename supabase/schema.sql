@@ -79,7 +79,7 @@ create table if not exists public.comments (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint comments_user_id_fkey foreign key (user_id) references public.profiles(id) on delete cascade,
-  constraint comments_page_type_check check (page_type in ('player', 'team', 'tactic', 'download')),
+  constraint comments_page_type_check check (page_type in ('player', 'team', 'tactic', 'download', 'manager')),
   constraint comments_page_id_length check (char_length(page_id) between 1 and 160),
   constraint comments_content_length check (
     (status = 'deleted' and content = '')
@@ -106,7 +106,7 @@ create table if not exists public.saved_items (
   item_id text not null,
   created_at timestamptz not null default now(),
   primary key (user_id, item_type, item_id),
-  constraint saved_items_type_check check (item_type in ('player', 'team', 'tactic')),
+  constraint saved_items_type_check check (item_type in ('player', 'team', 'tactic', 'manager')),
   constraint saved_items_id_length check (char_length(item_id) between 1 and 160)
 );
 
@@ -730,6 +730,44 @@ using (
   bucket_id = 'avatars'
   and (storage.foldername(name))[1] = (select auth.uid()::text)
 );
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'storage' and tablename = 'objects'
+      and policyname = 'Avatares lectura propia'
+  ) then
+    create policy "Avatares lectura propia" on storage.objects
+    for select to authenticated
+    using (
+      bucket_id = 'avatars'
+      and (storage.foldername(name))[1] = (select auth.uid()::text)
+    );
+  end if;
+end;
+$$;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'storage' and tablename = 'objects'
+      and policyname = 'Avatares actualizacion propia'
+  ) then
+    create policy "Avatares actualizacion propia" on storage.objects
+    for update to authenticated
+    using (
+      bucket_id = 'avatars'
+      and (storage.foldername(name))[1] = (select auth.uid()::text)
+    )
+    with check (
+      bucket_id = 'avatars'
+      and (storage.foldername(name))[1] = (select auth.uid()::text)
+    );
+  end if;
+end;
+$$;
 
 commit;
 

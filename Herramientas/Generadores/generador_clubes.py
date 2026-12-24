@@ -23,7 +23,7 @@ PES_POSITION_KEYS = ('GK', 'CB', 'LB', 'RB', 'DMF', 'CMF', 'LMF', 'RMF', 'AMF', 
 GROUPS = ('POR', 'DEF', 'DEF', 'DEF', 'MED', 'MED', 'MED', 'MED', 'MED', 'DEL', 'DEL', 'DEL', 'DEL')
 KIT_ORDER = ('1st', '2nd', '3rd', '4th')
 KIT_PREVIEW_NAME = re.compile(r'(?P<team>\d+)_DEF_(?P<gk>GK)?(?P<order>1st|2nd|3rd|4th)\.webp')
-# Same role tones and classic field surface as js/builder-views.js (Creador de alineaciones, vista Clásica).
+# Same role tones and classic field surface as js/lineup-builder/builder-views.js (Creador de alineaciones, vista Clásica).
 ROLE_TONES = {'POR': '#ffe600', 'DEF': '#36c9f5', 'MED': '#79e329', 'DEL': '#ff378e'}
 
 
@@ -39,7 +39,7 @@ def _pitch_surface():
     corners = ''.join(f'<path transform="translate({x} {y}) rotate({a})" d="M1.3 0 A1.3 .86 0 0 1 0 .86"/>'
                       for x, y, a in ((6, 4, 0), (94, 4, 90), (94, 94, 180), (6, 94, 270)))
     spots = ''.join(f'<ellipse cx="50" cy="{y}" rx=".3" ry=".2"/>' for y in (49, 13.43, 84.57))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" class="club-pitch-surface" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">'
             f'<rect width="100" height="100" rx="1" fill="#19481f"/>{bands}'
             '<defs><filter id="club-grass"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" stitchTiles="stitch"/></filter></defs>'
             '<rect x="6" y="4" width="88" height="90" filter="url(#club-grass)" opacity=".055"/>'
@@ -48,7 +48,9 @@ def _pitch_surface():
             f'<g fill="#c2db9b">{spots}</g></svg>')
 
 
-PITCH_SURFACE = _pitch_surface()
+# Va una sola vez, en img/club-pitch.svg: escrita en cada equipo eran 7 MB repetidos.
+PITCH_FILE = Path('img') / 'club-pitch.svg'
+PITCH_SURFACE = f'<img class="club-pitch-surface" src="/{PITCH_FILE.as_posix()}" alt="" width="100" height="100">'
 POSITION_ORDER = {position: order for order, position in enumerate(('POR', 'LD', 'CT', 'LI', 'MCD', 'MC', 'MD', 'MI', 'MP', 'ED', 'EI', 'SD', 'DC'))}
 ADVANCED = {
     0: 'Desactivada', 1: 'Pegados a la banda', 2: 'Falso nueve',
@@ -127,6 +129,45 @@ def face_badge(show, full=False, scanned=False):
     key, text = ('faces.full', 'Full caras LAqP') if full else ('player.faceStatus.scanned', 'Escaneado en PES 2018') if scanned else ('faces.edited', 'Cara LAqP')
     help_key, help_text = ('faces.fullHelp', 'Todas las caras editadas por LAqP o escaneadas en PES 2018') if full else ('player.faceStatus.scanned', 'Escaneado en PES 2018') if scanned else ('player.faceStatus.edited', 'Cara editada por LAqP')
     return f'<span class="laqp-face-badge{" is-full" if full else " is-scanned" if scanned else ""}" title="{help_text}" data-i18n-title="{help_key}"><span aria-hidden="true">⚑</span> <span data-i18n="{key}">{text}</span></span>'
+
+
+# Procedencia de la cara en el juego. Precedencia (mismo orden que js/edited-faces.js):
+# escaneada > copiada (Id_Face != 0) > editada por LAqP > generada por el programa > sin cambios.
+FACE_ORIGINS = {
+    'scanned': ('player.faceStatus.scanned', 'Cara original escaneada en PES 2018'),
+    'copied': ('player.faceStatus.copied', 'Cara copiada de otro jugador'),
+    'laqp': ('player.faceStatus.edited', 'Cara editada manualmente por LAqP'),
+    'generated': ('player.faceStatus.generated', 'Cara generada automáticamente con el programa de LAqP'),
+    'none': ('player.faceStatus.none', 'Apariencia sin modificaciones'),
+}
+FACE_ICONS = {
+    'laqp': '<path d="M4 2v12M4 3h7l-1.6 2.5L11 8H4"/>',
+    'generated': '<path d="M8 1.5l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>',
+    'scanned': '<path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3"/><circle cx="8" cy="8" r="2.2"/>',
+    'copied': '<rect x="2" y="5" width="7" height="9" rx="1"/><path d="M6 5V2h7a1 1 0 0 1 1 1v8h-5"/>',
+}
+
+
+def face_origin(data, player_id):
+    if player_id in data.scanned_face_ids:
+        return 'scanned'
+    if player_id in getattr(data, 'copied_face_ids', {}):
+        return 'copied'
+    if player_id in data.edited_face_ids:
+        return 'laqp'
+    if player_id in getattr(data, 'generated_face_ids', set()):
+        return 'generated'
+    return 'none'
+
+
+def face_icon(origin):
+    """Ícono pequeño para listados; visible solo si el usuario activa los distintivos."""
+    if origin not in FACE_ICONS:
+        return ''
+    key, text = FACE_ORIGINS[origin]
+    return (f'<span class="laqp-face-icon is-{origin}" role="img" title="{text}" aria-label="{text}" '
+            f'data-i18n-title="{key}" data-i18n-aria-label="{key}"><svg viewBox="0 0 16 16" aria-hidden="true">'
+            f'{FACE_ICONS[origin]}</svg></span>')
 
 
 def full_faces(data, team_id):
@@ -333,9 +374,9 @@ class ClubRenderer:
         photo, link = '', ''
         if manager:
             name = manager.config.get('nombre') or name
-            for filename in (manager.config.get('ingame_img') or 'ingame.png', manager.config.get('real_img') or 'real.png'):
+            for filename in (manager.config.get('ingame_img') or 'ingame.webp', manager.config.get('real_img') or 'real.webp'):
                 if (self.root / 'database' / 'DTs' / manager.directory / filename).is_file():
-                    photo = f'<img src="{esc(manager.url + quote(filename))}" alt="{esc(name)}" width="72" height="84" loading="lazy">'
+                    photo = f'<img src="{esc('/database/DTs/' + quote(manager.directory) + '/' + quote(filename))}" alt="{esc(name)}" width="72" height="84" loading="lazy">'
                     break
             link = f'<a class="club-text-link" href="{esc(manager.url)}" data-i18n="team.viewCoach">Ver ficha del DT →</a>'
         country = self.countries.get(coach.get('Country'), '')
@@ -390,9 +431,9 @@ class ClubRenderer:
             overall = self.overall(self.data, player)
             shirt = integer(entry.shirt_number)
             shirt = shirt if shirt is not None and shirt > 0 else ''
-            rows.append(f'<tr data-group="{group}" data-name="{esc(player.get("Name"))}" data-number="{shirt}" data-position="{POSITION_ORDER.get(position, "")}" data-overall="{esc(overall)}" data-age="{esc(player.get("Age"))}" data-roster-player-id="{esc(player["Id"])}" data-face-edited="{int(self.edited(player))}">'
+            rows.append(f'<tr data-group="{group}" data-name="{esc(player.get("Name"))}" data-number="{shirt}" data-position="{POSITION_ORDER.get(position, "")}" data-overall="{esc(overall)}" data-age="{esc(player.get("Age"))}" data-roster-player-id="{esc(player["Id"])}" data-face-edited="{int(self.edited(player))}" data-face-origin="{face_origin(self.data, player['Id'])}">'
                         f'<td class="club-roster-face">{self.miniface(player)}</td><td class="club-number">{shirt or "—"}</td>'
-                        f'<td>{self.player_link(team_id, player)}{face_badge(self.edited(player) or player['Id'] in self.data.scanned_face_ids, scanned=player['Id'] in self.data.scanned_face_ids)}</td><td><span class="club-position" data-i18n-map="positions" data-i18n-key="{position_key}">{position}</span></td><td class="club-overall"><span class="club-rating {rating_class(overall)}">{esc(overall)}</span></td><td>{esc(player.get("Age") or "—")}</td></tr>')
+                        f'<td>{self.player_link(team_id, player)}{face_icon(face_origin(self.data, player['Id']))}</td><td><span class="club-position" data-i18n-map="positions" data-i18n-key="{position_key}">{position}</span></td><td class="club-overall"><span class="club-rating {rating_class(overall)}">{esc(overall)}</span></td><td>{esc(player.get("Age") or "—")}</td></tr>')
         filters = ''.join(f'<button type="button" data-club-filter="{value}" aria-pressed="{str(value == "").lower()}" data-i18n="{label_key}">{label}</button>' for value,label,label_key in [('', 'Todos','common.allMasc'),('POR','POR','filters.goalkeeper'),('DEF','DEF','filters.defender'),('MED','MED','filters.midfielder'),('DEL','DEL','filters.forward')])
         formation = self.formations.get(team_id, {})
         stadium = stadium_name(team)
@@ -402,7 +443,7 @@ class ClubRenderer:
           <header class="club-hero db-hero"><div class="club-crest"><img src="{self.asset('teams', team_id)}" alt="Escudo de {esc(team['Name'])}" data-i18n-alt="team.crestAlt" data-i18n-params="{team_i18n_params}" width="112" height="112"></div>
             <div class="club-identity"><p class="club-eyebrow" data-i18n="team.optionFile">PES 2018 · Option File</p><h1>{esc(team['Name'])}</h1>{face_badge(full_faces(self.data, team_id), True)}
               <div class="club-meta">{league_html if league_html != '-' else ''}<span data-i18n-map="countries" data-i18n-key="{esc(team.get('Country'))}">{esc(self.countries.get(team.get('Country'), ''))}</span><span><span data-i18n="team.pesId">PES ID</span> {esc(team_id)}</span></div>{stadium_html}
-              <div class="club-summary">{summary}</div><a class="club-builder-cta club-text-link" href="/alineaciones.html?team={esc(team_id)}" data-i18n="team.buildLineup">Crear alineación con este equipo</a></div></header>
+              <div class="club-summary">{summary}</div><a class="club-builder-cta club-text-link" href="/tools/football-lineup-builder/?team={esc(team_id)}" data-i18n="team.buildLineup">Crear alineación con este equipo</a></div></header>
           {self.coach(team)}<div class="club-layout db-module-grid">{self.tactics_html(team_id, formation)}{self.formation(team_id, formation)}<aside class="club-right-rail" aria-label="Roles, uniformes y rivales" data-i18n-aria-label="team.rightRailAria">{self.roles(team_id, formation)}{self.kits(team_id)}{self.rivals(team)}</aside></div>
           <section class="club-section club-roster" id="plantilla" aria-labelledby="club-roster-heading"><div class="club-section-heading"><h2 id="club-roster-heading" data-i18n="team.squad">Plantilla</h2><span data-roster-count aria-live="polite" data-i18n="team.players" data-i18n-params='{{"count":{len(roster)}}}'>{len(roster)} jugadores</span></div>
             <div class="club-roster-tools"><div class="club-filters club-js-control" role="group" aria-label="Filtrar por posición" data-i18n-aria-label="team.filterPosition">{filters}</div><div data-miniface-control-host></div></div>

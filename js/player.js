@@ -3,11 +3,14 @@
  * Player Profile Page Script
  *
  * Loads a single player's full data from generated HTML or URL params:
- *   /player/TEAMID/player-slug/
+ *   /spider-patch-db/players/player-slug-ID/ (y /en|pt|it|ar/...)
  *   player.html?id=PLAYERID&team=TEAMID
  */
 
 'use strict';
+
+// Orden de los valores de #spdb-look; el generador (spider_patch_db.look_columns) lee esta misma lista.
+const LOOK_COLS = 'Id;Neck Length;Neck Size;Shoulder Height;Shoulder Width;Chest Measurement;Waist Size;Arm Size;Thigh Size;Calf Size;Leg Length;Arm Length;Skin Colour;Head Length;Head Width;Head Depth;Face Height;Face Size;Upper Eyelid Type;Bottom Eyelid Type;Eye Height;Horizontal Eye Position;Iris Colour;Pupil Size;Upper Eyelid Ht. (Inner);Upper Eyelid Wd. (Inner);Upper Eyelid Ht. (Outer);Upper Eyelid Wd. (Outer);Inner Eye Height;Inner Eye Position;Eye Corner Height;Outer Eye Position;Bottom Eyelid Height;Eye Depth;Forehead;Eyebrow Type;Eyebrow Thickness;Eyebrow Style;Eyebrow Density;Eyebrow Colour R;Eyebrow Colour G;Eyebrow Colour B;Inner Eyebrow Height;Brow Width;Outer Edyebrow Height;Temple Width;Eyebrow Depth;Nose Type;Laughter Lines;Nose Height;Nostril Width;Nose Width;Nose Tip Depth;Nose Depth;Upper Lip Type;Lower Lip Type;Mouth Position;Lip Size;Lip Width;Mouth Corner Height;Mouth Depth;Facial Hair Type;Facial Hair Colour R;Facial Hair Colour G;Facial Hair Colour B;Thickness;Cheek Type;Neck Line Type;Cheekbones;Chin Height;Chin Width;Jaw Height;Jawline;Chin Depth;Ear Length;Ear Width;Ear Angle;Overall - Style;Overall - Length;Overall - Wave Level;Overall - Hair Variation;Font - Style;Font - Parted;Font - Hairline;Font - Forehead Width;Side/Back - Style;Side/Back - Cropped;Hair Colour R;Hair Colour G;Hair Colour B;Accessory Colour;Hair Colour;Accessories;Wrist taping;Wrist Tape Colou;Ankle Taping;Player Gloves;Colour;Undershorts;Sleeves;Shirttail;Sock Length;Long-Sleeved Inners;ValueAp1;ValueAp2;ValueAp3;ValueAp4;ValueAp5;ValueAp6;ValueAp7;ValueAp8;ValueAp9;ValueAp10;ValueAp11;ValueAp12;ValueAp13;ValueAp14;ValueAp15;ValueAp16;ValueAp17;ValueAp18;ValueAp19;ValueAp20;ValueAp21;Id_Face;Boots;Gloves;Edit_Face;Edit_Hair;Edit_Physique;Edit_Strip;ValueA'.split(';');
 
 // ─── Utilities ────────────────────────────────────────────────────────────────
 
@@ -860,7 +863,7 @@ function drawRadar(canvasId, attrs) {
     i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   }
   ctx.closePath();
-    ctx.fillStyle = 'rgba(33, 212, 194, 0.22)';
+    ctx.fillStyle = 'rgba(48, 223, 196, 0.22)';
   ctx.fill();
   ctx.strokeStyle = '#e74c3c';
   ctx.lineWidth = 2;
@@ -892,7 +895,7 @@ function drawRadar(canvasId, attrs) {
     ctx.font = 'bold 11px "Segoe UI", sans-serif';
     ctx.fillStyle = '#eaeaea';
     ctx.textBaseline = 'middle';
-    ctx.fillText(labels[i], lx, ly);
+    ctx.fillText(i18nLookup('radar', labels[i], labels[i]), lx, ly);
   }
 }
 
@@ -972,9 +975,41 @@ function renderHabilidades(player) {
     .map(col => renderStatRow(translateStat(col), player[col], col))
     .join('');
   return `<div class="player-section">
-    <h3 class="player-section-title">${t('player.abilities')}</h3>
+    <div class="sp-stat-mode">
+      <button type="button" aria-pressed="true" data-i18n="spdb.order">${t('spdb.order')}</button>
+      <button type="button" aria-pressed="false" data-i18n="spdb.categories">${t('spdb.categories')}</button>
+    </div>
     <div class="stats-list">${rows}</div>
   </div>`;
+}
+
+function setupStatViews(content, player) {
+  const list = content.querySelector('#tab-stats .stats-list');
+  const buttons = content.querySelectorAll('.sp-stat-mode button');
+  const rows = [...list.children];
+  const columns = STAT_COLUMNS_ORDERED.filter(col => player[col] !== undefined && player[col] !== '');
+  const categories = {
+    attack: STAT_COLUMNS_ORDERED.slice(0,9),
+    defence: ['Defensive Prowess','Ball Winning'],
+    physical: [...STAT_COLUMNS_ORDERED.slice(11,17),'Stamina'],
+    keeper: STAT_COLUMNS_ORDERED.slice(17,22),
+    other: STAT_COLUMNS_ORDERED.slice(23)
+  };
+  buttons.forEach((button,index) => button.onclick = () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+    if (!index) return list.replaceChildren(...rows);
+    const blocks = [];
+    for (const [key, fields] of Object.entries(categories)) {
+      const selected = rows.filter((_,i)=>fields.includes(columns[i]));
+      if (!selected.length) continue;
+      const block = document.createElement('section');
+      const title = document.createElement('h3');
+      title.textContent = t('spdb.'+key);
+      block.append(title,...selected);
+      blocks.push(block);
+    }
+    list.replaceChildren(...blocks);
+  });
 }
 
 function renderEstiloDeJuego(player) {
@@ -1022,7 +1057,9 @@ function appearanceSectionTitle(title) {
 }
 
 function appearanceFieldLabel(field) {
-  return i18nLookup('appearanceFields', field.col, field.label || field.col);
+  const label = field.label || field.col;
+  // Match the static editor fallback when a language lacks a PES entry.
+  return I18N_MAPS.appearanceFields?.[getCurrentLanguage()]?.[field.col] || label;
 }
 
 function appearanceEnumLabel(value) {
@@ -1123,7 +1160,7 @@ function renderAppearanceRow(label, value, imgPath, imageKey) {
   if (imgPath) {
     const fallback = `img/appearance/placeholder.webp`;
     valueHtml = `<span class="face-data-value face-data-with-img">
-      <img class="appearance-thumb" src="${imgPath}"
+      <img loading="lazy" width="42" height="42" class="appearance-thumb" src="${imgPath}"
         onerror="this.onerror=null;this.src='${fallback}'"
         alt="${imageKey || ''}" title="${value}">
       <span class="appearance-thumb-val">${value}</span>
@@ -1131,7 +1168,7 @@ function renderAppearanceRow(label, value, imgPath, imageKey) {
   } else {
     const VALUE_EXTRA_CLASS = { '-': ' face-data-dash', '*': ' face-data-na' };
     const extraClass = VALUE_EXTRA_CLASS[value] || '';
-    valueHtml = `<span class="face-data-value${extraClass}">${value}</span>`;
+    valueHtml = `<span dir="auto" class="face-data-value${extraClass}">${value}</span>`;
   }
   return `<div class="face-data-row">
     <span class="face-data-label">${escapeHtml(label)}</span>
@@ -1209,6 +1246,208 @@ function switchAppearanceSection(idx) {
   });
 }
 
+// A narrow desktop or a touch-enabled laptop is not a phone.
+function isEditorPhone() {
+  if (!navigator.maxTouchPoints) return false;
+  if (navigator.userAgentData) return navigator.userAgentData.mobile;
+  return /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent);
+}
+
+// The guide reuses the rendered rows, including equipment numbers and dependent fields.
+function setupRecreation(content, player) {
+  const root = content.querySelector('#tab-appearance');
+  const nav = root.querySelector('.appearance-section-nav');
+  if (!nav) return;
+  const panels = [...root.querySelectorAll('.face-section')];
+  const buttons = [...nav.children];
+  const zoom = document.createElement('dialog');
+  zoom.className = 'sp-kit-preview';
+  root.append(zoom);
+  function enlarge(image, label) {
+    const dismiss = document.createElement('button');
+    dismiss.type = 'button';
+    dismiss.textContent = t('spdb.close');
+    dismiss.onclick = () => zoom.close();
+    const preview = image.cloneNode();
+    preview.removeAttribute('class');
+    preview.removeAttribute('width');
+    preview.removeAttribute('height');
+    preview.alt = label;
+    zoom.replaceChildren(preview, document.createTextNode(label), dismiss);
+    zoom.showModal();
+  }
+  const refs = document.createElement('aside');
+  refs.className = 'sp-references';
+  const layout = document.createElement('div');
+  layout.className = 'sp-editor';
+  nav.before(layout);
+  layout.append(nav, root.querySelector('.appearance-section-panels'), refs);
+  const groups = [];
+  const select = document.createElement('select');
+  select.className = 'sp-index';
+  select.setAttribute('aria-label', t('spdb.index'));
+  layout.before(select);
+  panels.forEach((panel, section) => {
+    const button = buttons[section];
+    const name = button.textContent.trim();
+    const index = document.createElement('div');
+    button.after(index);
+    button.removeAttribute('onclick');
+    const first = groups.length;
+    button.onclick = () => { activate(first); linkToGroup(first); };
+    panel.querySelectorAll('.face-subsection').forEach((sub, n) => {
+      const title = sub.querySelector('h3')?.textContent || name;
+      const id = groups.length;
+      const rows = [...sub.querySelectorAll('.face-data-row')];
+      const link = document.createElement('button');
+      link.type = 'button';
+      link.textContent = title;
+      link.onclick = () => { activate(id); linkToGroup(id); };
+      if (title !== name) index.append(link);
+      select.add(new Option(title === name ? name : name+' / '+title, id));
+      groups.push({section, sub, rows, link, key: 'pes-'+section+'-'+n});
+      rows.forEach(row => {
+        row.tabIndex = 0;
+        row.setAttribute('role','button');
+        row.onclick = () => focusRow(row);
+        row.onkeydown = e => {
+          if (['Enter',' '].includes(e.key)) { e.preventDefault(); row.click(); }
+        };
+      });
+    });
+  });
+  let current = 0, offset = 0;
+  const key = 'spdb:guide:v5:'+player.Id;
+  // Share a subsection without hardcoding the language or slug.
+  const linkToGroup = id => {
+    const url = new URL(location.href);
+    url.hash = groups[id].key;
+    history.replaceState(history.state, '', url);
+    layout.scrollIntoView({block:'start'});
+  };
+
+  const guide = document.createElement('dialog');
+  guide.className = 'sp-guide';
+  guide.setAttribute('aria-label',t('spdb.recreate'));
+  guide.innerHTML = `<header><strong>${escapeHtml(player.Name)} · ${t('spdb.recreate')}</strong>
+    <button type="button" aria-label="${t('spdb.close')}">×</button></header>
+    <progress></progress><div class="sp-steps"></div>
+    <footer><output aria-live="polite"></output><button type="button">${t('spdb.prev')}</button><button class="sp-action" type="button"></button></footer>`;
+  if (isEditorPhone()) root.append(guide);
+  if (navigator.wakeLock) {
+    const option = document.createElement('label');
+    const toggle = document.createElement('input');
+    toggle.type = 'checkbox';
+    option.append(toggle, ' '+t('spdb.awake'));
+    guide.append(option);
+    let lock;
+    toggle.onchange = async () => {
+      if (!toggle.checked) return lock?.release();
+      try {
+        lock = await navigator.wakeLock.request('screen');
+        if (!guide.open || !toggle.checked) return lock.release();
+        lock.addEventListener('release', () => { toggle.checked = false; });
+      } catch { toggle.checked = false; }
+    };
+    guide.addEventListener('close', () => { toggle.checked = false; lock?.release(); });
+  }
+  const steps = guide.querySelector('.sp-steps');
+  const picker = select.cloneNode(true);
+  picker.classList.remove('sp-index');
+  steps.before(picker);
+  const [close,prev,next] = guide.querySelectorAll('button');
+  function focusRow(row) {
+    const group = groups[current];
+    offset = group.rows.indexOf(row);
+    group.rows.forEach(r => r.setAttribute('aria-pressed', r === row));
+    if (guide.open) {
+      const active = steps.children[offset];
+      [...steps.children].forEach(r => r.setAttribute('aria-pressed', r === active));
+      active.scrollIntoView({block:'nearest'});
+      const progress = guide.querySelector('progress');
+      progress.max = groups.reduce((sum,g)=>sum+g.rows.length,0);
+      progress.value = groups.slice(0,current).reduce((sum,g)=>sum+g.rows.length,offset+1);
+      guide.querySelector('output').textContent = (offset+1)+' / '+group.rows.length;
+      prev.disabled = progress.value === 1;
+      next.textContent = t(progress.value === progress.max ? 'spdb.finish':'spdb.next');
+      try { localStorage.setItem(key, JSON.stringify([current,offset])); } catch {}
+    }
+  }
+  function activate(id, start = 0) {
+    current = id;
+    const group = groups[id];
+    select.selectedIndex = picker.selectedIndex = id;
+    switchAppearanceSection(group.section);
+    buttons.forEach((b,i) => {
+      b.nextElementSibling.hidden = i !== group.section;
+      b.setAttribute('aria-expanded', i === group.section);
+    });
+    groups.forEach(g => {
+      g.sub.hidden = g !== group;
+      g.link.setAttribute('aria-current',g === group);
+    });
+    refs.innerHTML = `<h3>${t('spdb.reference')}</h3>`;
+    for (const row of group.rows) {
+      const image = row.querySelector('img');
+      if (!image) continue;
+      const figure = document.createElement('figure');
+      const caption = document.createElement('figcaption');
+      caption.textContent = row.textContent.trim().replace(/\s+/g,' ');
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-label',caption.textContent);
+      trigger.append(image.cloneNode());
+      trigger.onclick = () => enlarge(image,caption.textContent);
+      figure.append(trigger, caption);
+      refs.append(figure);
+    }
+    layout.classList.toggle('no-images',refs.children.length === 1);
+    if (guide.open) {
+      steps.replaceChildren(...group.rows.map(row => {
+        const clone = row.cloneNode(true);
+        clone.onclick = e => {
+          row.click();
+          if (e.target.matches('img')) enlarge(e.target, row.textContent.trim().replace(/\s+/g,' '));
+        };
+        clone.onkeydown = row.onkeydown;
+        return clone;
+      }));
+    }
+    focusRow(group.rows[start] || group.rows[0]);
+  }
+  select.onchange = () => { activate(select.selectedIndex); linkToGroup(current); };
+  picker.onchange = () => activate(picker.selectedIndex);
+  close.onclick = () => guide.close();
+  guide.addEventListener('close', () => {
+    if (location.hash.startsWith('#pes-')) {
+      const url = new URL(location.href);
+      url.hash = groups[current].key;
+      history.replaceState(history.state,'',url);
+    }
+  });
+  prev.onclick = () => offset ? focusRow(groups[current].rows[offset-1]) :
+    activate(current-1,groups[current-1].rows.length-1);
+  next.onclick = () => {
+    const row = groups[current].rows[offset+1];
+    if (row) return focusRow(row);
+    if (current+1 < groups.length) return activate(current+1);
+    try { localStorage.removeItem(key); } catch {}
+    guide.close();
+    activate(0);
+  };
+  content.querySelectorAll('[data-recreate]').forEach(btn => btn.onclick = () => {
+    guide.showModal();
+    activate(current,offset);
+  });
+  let saved;
+  if (isEditorPhone()) { try { saved = JSON.parse(localStorage.getItem(key)); } catch {} }
+  const linked = groups.findIndex(group => '#'+group.key === location.hash);
+  if (linked >= 0) {
+    activate(linked);
+    requestAnimationFrame(() => layout.scrollIntoView({block:'start'}));
+  } else if (groups[saved?.[0]]?.rows[saved[1]]) activate(saved[0],saved[1]);
+  else activate(0);
+}
 let playerNavAbortController;
 function initPlayerPageNavigation(content) {
   playerNavAbortController?.abort();
@@ -1498,7 +1737,7 @@ function tacticalProfileText(player, pesPosition, team) {
 function renderPlayerEditorial(player, team, pesPosition, similarPlayers) {
   const strengths = topPlayerStrengths(player, 5);
   const family = positionFamily(pesPosition);
-  const scoutingLink = typeof laqpPageUrl === 'function' ? laqpPageUrl('rankings.html') : 'rankings.html';
+  const scoutingLink = typeof laqpPageUrl === 'function' ? laqpPageUrl('/tools/scouting-master-league/') : '/tools/scouting-master-league/';
   const similarNames = (similarPlayers || []).slice(0, 3).map(item => item.player && item.player.Name).filter(Boolean);
 
   return `
@@ -1511,8 +1750,8 @@ function renderPlayerEditorial(player, team, pesPosition, similarPlayers) {
         </div>` : ''}
       <div class="player-context-links">
         <a href="${scoutingLink}">${t('player.openScouting')}</a>
-        <a href="${typeof laqpArticleUrl === 'function' ? laqpArticleUrl('sistema-medias-pes-2018', 'Como interpretar medias') : 'articulo.html?id=sistema-medias-pes-2018'}">${t('player.interpretRatings')}</a>
-        <a href="${typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html'}">${t('player.explorePlayers')}</a>
+        <a href="${typeof laqpArticleUrl === 'function' ? laqpArticleUrl('sistema-medias-pes-2018', 'Como interpretar medias') : '/guides/?id=sistema-medias-pes-2018'}">${t('player.interpretRatings')}</a>
+        <a href="${typeof laqpPageUrl === 'function' ? laqpPageUrl('/spider-patch-db/') : '/spider-patch-db/'}">${t('player.explorePlayers')}</a>
       </div>
       ${similarNames.length ? `<p class="player-editorial-note">${escapeHtml(t('player.similarNote', { players: similarNames.join(', ') }))}</p>` : ''}
     </section>`;
@@ -1792,15 +2031,17 @@ function updatePlayerComparison() {
     <div class="player-compare-metrics">
       <div><strong>${escapeHtml(source['OverallStats'])}</strong><span>OVR</span><strong>${escapeHtml(peer['OverallStats'])}</strong></div>
       <div><strong>${escapeHtml(translatePosition(getPesPosition(source)))}</strong><span>POS</span><strong>${escapeHtml(translatePosition(getPesPosition(peer)))}</strong></div>
-      ${metrics.map(key => `<div><strong>${a[key] ?? '–'}</strong><span>${key}</span><strong>${b[key] ?? '–'}</strong></div>`).join('')}
+      ${metrics.map(key => `<div><strong>${a[key] ?? '–'}</strong><span>${i18nLookup('radar', key, key)}</span><strong>${b[key] ?? '–'}</strong></div>`).join('')}
     </div><div class="player-compare-radars"><canvas id="compare-radar-a" width="240" height="240" aria-label="Radar de ${escapeHtml(source['Name'])}"></canvas><canvas id="compare-radar-b" width="240" height="240" aria-label="Radar de ${escapeHtml(peer['Name'])}"></canvas></div>`;
   drawRadar('compare-radar-a', a);
   drawRadar('compare-radar-b', b);
 }
 
-function renderEditedFaceStatus(edited, isScanned = false) {
-  const state = isScanned ? 'scanned' : edited === true ? 'edited' : edited === false ? 'unmarked' : 'unavailable';
-  return `<p class="player-face-status${state === 'edited' ? ' is-edited' : state === 'scanned' ? ' is-scanned' : ''}" title="${escapeHtml(t('player.faceStatusHelp'))}">${escapeHtml(t(`player.faceStatus.${state}`))}</p>`;
+// origin: laqp | generated | scanned | copied | none (js/edited-faces.js); null = registry unavailable.
+function renderEditedFaceStatus(origin) {
+  const key = origin ? window.LAQPEditedFaces.STATUS_KEYS[origin] : 'player.faceStatus.unavailable';
+  const classes = origin ? ` is-${origin}${origin === 'laqp' ? ' is-edited' : ''}` : '';
+  return `<p class="player-face-status${classes}" data-face-origin="${origin || ''}" title="${escapeHtml(t('player.faceStatusHelp'))}">${escapeHtml(origin ? window.LAQPEditedFaces.label(origin) : t(key))}</p>`;
 }
 
 function renderPlayerPage(player, team, appearance, typeLabel, playsForNational, baseCopyPlayerName, minifacePlayerName, isScanned, dorsal, similarPlayers = [], faceEdited = null) {
@@ -1830,6 +2071,7 @@ function renderPlayerPage(player, team, appearance, typeLabel, playsForNational,
     ${renderEstiloDeJuego(player)}${renderHabilidadesJugador(player)}${renderEstilosJuegoCOM(player)}
   </section>`;
 
+  const recreateAction = isEditorPhone() ? `<button type="button" class="sp-action" data-recreate>${t("spdb.recreate")}</button>` : '';
   const appearanceHtml = renderFaceData(appearance, player, baseCopyPlayerName, isScanned);
 
   const content = document.getElementById('player-content');
@@ -1854,13 +2096,7 @@ function renderPlayerPage(player, team, appearance, typeLabel, playsForNational,
     : '';
 
   content.innerHTML = `
-    <div class="breadcrumb-row"><nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="${typeof laqpPageUrl === 'function' ? laqpPageUrl('index.html') : 'index.html'}">${t('common.home')}</a>
-      <a href="${typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html'}">${t('common.database')}</a>
-      ${team.hasPublicPage ? `<a href="${clubUrl}">${escapeHtml(team.displayName)}</a>` : ''}
-      <span>${player['Name'] || t('player.unknown')}</span>
-    </nav></div>
-    <button class="back-btn" onclick="goBack()">◀ ${t('common.back')}</button>
+    <div class="breadcrumb-row"><a class="back-btn spdb-back" href="${escapeHtml(team.hasPublicPage ? clubUrl : (typeof laqpDatabaseUrl === 'function' ? laqpDatabaseUrl('players') : '/spider-patch-db/'))}" data-spdb-back>${t('common.back')}</a></div>
 
     <article class="player-profile-page">
       <header class="player-hero db-hero" id="player-summary">
@@ -1868,16 +2104,17 @@ function renderPlayerPage(player, team, appearance, typeLabel, playsForNational,
         <div class="player-hero-identity">
           <p class="db-eyebrow">${t('player.databaseProfile')}</p>
           <h1>${escapeHtml(player['Name'] || t('player.unknown'))}</h1>
-          ${renderEditedFaceStatus(faceEdited, isScanned)}
+          ${renderEditedFaceStatus(faceEdited)}
           <p class="player-hero-context">${crest}${clubName}<span><img class="player-hero-flag" src="${flagSrc(player['Country'])}" alt="" onerror="this.onerror=null;this.src='img/flags/default.webp'">${escapeHtml(nationalityName(player['Country']) || '')}</span>${dorsal ? `<span>#${escapeHtml(dorsal)}</span>` : ''}</p>
           <p class="player-hero-facts">${heroFacts.map(value => `<span>${escapeHtml(value)}</span>`).join('')}</p>
           ${squadContext.starter === true || squadContext.positionRank || squadContext.rank ? `<p class="player-hero-ranks">${squadContext.starter === true ? `<span>${t('player.starter')}</span>` : ''}${squadContext.positionRank ? `<span>${escapeHtml(t('player.positionRank', { rank: squadContext.positionRank, position: translatePosition(normalizePositionKey(squadContext.position)) }))}</span>` : ''}${squadContext.rank ? `<span>${escapeHtml(t('player.squadRank', { rank: squadContext.rank }))}</span>` : ''}</p>` : ''}
           ${typeLabel ? `<p class="player-hero-type">${escapeHtml(typeLabel)}</p>` : ''}
         </div>
-        <div class="player-hero-rating"><strong class="db-rating ${statColorClass(ovr)}">${escapeHtml(ovr)}</strong><span>${escapeHtml(posDisplay || '–')}</span></div>
-        <div class="player-hero-tools"><div data-miniface-control-host></div>${similarPlayers.length ? `<button type="button" class="player-compare-trigger" onclick="openPlayerComparison()">${t('player.comparePlayer')}</button>` : ''}</div>
+        <div class="player-hero-rating"><strong class="db-rating ${statColorClass(ovr)}">${escapeHtml(ovr)}</strong><span style="${positionBadgeStyle(pesPosition)}">${escapeHtml(posDisplay || '–')}</span></div>
+        <div class="player-hero-tools">${recreateAction}<div data-miniface-control-host></div>${similarPlayers.length ? `<button type="button" class="player-compare-trigger" onclick="openPlayerComparison()">${t('player.comparePlayer')}</button>` : ''}</div>
       </header>
 
+      <nav class="player-page-nav" aria-label="${t('player.summary')}"><a href="#player-summary">${t('player.summary')}</a><a href="#player-statistics">${t('player.stats')}</a><a href="#player-skills">${t('player.abilities')}</a><a href="#player-appearance">${t('player.appearance')}</a><a href="#player-technical">${t('player.pesData')}</a></nav>
       <div class="player-profile-header db-module-grid">
         <div class="player-header-info-col">
           ${renderPesProfile(player, footDisplay, favBtnHtml, playsForNational, minifacePlayerName)}
@@ -1899,7 +2136,7 @@ function renderPlayerPage(player, team, appearance, typeLabel, playsForNational,
       </div>
 
       ${renderPlayerStrengths(player)}
-      <nav class="player-page-nav" aria-label="${t('player.summary')}"><a href="#player-summary">${t('player.summary')}</a><a href="#player-statistics">${t('player.stats')}</a><a href="#player-skills">${t('player.abilities')}</a><a href="#player-appearance">${t('player.appearance')}</a><a href="#player-technical">${t('player.pesData')}</a></nav>
+
 
       <section class="profile-tabs" id="player-statistics" aria-labelledby="player-statistics-title">
         <h2 class="player-nav-section-title" id="player-statistics-title">${t('player.stats')}</h2>
@@ -1911,7 +2148,7 @@ function renderPlayerPage(player, team, appearance, typeLabel, playsForNational,
       <section class="profile-tabs" id="player-appearance" aria-labelledby="player-appearance-title">
         <h2 class="player-nav-section-title" id="player-appearance-title">${t('player.appearance')}</h2>
         <div id="tab-appearance" class="profile-tab-panel active">
-          <div class="appearance-info">
+          ${recreateAction}<div class="appearance-info">
             ${t('player.appearanceInfo')}
           </div>
           ${appearanceHtml}
@@ -1936,6 +2173,8 @@ function renderPlayerPage(player, team, appearance, typeLabel, playsForNational,
   if (control && controlHost) controlHost.append(control);
   window.LAQPMinifaces?.refresh(content);
   initPlayerPageNavigation(content);
+  setupRecreation(content, player);
+  setupStatViews(content, player);
 
   document.documentElement.classList.add('laqp-hydrated');
   content.style.display = 'block';
@@ -1946,7 +2185,8 @@ function renderPlayerPage(player, team, appearance, typeLabel, playsForNational,
   }
 
   // Update page title
-  document.title = `${player['Name'] || t('player.unknown')} - ${t('common.database')} PES`;
+  // Spider Patch DB ya trae el título SEO localizado desde el generador.
+  if (!(typeof laqpIsSpdbPage === 'function' && laqpIsSpdbPage())) document.title = `${player['Name'] || t('player.unknown')} - ${t('common.database')} PES`;
   const playerPath = typeof laqpPlayerUrl === 'function'
     ? laqpPlayerUrl(player['Id'], team.id, player['Name'])
     : `/player.html?id=${encodeURIComponent(player['Id'])}&team=${encodeURIComponent(team.id)}`;
@@ -2013,7 +2253,7 @@ function goBack() {
   if (document.referrer && new URL(document.referrer).hostname === window.location.hostname) {
     history.back();
   } else {
-    window.location.href = typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html';
+    window.location.href = typeof laqpPageUrl === 'function' ? laqpPageUrl('/spider-patch-db/') : '/spider-patch-db/';
   }
 }
 
@@ -2041,15 +2281,16 @@ async function boot() {
   }
 
   // Load all global CSV files in parallel (including optional override files)
-  const [playersText, teamsText, squadsText, appearancesText, originalPlayersText, scannedPlayersText, leaguesText, editedFacesText] = await Promise.all([
-    fetchText('database/All players exported.csv'),
+  const [playersText, teamsText, squadsText, appearancesText, originalPlayersText, scannedPlayersText, leaguesText, editedFacesText, generatedFacesText] = await Promise.all([
+    fetchText('database/spdb/players.csv'),
     fetchText('database/All teams exported.csv'),
     fetchText('database/All squads exported.csv'),
-    fetchText('database/All appeaarances exported.csv'),
-    fetchText('database/players_original.csv'),
+    document.getElementById('spdb-look') ? '' : fetchText('database/spdb/appearances.csv'),
+    fetchText('database/spdb/players_original.csv'),
     fetchText('database/scanned_players.csv'),
     fetchText('database/All leagues exported.csv'),
     fetchText('database/caras_editadas.csv', { cache: 'no-cache' }),
+    fetchText('database/caras_generadas.csv', { cache: 'no-cache' }),
   ]);
 
   if (!playersText || !teamsText) {
@@ -2128,7 +2369,9 @@ async function boot() {
     const pid = a['Id'];
     if (pid) appearanceMap[pid] = a;
   });
-  const appearance = appearanceMap[playerId] || null;
+  const embedded = document.getElementById('spdb-look');
+  const lookValues = embedded?.textContent.split(';');
+  const appearance = embedded ? Object.fromEntries(LOOK_COLS.map((column, i) => [column, lookValues[i]])) : appearanceMap[playerId] || null;
 
   // Miniface: always determined from the player's own ID in players_original.csv.
   const minifacePlayerName = originalPlayersMap[playerId] || null;
@@ -2180,18 +2423,16 @@ async function boot() {
   }
 
   const similarPlayers = findSimilarPlayers(player, teamId, playerRows, teamRows, squadRows, validTeamIds);
-  let faceEdited = document.body.dataset.faceEdited === '1' ? true
-    : document.body.dataset.faceEdited === '0' ? false : null;
-  if (editedFacesText) {
-    const parsed = parseCSV(editedFacesText.replace(/^\uFEFF/, ''));
-    if (parsed.headers.includes('Id') && parsed.headers.includes('Edited')) {
-      const record = parsed.rows.find(row => row.Id === player['Id']);
-      const value = String(record?.Edited || '0').toLowerCase();
-      faceEdited = ['1', 'true'].includes(value) ? true : ['0', 'false'].includes(value) ? false : null;
-    }
-  }
-  window.LAQPEditedFaces.configure(editedFacesText ? parseCSV(editedFacesText.replace(/^\uFEFF/, '')) : null, scannedPlayersText ? parseCSV(scannedPlayersText.replace(/^\uFEFF/, '')) : null);
-  renderPlayerPage(player, team, appearance, typeLabel, playsForNational, baseCopyPlayerName, minifacePlayerName, isScanned, dorsal, similarPlayers, faceEdited);
+  const csvRows = text => text ? parseCSV(text.replace(/^\uFEFF/, '')) : null;
+  const editedParsed = csvRows(editedFacesText);
+  const registryOk = Boolean(editedParsed?.headers?.includes('Id') && editedParsed.headers.includes('Edited') && scannedPlayersText);
+  window.LAQPEditedFaces.configure(registryOk ? editedParsed : null, csvRows(scannedPlayersText), csvRows(generatedFacesText),
+    idFace !== '0' ? [{ Id: playerId, Id_Face: idFace }] : []);
+  // The generated page already states the origin; the live CSVs win when they load correctly.
+  const generatedOrigin = document.body.dataset.faceOrigin || null;
+  const faceOrigin = registryOk ? window.LAQPEditedFaces.origin(playerId)
+    : (window.LAQPEditedFaces.ORIGINS.includes(generatedOrigin) ? generatedOrigin : null);
+  renderPlayerPage(player, team, appearance, typeLabel, playsForNational, baseCopyPlayerName, minifacePlayerName, isScanned, dorsal, similarPlayers, faceOrigin);
 }
 
 // ─── Error display ────────────────────────────────────────────────────────────
@@ -2213,7 +2454,7 @@ function showError(message) {
   const backLink = document.createElement('p');
   backLink.style.marginTop = '16px';
   const anchor = document.createElement('a');
-  anchor.href = typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html';
+  anchor.href = typeof laqpPageUrl === 'function' ? laqpPageUrl('/spider-patch-db/') : '/spider-patch-db/';
   anchor.style.color = 'var(--color-highlight)';
   anchor.textContent = t('common.backToDatabase');
   backLink.appendChild(anchor);

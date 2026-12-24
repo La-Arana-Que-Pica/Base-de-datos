@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Callable, Iterable
 from urllib.parse import quote
 
+from externo import salidas
 from miniface_paths import FOLDERS as MINIFACE_FOLDERS, MinifaceIndex, miniface_name
 from pes2018_overall import assign_overall
 
@@ -275,6 +276,8 @@ class GeneratorData:
     team_leagues: dict[str, list[dict[str, str]]] = field(default_factory=dict)
     edited_face_ids: set[str] = field(default_factory=set)
     scanned_face_ids: set[str] = field(default_factory=set)
+    generated_face_ids: set[str] = field(default_factory=set)
+    copied_face_ids: dict[str, str] = field(default_factory=dict)
 
 
 def escape(value: object) -> str:
@@ -476,6 +479,13 @@ def load_data(database_dir: Path, issues: IssueLogger) -> GeneratorData:
     face_rows = read_csv_file(database_dir / 'caras_editadas.csv', {'Id', 'Edited'}, issues, optional=True)
     data.edited_face_ids = {row['Id'] for row in face_rows
                             if row.get('Edited', '').lower() in {'1', 'true'} and row['Id'] not in data.scanned_face_ids}
+    # Caras creadas por el programa de LAqP (Face Creator). Mismo formato que caras_editadas.csv.
+    generated_rows = read_csv_file(database_dir / 'caras_generadas.csv', {'Id', 'Generated'}, issues, optional=True)
+    data.generated_face_ids = {row['Id'] for row in generated_rows
+                               if row.get('Generated', '').strip().lower() in {'1', 'true'}}
+    # Id_Face distinto de 0: el juego dibuja la cara de otro jugador.
+    data.copied_face_ids = {row['Id']: row['Id_Face'] for row in data.appearances
+                            if row.get('Id') and row.get('Id_Face', '').strip() not in {'', '0'}}
     for player in data.players:
         try:
             overall = assign_overall(player)
@@ -734,7 +744,7 @@ def build_content_index(project_root: Path, data: GeneratorData, version: str = 
     items: dict[str, dict[str, str]] = {}
     public_team_ids = set(data.team_leagues)
     team_paths = {
-        team_id: f"/team/{slugify(team.get('Name'), 'equipo')}-{quote(team_id)}/"
+        team_id: f"/spider-patch-db/teams/{slugify(team.get('Name'), 'equipo')}-{quote(team_id)}/"
         for team_id, team in data.team_by_id.items()
         if team_id in public_team_ids and team.get("Name", "").strip() not in {"", "-"}
     }
@@ -755,7 +765,7 @@ def build_content_index(project_root: Path, data: GeneratorData, version: str = 
             if not player_id:
                 continue
             name = entry.player.get("Name", "").strip() or f"Jugador {player_id}"
-            url = f"/player/{quote(team_id)}/{slugify(name, 'jugador')}-{quote(player_id)}/"
+            url = f"/spider-patch-db/players/{slugify(name, 'jugador')}-{quote(player_id)}/"
             player_candidates.setdefault(player_id, []).append((priority, team_id, url))
     for player_id, candidates in player_candidates.items():
         _priority, _team_id, url = sorted(candidates, key=lambda row: (row[0], row[1]))[0]
@@ -793,7 +803,7 @@ def build_content_index(project_root: Path, data: GeneratorData, version: str = 
     # externa de entrenadores no está presente en una regeneración parcial.
     manager_pages: dict[str, Path] = {}
     for root in dict.fromkeys((output_root or project_root, project_root)):
-        managers_root = root / "database" / "DTs"
+        managers_root = root / "managers"
         if not managers_root.is_dir():
             continue
         for page in managers_root.glob("*/index.html"):
@@ -809,7 +819,7 @@ def build_content_index(project_root: Path, data: GeneratorData, version: str = 
         if manager_id and title:
             items[f"manager:{manager_id}"] = {
                 "title": title,
-                "url": f"/database/DTs/{quote(page.parent.name, safe='')}/",
+                "url": f"/managers/{quote(page.parent.name, safe='')}/",
             }
 
     return {"schemaVersion": 1, "items": dict(sorted(items.items()))}
@@ -885,52 +895,6 @@ def asset_exists(project_root: Path, kind: str, item_id: str) -> bool:
     return (project_root / "img" / kind / f"{item_id}.webp").is_file()
 
 
-def scan_existing_aliases(project_root: Path, version: str) -> tuple[
-    dict[str, set[str]], dict[str, set[str]], dict[tuple[str, str], set[str]]
-]:
-    league_aliases: dict[str, set[str]] = {}
-    team_aliases: dict[str, set[str]] = {}
-    player_aliases: dict[tuple[str, str], set[str]] = {}
-    suffix_re = re.compile(r"-(\d+)$")
-
-    league_root = project_root / "league"
-    if league_root.is_dir():
-        for directory in league_root.iterdir():
-            match = suffix_re.search(directory.name) if directory.is_dir() else None
-            if match:
-                league_aliases.setdefault(match.group(1), set()).add(directory.name)
-
-    team_root = project_root / "team"
-    if team_root.is_dir():
-        for directory in team_root.iterdir():
-            match = suffix_re.search(directory.name) if directory.is_dir() else None
-            if match:
-                team_aliases.setdefault(match.group(1), set()).add(directory.name)
-
-    player_root = project_root / "player"
-    if player_root.is_dir():
-        for team_dir in player_root.iterdir():
-            if not team_dir.is_dir():
-                continue
-            team_id = team_dir.name
-            for directory in team_dir.iterdir():
-                match = suffix_re.search(directory.name) if directory.is_dir() else None
-                if match:
-                    player_aliases.setdefault((team_id, match.group(1)), set()).add(directory.name)
-
-    return league_aliases, team_aliases, player_aliases
-
-
-def safe_output_file(output_root: Path, relative_dir: Path) -> Path:
-    root = output_root.resolve()
-    target = (root / relative_dir / "index.html").resolve()
-    try:
-        target.relative_to(root)
-    except ValueError as error:
-        raise GenerationFatalError(f"Ruta de salida insegura: {target}") from error
-    return target
-
-
 def write_html(file_path: Path, content: str) -> bool:
     """Escribe atomicamente. Devuelve True si el contenido cambio."""
     file_path.parent.mkdir(parents=True, exist_ok=True)
@@ -961,6 +925,17 @@ def write_html(file_path: Path, content: str) -> bool:
     raise last_error
 
 
+def write_html_record(generator) -> object:
+    """Adaptador: write_html con el contador de archivos del generador."""
+    def write(file_path: Path, content: str, **_kwargs) -> bool:
+        if write_html(file_path, content):
+            generator.result.files_written += 1
+        else:
+            generator.result.files_unchanged += 1
+        return True
+    return write
+
+
 def league_key(league: dict[str, str]) -> tuple[str, str]:
     return league.get("league_id", ""), league.get("league_name", "")
 
@@ -980,16 +955,27 @@ class DatabaseGenerator:
         self.missing_only = False
         self.progress = progress or (lambda _stage, _current, _total, _message: None)
         self.issues = IssueLogger(
-            self.project_root / "Herramientas" / "Salidas" / "logs" / "generacion.log"
+            salidas(self.project_root) / "logs" / "generacion.log"
         )
         self.templates = TemplateEngine(resource_template_dir(self.project_root))
         self.result = GenerationResult(log_path=self.issues.path)
         self.canonical_files: list[tuple[Path, str]] = []
         self.generated_html_files: list[Path] = []
-        self.generated_links: list[tuple[Path, str]] = []
+        self._generated_html_set: set[Path] = set()
+        # Spider Patch DB: se completan en run(); _spdb_writer() los crea si se llama un paso suelto.
+        self.primary_team: dict[str, str] = {}
+        self.spdb = None
+        # Generación parcial: None = todo; si no, IDs elegidos (ver run(selection=...)).
+        self.selection: dict[str, set[str]] | None = None
+        # Enlaces de la última versión escrita de cada página (una página puede escribirse dos veces).
+        self._links_by_file: dict[Path, list[str]] = {}
 
     def _notify(self, stage: str, current: int, total: int, message: str) -> None:
         self.progress(stage, current, total, message)
+
+    @property
+    def generated_links(self) -> list[tuple[Path, str]]:
+        return [(path, url) for path, urls in self._links_by_file.items() for url in urls]
 
     def _record_write(self, file_path: Path, content: str, *, alias: bool = False) -> bool:
         try:
@@ -1004,12 +990,15 @@ class DatabaseGenerator:
                 self.result.files_unchanged += 1
             if alias:
                 self.result.aliases_updated += 1
-            if file_path.suffix.lower() == ".html" and file_path not in self.generated_html_files:
-                self.generated_html_files.append(file_path)
-                self.generated_links.extend(
-                    (file_path, html.unescape(url).strip())
+            if file_path.suffix.lower() == ".html":
+                if file_path not in self._generated_html_set:
+                    # Conjunto auxiliar: con ~60.000 páginas (5 idiomas) buscar en la lista era cuadrático.
+                    self._generated_html_set.add(file_path)
+                    self.generated_html_files.append(file_path)
+                self._links_by_file[file_path] = [
+                    html.unescape(url).strip()
                     for url in re.findall(r'''href=["']([^"']+)["']''', content, flags=re.IGNORECASE)
-                )
+                ]
                 if re.search(r"\{\{[A-Z0-9_]+\}\}", content):
                     self.issues.error(f"Placeholder sin reemplazar en {file_path}.")
             return True
@@ -1018,9 +1007,11 @@ class DatabaseGenerator:
             return False
 
     def _validate_assets(self, data: GeneratorData) -> None:
+        # Sólo lo que la web publica: la exportación trae además selecciones y equipos auxiliares sin competición.
+        published = {item.strip() for league in data.leagues for item in league.get("team_ids", "").split(",") if item.strip()}
         valid_team_ids = {
             team_id for team_id in data.rosters
-            if team_id in data.team_by_id and data.team_by_id[team_id].get("Name", "").strip() not in {"", "-"}
+            if team_id in published and team_id in data.team_by_id and data.team_by_id[team_id].get("Name", "").strip() not in {"", "-"}
         }
         referenced_player_ids = {
             entry.player.get("Id", "") for team_id in valid_team_ids for entry in data.rosters.get(team_id, [])
@@ -1066,14 +1057,33 @@ class DatabaseGenerator:
         else:
             self.result.files_unchanged += 1
         self.issues.info(f"Indice de contenido {'actualizado' if changed else 'sin cambios'}: {target}.")
+        self._generate_team_picker(data)
+
+    def _generate_team_picker(self, data: GeneratorData) -> None:
+        """Clubes y selecciones para elegir en el perfil: [id, nombre, ruta, 1 si es selección]. Pesa 60 veces menos que content-index."""
+        rows = sorted(
+            ([team_id, team["Name"].strip(), f"{slugify(team['Name'], 'equipo')}-{quote(team_id)}", int(team.get("Type") == "2")]
+             for team_id, team in data.team_by_id.items()
+             if team_id in data.team_leagues and team.get("Name", "").strip() not in {"", "-"}),
+            key=lambda row: row[1],
+        )
+        content = json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + "\n"
+        if write_html(self.output_root / "database" / "community-teams.json", content):
+            self.result.files_written += 1
+        else:
+            self.result.files_unchanged += 1
 
     def run(self, *, teams_only: bool = False, missing_only: bool = False,
             builder_index_only: bool = False, managers_only: bool = False,
             tactics_only: bool = False, content_index_only: bool = False,
             database_only: bool = False, players_only: bool = False, only: str | None = None,
-            refresh_coaches: bool = False, refresh_coach_ids: tuple[str, ...] = ()) -> GenerationResult:
+            refresh_coaches: bool = False, refresh_coach_ids: tuple[str, ...] = (),
+            selection: dict[str, set[str]] | None = None) -> GenerationResult:
         started = time.perf_counter()
         self.missing_only = missing_only
+        if selection is not None and not any(selection.get(kind) for kind in ("players", "teams", "leagues")):
+            raise GenerationFatalError("La generacion parcial necesita al menos un ID de jugador, equipo o competicion.")
+        self.selection = None
         selected_pages = {kind.strip() for kind in (only or "leagues,teams,players").split(",") if kind.strip()}
         if not selected_pages or selected_pages - {"leagues", "teams", "players"}:
             raise GenerationFatalError("--only admite leagues,teams,players separados por comas.")
@@ -1100,21 +1110,22 @@ class DatabaseGenerator:
                 synchronize_statistics(self.project_root, self.output_root, data, self._record_write)
             finally:
                 self.missing_only = preserve_existing
-            if not managers_only:
+            partial = selection is not None
+            if not managers_only and not partial:
                 self._generate_content_index(data)
             if content_index_only:
                 self.result.warnings = self.issues.warnings
                 self.result.errors = self.issues.errors
                 self.result.elapsed_seconds = time.perf_counter() - started
                 return self.result
-            if not managers_only and not tactics_only:
+            if not managers_only and not tactics_only and not partial:
                 self._generate_builder_index(data)
             if builder_index_only:
                 self.result.warnings = self.issues.warnings
                 self.result.errors = self.issues.errors
                 self.result.elapsed_seconds = time.perf_counter() - started
                 return self.result
-            if not teams_only and not managers_only and not tactics_only:
+            if not teams_only and not managers_only and not tactics_only and not partial:
                 self._validate_assets(data)
 
             # Las fichas de DT carecen de un ID numerico que las vincule con el
@@ -1159,27 +1170,19 @@ class DatabaseGenerator:
                 manager_paths_by_name[surname] = manager.url
                 manager_paths_by_name[f"{normalized_name[0]}. {surname}"] = manager.url
 
-            league_aliases, team_aliases, player_aliases = scan_existing_aliases(self.project_root, self.version)
+            # Spider Patch DB: /spider-patch-db/ en español y /en|pt|it|ar/spider-patch-db/.
+            # Las fichas antiguas (/player/, /team/, /league/) pasan a ser redirecciones.
+            import spider_patch_db as spdb_module
+            league_aliases, team_aliases, player_aliases = {}, {}, {}
             league_id_counts: dict[str, int] = {}
             for league in data.leagues:
                 league_id_counts[league.get("league_id", "")] = league_id_counts.get(league.get("league_id", ""), 0) + 1
-
-            league_paths = {
-                league_key(league): f"/league/{slugify(league['league_name'], 'liga')}-{quote(league['league_id'])}/"
-                for league in data.leagues
-            }
-            team_paths = {
-                team_id: f"/team/{slugify(team['Name'], 'equipo')}-{quote(team_id)}/"
-                for team_id, team in data.team_by_id.items()
-                if team_id in data.team_leagues and team.get("Name", "").strip() not in {"", "-"}
-            }
-            player_paths = {
-                (team_id, entry.player.get("Id", "")):
-                    f"/player/{quote(team_id)}/{slugify(entry.player.get('Name') or f'Jugador {entry.player.get("Id", "")}', 'jugador')}-{quote(entry.player.get('Id', ''))}/"
-                for team_id in data.rosters if team_id in team_paths
-                for entry in data.rosters.get(team_id, [])
-                if entry.player.get("Id", "")
-            }
+            league_paths, team_paths, player_paths, self.primary_team = spdb_module.build_paths(data, slugify, league_key)
+            self.spdb = spdb_module.SpdbWriter(
+                self.output_root, spdb_module.load_catalog(self.project_root, self.issues), self._record_write,
+            )
+            if selection is not None:
+                self.selection = self._expand_selection(data, selection, league_paths, team_paths, player_paths)
 
             def manager_path_for_coach(coach_name: str) -> str | None:
                 normalized_coach = normalize_extra(coach_name)
@@ -1255,8 +1258,8 @@ class DatabaseGenerator:
                     data, league_paths, team_paths, player_paths, team_aliases,
                     managers=managers, missing_only=missing_only,
                 )
-            if (not database_only or only is None) and not players_only:
-                self._remove_unpublished_club_pages(team_paths)
+            if (not database_only or only is None) and not players_only and self.selection is None:
+                self._remove_stale_spdb_pages("teams", set(team_paths.values()))
             if teams_only:
                 self._validate_output()
                 validate_internal_links(self.project_root, self.output_root, self.generated_html_files,
@@ -1267,14 +1270,32 @@ class DatabaseGenerator:
                 return self.result
             if "players" in selected_pages:
                 self._generate_players(data, league_paths, team_paths, player_paths, player_aliases)
+            if self.selection is not None:
+                # Solo las fichas elegidas: sin retirar paginas, sin indices, sitemaps ni directorios.
+                self._validate_output()
+                validate_internal_links(self.project_root, self.output_root, self.generated_html_files,
+                                        self.issues, self._notify, self.generated_links)
+                self.result.warnings = self.issues.warnings
+                self.result.errors = self.issues.errors
+                self.result.elapsed_seconds = time.perf_counter() - started
+                self.issues.info(
+                    f"Fin de generacion parcial. ligas={self.result.leagues}; equipos={self.result.teams}; "
+                    f"jugadores={self.result.players}; escritos={self.result.files_written}; "
+                    f"sin_cambios={self.result.files_unchanged}; errores={self.result.errors}; "
+                    f"segundos={self.result.elapsed_seconds:.2f}."
+                )
+                return self.result
+            if "players" in selected_pages:
                 if only is None:
-                    for page in remove_unpublished_player_pages(self.output_root, player_paths):
-                        self.issues.info(f'Ficha retirada, jugador fuera de los planteles publicados: {page}.')
+                    self._remove_stale_spdb_pages("players", set(player_paths.values()))
+            if only is None:
+                self._remove_stale_spdb_pages("competitions", set(league_paths.values()))
+            self._generate_spdb_support(data, league_paths, team_paths, player_paths)
             self._generate_database_sitemaps(league_paths, team_paths, player_paths)
             if database_only or players_only:
                 if database_only and only is None:
                     directory_result = generate_directories(self.project_root, self.output_root, data, player_paths, team_paths,
-                                         league_paths, self.issues, self._notify, self._record_write)
+                                         league_paths, self.issues, self._notify, self._record_write, spdb=self.spdb)
                     self.result.other_html += directory_result.other_html
                     manager_result = generate_managers(
                         self.project_root, self.output_root, COUNTRY_NAMES, self.issues,
@@ -1291,7 +1312,7 @@ class DatabaseGenerator:
                     self.result.other_html += tactic_result.other_html
                     hub_result = ExtraResult()
                     generate_database_hub(hub_result, self.project_root, self.output_root, data, player_paths,
-                                          team_paths, league_paths, self._record_write)
+                                          team_paths, league_paths, self._record_write, spdb=self.spdb)
                     self.result.other_html += hub_result.other_html
                     self._generate_content_index(data)
                 self._validate_output()
@@ -1319,7 +1340,7 @@ class DatabaseGenerator:
 
             directory_result = generate_directories(
                 self.project_root, self.output_root, data, player_paths, team_paths,
-                league_paths, self.issues, self._notify, self._record_write,
+                league_paths, self.issues, self._notify, self._record_write, spdb=self.spdb,
             )
             self.result.other_html += directory_result.other_html
 
@@ -1358,12 +1379,99 @@ class DatabaseGenerator:
         finally:
             self.issues.close()
 
+    def _expand_selection(self, data, selection, league_paths, team_paths, player_paths) -> dict[str, set[str]]:
+        """Una competicion incluye sus equipos y un equipo sus jugadores. Solo entidades publicadas."""
+        published_leagues = {league_id for (league_id, _name) in league_paths}
+        published_players = {pid for (_tid, pid) in player_paths}
+        leagues = {str(item).strip() for item in selection.get("leagues") or () if str(item).strip()}
+        teams = {str(item).strip() for item in selection.get("teams") or () if str(item).strip()}
+        players = {str(item).strip() for item in selection.get("players") or () if str(item).strip()}
+        for kind, wanted, known in (("competicion", leagues, published_leagues), ("equipo", teams, set(team_paths)),
+                                    ("jugador", players, published_players)):
+            for missing in sorted(wanted - known):
+                self.issues.warning(f"Generacion parcial: {kind} {missing} no existe o no esta publicado; se omite.")
+        for league in data.leagues:
+            if league.get("league_id", "").strip() in leagues:
+                teams.update(tid.strip() for tid in league.get("team_ids", "").split(",") if tid.strip() in team_paths)
+        teams &= set(team_paths)
+        for team_id in teams:
+            players.update(entry.player.get("Id", "") for entry in data.rosters.get(team_id, []))
+        players &= published_players
+        self.issues.info(f"Generacion parcial: {len(leagues & published_leagues)} competiciones, "
+                         f"{len(teams)} equipos, {len(players)} jugadores.")
+        return {"leagues": leagues & published_leagues, "teams": teams, "players": players}
+
+    def _spdb_writer(self):
+        if self.spdb is None:
+            import spider_patch_db as spdb_module
+            self.spdb = spdb_module.SpdbWriter(
+                self.output_root, spdb_module.load_catalog(self.project_root, self.issues), self._record_write,
+            )
+        return self.spdb
+
+    def _remove_stale_spdb_pages(self, segment: str, current: set[str]) -> None:
+        """Retira fichas generadas que ya no pertenecen a los planteles publicados."""
+        import shutil
+        from spider_patch_db import LANGUAGES, ROOT, localized_path
+        from spider_patch_db import redirect_page
+        if not current:
+            return  # Sin datos con que comparar: nunca vaciar la sección.
+        keep = {path.strip("/").split("/")[-1] for path in current}
+        # Misma entidad publicada con otra URL (p. ej. competición renombrada): redirigir en vez de borrar.
+        moved = {}
+        for path in current:
+            match = re.search(r"-(\d+)/?$", path)
+            if match:
+                moved[match.group(1)] = path
+        for lang in LANGUAGES:
+            root = self.output_root / localized_path(f"/{ROOT}/{segment}/", lang).strip("/")
+            if not root.is_dir():
+                continue
+            for directory in root.iterdir():
+                page = directory / "index.html"
+                if not directory.is_dir() or directory.name in keep or not page.is_file():
+                    continue
+                head = page.read_text(encoding="utf-8", errors="ignore")[:4000]
+                id_meta = re.search(r'<meta name="laqp-(?:player|team|league)-id" content="([^"]+)"', head)
+                if not id_meta:
+                    continue  # Solo páginas creadas por este generador.
+                if any(item.name != "index.html" for item in directory.iterdir()):
+                    continue
+                target = moved.get(id_meta.group(1))
+                if target:
+                    self._record_write(page, redirect_page(localized_path(target, lang)), alias=True)
+                    self.issues.info(f"Ficha de Spider Patch DB redirigida a su nueva URL: {page} -> {target}.")
+                    continue
+                shutil.rmtree(directory)
+                self.issues.info(f"Ficha retirada de Spider Patch DB: {page}.")
+
+    def _generate_spdb_support(self, data, league_paths, team_paths, player_paths) -> None:
+        """Datos livianos, mapa de rutas y redirecciones de las URLs anteriores."""
+        import spider_patch_db as spdb_module
+        counts = spdb_module.write_data_shards(self.project_root, self.output_root, data, team_paths, self._record_write)
+        self.issues.info(f"Spider Patch DB: datos livianos {counts}.")
+        player_by_id = {pid: path for (_tid, pid), path in player_paths.items()}
+        league_by_id = {league_id: path for (league_id, _name), path in league_paths.items()}
+        spdb_module.write_routes(self.output_root, player_by_id, team_paths, league_by_id, self._record_write)
+        redirects = spdb_module.write_legacy_redirects(
+            self.output_root, player_by_id, team_paths, league_by_id, self._record_write,
+        )
+        self.issues.info(f"Spider Patch DB: redirecciones de URLs anteriores {redirects}.")
+
     def _generate_database_sitemaps(self, league_paths, team_paths, player_paths):
-        for name, paths in [('database', ['/database/players/', '/database/teams/', '/database/leagues/', *league_paths.values(), *team_paths.values()]), ('players', list(player_paths.values()))]:
-            urls = ''.join(f'<url><loc>{SITE_URL}{escape(path)}</loc></url>\n' for path in sorted(set(paths)))
-            content = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n'
-            write_html(self.output_root / f'sitemap-{name}.xml', content)
-        # Keep other sections in the main sitemap while replacing database URLs.
+        import spider_patch_db as spdb_module
+        section = [spdb_module.hub_path(), *(spdb_module.view_path(view) for view in ("players", "teams", "leagues")),
+                   *league_paths.values(), *team_paths.values()]
+        names = spdb_module.write_sitemaps(self.output_root, section, list(player_paths.values()), write_html_record(self))
+        for stale in self.output_root.glob('sitemap-spider-patch-db-players-*.xml'):  # bloques de una base anterior más grande
+            if stale.name not in names:
+                stale.unlink()
+        # Los sitemaps ya enviados a buscadores pasan a ser índices de los nuevos.
+        index = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+            f'<sitemap><loc>{SITE_URL}/{name}</loc></sitemap>\n' for name in names) + '</sitemapindex>\n'
+        for legacy in ('sitemap-database.xml', 'sitemap-players.xml'):
+            write_html(self.output_root / legacy, index)
+        # sitemap.xml conserva el resto del sitio; la base de datos se declara por índice.
         import xml.etree.ElementTree as ET
         from urllib.parse import urlsplit
         source = self.output_root / 'sitemap.xml'
@@ -1372,17 +1480,23 @@ class DatabaseGenerator:
         if source.is_file():
             ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
             ET.register_namespace('', ns)
+            ET.register_namespace('xhtml', 'http://www.w3.org/1999/xhtml')
             tree = ET.fromstring(source.read_text(encoding='utf-8-sig'))
             if tree.tag == f'{{{ns}}}urlset':
                 for item in list(tree):
                     loc = item.find(f'{{{ns}}}loc')
                     path = urlsplit(loc.text or '').path if loc is not None else ''
-                    if re.match(r'^/(?:player|team|league)/|^/database/(?:v2/)?(?:players|teams|leagues)/', path):
+                    if re.match(r'^/(?:player|team|league)/|^/database/(?:v2/)?(?:players|teams|leagues)/|^/database\.html$|^/(?:(?:en|pt|it|ar)/)?spider-patch-db/', path):
                         tree.remove(item)
-                for path in sorted(set(['/database/players/', '/database/teams/', '/database/leagues/', *league_paths.values(), *team_paths.values(), *player_paths.values()])):
-                    item = ET.SubElement(tree, f'{{{ns}}}url')
-                    ET.SubElement(item, f'{{{ns}}}loc').text = SITE_URL + path
                 write_html(self.output_root / 'sitemap.xml', ET.tostring(tree, encoding='unicode', xml_declaration=True) + '\n')
+        robots = self.output_root / 'robots.txt'
+        if not robots.is_file():
+            robots = self.project_root / 'robots.txt'
+        if robots.is_file():
+            lines = [line for line in robots.read_text(encoding='utf-8-sig').splitlines()
+                     if not re.match(r'^Sitemap: https://laqp\.website/sitemap-spider-patch-db', line)]
+            lines += [f'Sitemap: {SITE_URL}/{name}' for name in names]
+            write_html(self.output_root / 'robots.txt', '\n'.join(lines).rstrip() + '\n')
 
     def _generate_leagues(
         self,
@@ -1398,6 +1512,8 @@ class DatabaseGenerator:
             league_id = league.get("league_id", "").strip()
             league_name = league.get("league_name", "").strip()
             self._notify("leagues", index, total, f"Generando ligas... {index} / {total}")
+            if self.selection is not None and league_id not in self.selection["leagues"]:
+                continue
             if not league_id or not league_name:
                 self.issues.error(f"Liga sin ID o nombre en la fila {index + 1}; se omitio.")
                 continue
@@ -1428,13 +1544,15 @@ class DatabaseGenerator:
                     f'<img src="img/teams/{escape(team_id)}.webp" alt="" width="46" height="46" loading="lazy" '
                     f'onerror="this.onerror=null;this.src=\'img/teams/default.webp\'">'
                     f'<span class="db-club-row-copy"><strong>{escape(team.get("Name") or team_id)}</strong>{face_badge(full_faces(data, team_id), True)}'
-                    f'<small>{len(roster)} jugadores</small></span>{badge}</a>'
+                    f'<small data-i18n="team.players" data-i18n-params=\'{{"count":{len(roster)}}}\'>{len(roster)} jugadores</small></span>{badge}</a>'
                 )
 
             league_average = str(round(sum(league_scores) / len(league_scores))) if league_scores else '-'
-            league_summary = f'<span>{len(teams)} equipos</span><span>{sum(len(data.rosters.get(team["Id"], [])) for team in teams)} jugadores</span>'
+            league_players = sum(len(data.rosters.get(team["Id"], [])) for team in teams)
+            league_summary = (f'<span data-i18n="db.teamCount" data-i18n-params=\'{{"count":{len(teams)}}}\'>{len(teams)} equipos</span>'
+                              f'<span data-i18n="team.players" data-i18n-params=\'{{"count":{league_players}}}\'>{league_players} jugadores</span>')
             if league_scores:
-                league_summary += f'<span>Media {league_average}</span>'
+                league_summary += f'<span><span data-i18n="common.overall">Media</span> {league_average}</span>'
 
             canonical_path = league_paths[league_key(league)]
             description = (
@@ -1456,18 +1574,10 @@ class DatabaseGenerator:
                 "TEAM_CARDS": "\n".join(cards),
             })
 
-            canonical_segment = canonical_path.strip("/").split("/")[-1]
-            target_segments = {canonical_segment}
-            if id_counts.get(league_id, 0) == 1:
-                target_segments.update(aliases.get(league_id, set()))
-            canonical_ok = False
-            for segment in sorted(target_segments):
-                file_path = safe_output_file(self.output_root, Path("league") / segment)
-                ok = self._record_write(file_path, content, alias=segment != canonical_segment)
-                if segment == canonical_segment:
-                    canonical_ok = ok
-                    self.canonical_files.append((file_path, f'name="laqp-league-id" content="{escape(league_id)}"'))
-            if canonical_ok:
+            seo = {"title": "spdb.seo.competitionTitle", "description": "spdb.seo.competitionDesc",
+                   "params": {"competition": league_name, "count": len(teams)}}
+            if self._spdb_writer().write(canonical_path, content, seo):
+                self.canonical_files.append((self._spdb_writer().target(canonical_path, "es"), f'name="laqp-league-id" content="{escape(league_id)}"'))
                 self.result.leagues += 1
 
     def _generate_teams(
@@ -1486,7 +1596,7 @@ class DatabaseGenerator:
                                 COUNTRY_NAMES, corrected_overall, managers or [])
         team_ids = [
             team_id for team_id in data.rosters
-            if team_id in team_paths
+            if team_id in team_paths and (self.selection is None or team_id in self.selection["teams"])
         ]
         total = len(team_ids)
         for index, team_id in enumerate(team_ids, start=1):
@@ -1495,7 +1605,7 @@ class DatabaseGenerator:
             team_name = team.get("Name", "").strip()
             league_links = []
             for league in data.team_leagues.get(team_id, []):
-                path = league_paths.get(league_key(league), "database.html")
+                path = league_paths.get(league_key(league), "/spider-patch-db/")
                 league_links.append(f'<a href="{escape(path)}">{escape(league.get("league_name") or league.get("league_id"))}</a>')
             league_html = ", ".join(league_links) or "-"
 
@@ -1515,18 +1625,12 @@ class DatabaseGenerator:
                 "OG_IMAGE_URL": escape(f"{SITE_URL}/img/teams/{quote(team_id)}.webp"),
             })
 
-            canonical_segment = canonical_path.strip("/").split("/")[-1]
-            target_segments = {canonical_segment, *aliases.get(team_id, set())}
-            canonical_ok = False
-            for segment in sorted(target_segments):
-                file_path = safe_output_file(self.output_root, Path("team") / segment)
-                if missing_only and file_path.is_file():
-                    continue
-                ok = self._record_write(file_path, content, alias=segment != canonical_segment)
-                if segment == canonical_segment:
-                    canonical_ok = ok
-                    self.canonical_files.append((file_path, f'name="laqp-team-id" content="{escape(team_id)}"'))
-            if canonical_ok:
+            if missing_only and self._spdb_writer().target(canonical_path, "es").is_file():
+                continue
+            seo = {"title": "spdb.seo.teamTitle", "description": "spdb.seo.teamDesc",
+                   "params": {"team": team_name, "count": len(data.rosters.get(team_id, []))}}
+            if self._spdb_writer().write(canonical_path, content, seo):
+                self.canonical_files.append((self._spdb_writer().target(canonical_path, "es"), f'name="laqp-team-id" content="{escape(team_id)}"'))
                 self.result.teams += 1
 
     def _remove_unpublished_club_pages(self, team_paths: dict[str, str]) -> None:
@@ -1559,13 +1663,28 @@ class DatabaseGenerator:
         player_paths: dict[tuple[str, str], str],
         aliases: dict[tuple[str, str], set[str]],
     ) -> None:
-        from generador_clubes import context_style
+        from generador_clubes import context_style, face_origin, FACE_ORIGINS
+        # Una ficha por jugador, con su equipo principal (primer club o selección).
+        self._spdb_writer()
+        if not self.primary_team:
+            for team_id_key, pid_key in player_paths:
+                self.primary_team.setdefault(pid_key, team_id_key)
         memberships = [
             (team_id, entry)
             for team_id in data.rosters
             if team_id in team_paths
             for entry in data.rosters.get(team_id, [])
+            if self.primary_team.get(entry.player.get("Id", "")) == team_id
+            and (self.selection is None or entry.player.get("Id", "") in self.selection["players"])
         ]
+        other_teams: dict[str, list[str]] = {}
+        for team_id in data.rosters:
+            if team_id not in team_paths:
+                continue
+            for entry in data.rosters.get(team_id, []):
+                pid = entry.player.get("Id", "")
+                if pid and self.primary_team.get(pid) != team_id:
+                    other_teams.setdefault(pid, []).append(team_id)
         formation_by_team = {row.get('Id', ''): row for row in data.formations}
         appearance_by_player = {row.get('Id', ''): row for row in data.appearances}
         total = len(memberships)
@@ -1600,14 +1719,18 @@ class DatabaseGenerator:
 
             league_links = []
             for league in data.team_leagues.get(team_id, []):
-                path = league_paths.get(league_key(league), "database.html")
+                path = league_paths.get(league_key(league), "/spider-patch-db/")
                 league_links.append(f'<a href="{escape(path)}">{escape(league.get("league_name") or league.get("league_id"))}</a>')
             league_html = ", ".join(league_links) or "-"
+            extra_teams = "".join(
+                f'<li><span data-i18n="spdb.otherTeams">También juega en</span>: <a href="{escape(team_paths[other])}">{escape(data.team_by_id[other].get("Name") or other)}</a></li>'
+                for other in other_teams.get(player_id, [])
+            )
             stat_rows = []
             for column, label in PLAYER_STATS:
                 value = player.get(column, "").strip()
                 if value:
-                    stat_rows.append(f"<tr><th scope='row'>{escape(label)}</th><td>{escape(value)}</td></tr>")
+                    stat_rows.append(f'<tr><th scope="row" data-i18n-map="stats" data-i18n-key="{escape(column)}">{escape(label)}</th><td>{escape(value)}</td></tr>')
 
             country_id = player.get("Country", "").strip()
             country_name = COUNTRY_NAMES.get(country_id, country_id or "-")
@@ -1615,12 +1738,14 @@ class DatabaseGenerator:
                 f"{player_name} para PES 2018 actualizado: stats, media {overall}, equipo {team_name}, "
                 "posicion, dorsal, datos de apariencia y referencias para editar su cara/miniface."
             )
+            origin = face_origin(data, player_id)
             content = self.templates.render("player", {
                 "PLAYER_ID": escape(player_id),
                 "FACE_EDITED": '1' if player_id in data.edited_face_ids and player_id not in data.scanned_face_ids else '0',
-                "FACE_STATUS_CLASS": ' is-scanned' if player_id in data.scanned_face_ids else ' is-edited' if player_id in data.edited_face_ids and player_id not in data.scanned_face_ids else '',
-                "FACE_STATUS_KEY": 'player.faceStatus.scanned' if player_id in data.scanned_face_ids else 'player.faceStatus.edited' if player_id in data.edited_face_ids else 'player.faceStatus.unmarked',
-                "FACE_STATUS_TEXT": 'Escaneado en PES 2018' if player_id in data.scanned_face_ids else 'Cara editada por LAqP' if player_id in data.edited_face_ids else 'Cara no marcada como editada',
+                "FACE_ORIGIN": origin,
+                "FACE_STATUS_CLASS": f' is-{origin}' + (' is-edited' if origin == 'laqp' else ''),
+                "FACE_STATUS_KEY": FACE_ORIGINS[origin][0],
+                "FACE_STATUS_TEXT": FACE_ORIGINS[origin][1],
                 "TEAM_ID": escape(team_id),
                 "PLAYER_NAME": escape(player_name),
                 "TEAM_NAME": escape(team_name),
@@ -1632,6 +1757,9 @@ class DatabaseGenerator:
                 "GLOVES_ID": escape(appearance.get('Gloves') or '-'),
                 "PES_TECH_ROWS": technical_html,
                 "LEAGUE_LINKS": league_html,
+                "OTHER_TEAMS": extra_teams,
+                "POSITION_KEY": escape(position_key(player.get("POS", "")) or "-"),
+                "FOOT_KEY": "filters.left" if str(player.get("Foot", "")).strip().lower() == "true" else "filters.right",
                 "TITLE": escape(f"{player_name} PES 2018 Actualizado - Stats, Cara y Media"),
                 "DESCRIPTION": escape(description),
                 "CANONICAL_URL": escape(f"{SITE_URL}{canonical_path}"),
@@ -1651,16 +1779,11 @@ class DatabaseGenerator:
                 "STATS_ROWS": "".join(stat_rows),
             })
 
-            canonical_segment = canonical_path.strip("/").split("/")[-1]
-            target_segments = {canonical_segment, *aliases.get((team_id, player_id), set())}
-            canonical_ok = False
-            for segment in sorted(target_segments):
-                file_path = safe_output_file(self.output_root, Path("player") / team_id / segment)
-                ok = self._record_write(file_path, content, alias=segment != canonical_segment)
-                if segment == canonical_segment:
-                    canonical_ok = ok
-                    self.canonical_files.append((file_path, f'name="laqp-player-id" content="{escape(player_id)}"'))
-            if canonical_ok:
+            seo = {"editor": appearance, "title": "spdb.seo.playerTitle", "description": "spdb.seo.playerDesc",
+                   "params": {"name": player_name, "team": team_name, "overall": overall,
+                              "position": {"map": "positions", "key": position_key(player.get("POS", "")), "fallback": pos}}}
+            if self._spdb_writer().write(canonical_path, content, seo):
+                self.canonical_files.append((self._spdb_writer().target(canonical_path, "es"), f'name="laqp-player-id" content="{escape(player_id)}"'))
                 self.result.players += 1
 
     def _validate_output(self) -> None:
@@ -1704,6 +1827,20 @@ def cli_progress(stage: str, current: int, total: int, message: str) -> None:
         print(message, flush=True)
 
 
+def parse_selection(args: argparse.Namespace) -> dict[str, set[str]] | None:
+    """--players/--teams/--leagues: IDs separados por comas o espacios; @archivo lee uno por linea."""
+    selection = {}
+    for kind in ("players", "teams", "leagues"):
+        values = []
+        for raw in getattr(args, kind, None) or ():
+            if raw.startswith("@"):
+                raw = Path(raw[1:]).read_text(encoding="utf-8-sig")
+            values.extend(item for item in re.split(r"[\s,;]+", raw) if item)
+        if values:
+            selection[kind] = set(values)
+    return selection or None
+
+
 def run_cli(args: argparse.Namespace) -> int:
     try:
         project_root = find_project_root(args.project_root)
@@ -1726,6 +1863,7 @@ def run_cli(args: argparse.Namespace) -> int:
             tactics_only=args.tactics_only,
             refresh_coaches=args.refresh_coaches,
             refresh_coach_ids=tuple(args.refresh_coach or ()),
+            selection=parse_selection(args),
         )
     except GenerationFatalError as error:
         print(f"Error fatal: {error}", file=sys.stderr)
@@ -1866,6 +2004,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--only", help="Familias de fichas para el generador auxiliar: leagues,teams,players.")
     parser.add_argument("--database-only", action="store_true", help="Regenera solo la Base de Datos: portada, jugadores, equipos, ligas, directorios, DTs, tacticas, indices y sitemaps.")
     parser.add_argument("--players-only", action="store_true", help="Regenera solo fichas de jugadores con la plantilla compartida.")
+    parser.add_argument("--players", action="append", metavar="IDS", help="Generacion parcial: solo estas fichas de jugador (IDs separados por comas, o @archivo).")
+    parser.add_argument("--teams", action="append", metavar="IDS", help="Generacion parcial: estos equipos y las fichas de sus jugadores.")
+    parser.add_argument("--leagues", action="append", metavar="IDS", help="Generacion parcial: estas competiciones, sus equipos y sus jugadores.")
     parser.add_argument("--teams-only", action="store_true", help="Regenera solamente las fichas de equipos y sus aliases.")
     parser.add_argument("--missing-only", action="store_true", help="Conserva los HTML existentes al generar fichas o directorios.")
     parser.add_argument("--builder-index-only", action="store_true", help="Regenera solo el indice liviano del Creador de alineaciones.")

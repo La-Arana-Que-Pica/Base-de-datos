@@ -1,0 +1,1 @@
+window.LAQP_PAGE_STRINGS={};

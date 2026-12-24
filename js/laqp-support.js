@@ -1,7 +1,7 @@
 /* Apoyo voluntario a LAqP — componente único reutilizado en:
- *  · el footer general (y el footer de Spider Patch), con id="apoyar-laqp";
  *  · una invitación compacta después de las descargas de Spider Patch;
- *  · un acceso secundario «❤️ Apoyar LAqP» en el menú.
+ *  · un acceso secundario «❤️ Apoyar LAqP» en el menú, que lleva a la página de apoyo.
+ * La franja del pie (id="apoyar-laqp") es parte del pie único: Herramientas/Recursos/Sitio/pie.json.
  * Solo enlaces a plataformas oficiales configurados en /database/community.json → support.
  * Una opción sin enlace válido no se muestra; si no hay ninguna, el componente no aparece.
  * Sin ventanas emergentes, contadores ni bloqueos: nada depende de colaborar.
@@ -97,7 +97,7 @@
 
   function language() {
     const root = document.documentElement;
-    const spider = root.dataset.spiderLanguage;
+    const spider = root.dataset.spiderLanguage || root.dataset.pageLanguage;
     if (spider && TEXT[spider]) return spider;
     try {
       if (typeof i18nPageSupportsTranslations === 'function' && i18nPageSupportsTranslations() && typeof getCurrentLanguage === 'function') {
@@ -123,6 +123,12 @@
       } catch { return []; }
     });
   }
+
+  // Página de apoyo en el idioma actual (español en la raíz).
+  function supportPageUrl(lang) {
+    return lang === 'es' ? '/support/' : '/' + lang + '/support/';
+  }
+  const isSupportPage = () => !!document.querySelector('[data-laqp-support-page]');
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -160,21 +166,13 @@
     intro.append(heading, el('p', 'laqp-support-body', compact ? tr.downloadBody : tr.body));
     if (!compact) intro.append(el('p', 'laqp-support-note', tr.note));
     const about = el('a', 'laqp-support-about', tr.about + (lang === 'ar' ? ' ←' : ' →'));
-    about.href = '/acerca-de.html';
+    about.href = '/about/';
     intro.append(about);
     const list = el('ul', 'laqp-support-options');
     list.setAttribute('aria-label', tr.region);
     for (const option of options) { const li = el('li'); li.append(optionLink(option, tr, compact)); list.append(li); }
     section.append(intro, list);
     return section;
-  }
-
-  function mountFooter(options) {
-    const footer = document.querySelector('.site-footer');
-    if (!footer || footer.querySelector('.laqp-support--footer')) return;
-    const section = create(options, 'footer');
-    section.id = 'apoyar-laqp';
-    footer.prepend(section);
   }
 
   function mountDownloads(options) {
@@ -190,45 +188,39 @@
     if (!nav || nav.querySelector('.site-support-link')) return;
     const tr = TEXT[language()];
     const link = el('a', 'header-nav-link site-support-link');
-    link.href = '#apoyar-laqp';
+    link.href = supportPageUrl(language());
     const heart = el('span', 'site-support-heart', '❤️');
     heart.setAttribute('aria-hidden', 'true');
     link.append(heart, el('span', 'site-support-label', ' ' + tr.nav));
     link.setAttribute('aria-label', tr.nav);
-    link.addEventListener('click', event => {
-      const target = document.getElementById('apoyar-laqp');
-      if (!target) return;
-      event.preventDefault();
-      target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-    });
-    nav.insertBefore(link, nav.querySelector('.site-account-fallback'));
+    if (isSupportPage()) link.setAttribute('aria-current', 'page');
+    // Menú común: el acceso vive en el grupo del menú de celular (cuenta, Discord y colaboración).
+    const mobile = nav.querySelector('.site-nav-mobile');
+    if (mobile) { link.classList.add('site-support-mobile'); mobile.append(link); }
+    else nav.insertBefore(link, nav.querySelector('.site-account-fallback'));
   }
 
   function loadStyles() {
     if (document.querySelector('link[data-laqp-support]')) return;
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '/css/laqp-support.css?v=20261110';
+    link.href = '/css/laqp-support.css?v=20261222';
     link.dataset.laqpSupport = '';
     document.head.append(link);
   }
 
   async function init() {
     const getConfig = window.laqpCommunityConfig || (() => fetch('/database/community.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})));
-    const options = validOptions(await getConfig());
-    if (!options.length) return; // nada configurado: no se muestra ningún botón
     loadStyles();
-    mountFooter(options);
-    mountDownloads(options);
+    const options = validOptions(await getConfig());
+    if (options.length && !isSupportPage()) mountDownloads(options);
     // El menú se re-renderiza al cargar; se agrega el acceso cuando ya está listo.
     mountNav();
     const nav = document.querySelector('#header .header-nav');
     if (nav) new MutationObserver(() => mountNav()).observe(nav, { childList: true });
   }
 
-  window.LAQPSupport = { create, validOptions };
+  window.LAQPSupport = { create, validOptions, supportPageUrl };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
 })();

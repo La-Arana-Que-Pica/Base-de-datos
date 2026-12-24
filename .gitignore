@@ -36,3 +36,10 @@ Herramientas/Salidas/logs/generacion.log
 .env
 .env.*
 !.env.example
+
+# Tanda Final: audio sin licencia verificada (sólo pruebas locales, ver Herramientas/Recursos/Audio-Penales/PROCEDENCIA.md)
+/assets/audio/penales/local/
+/Herramientas/Recursos/Audio-Penales/originales/crowd-goal.mp3
+
+# Maquetas y material privado de diseño: solo locales, nunca se versionan ni publican.
+/Referencias_de_diseno/

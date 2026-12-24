@@ -1,0 +1,1 @@
+window.LAQP_PAGE_STRINGS={"Continuar":"Continue","Ahorcado Futbolero":"Football Hangman","Ranking de juegos de fútbol":"Football games ranking","hace {0} h":"{0} h ago","hace {0} min":"{0} min ago","Jugar":"Play","Nuevo":"New","Abrir":"Open"};

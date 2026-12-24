@@ -1,0 +1,34 @@
+{
+ "meta": {
+  "que": "Políticas de fichajes estrictas y públicas. Sólo se agregan con una fuente verificable; las tendencias salen de mercado.json.",
+  "actualizado": "2026-12-22"
+ },
+ "clubes": {
+  "258": {
+   "club": "258",
+   "regla": "Sólo juega con futbolistas nacidos o formados en Euskal Herria.",
+   "motivo": "Cumple la política del club: nació o se formó en la zona",
+   "zona": "vasca",
+   "formados": ["258", "196", "263", "4145", "4146"],
+   "criterio": "Se acepta a quien nació en una localidad vasca o navarra (lugar de nacimiento de la fuente de mercado), a quien se formó en un club de la zona y a quien ya jugó en el Athletic.",
+   "fuentes": ["https://www.athletic-club.eus/en/philosophy"],
+   "verificado": "2026-12-22"
+  },
+  "4001": {
+   "club": "4001",
+   "regla": "Sólo juega con futbolistas mexicanos, sin naturalizados.",
+   "motivo": "Cumple la política del club: es mexicano",
+   "nacionalidad": "124",
+   "excluidos": ["61171", "105576", "115237", "117632"],
+   "criterio": "La base sólo indica la nacionalidad deportiva: los naturalizados conocidos se excluyen por ID.",
+   "fuentes": ["https://www.record.com.mx/historia/el-mercado-mexicoamericano-la-nueva-base-del-rebano-2026060903000266601"],
+   "verificado": "2026-12-22"
+  }
+ },
+ "zonas": {
+  "vasca": {
+   "paises": ["Spain", "France"],
+   "localidades": ["Abadiño", "Aia", "Altsasu", "Alsasua", "Amorebieta-Etxano", "Amurrio", "Anoeta", "Ansoain", "Ansoáin", "Antsoain", "Arrasate", "Arrigorriaga", "Arre", "Astigarraga", "Azkoitia", "Azpeitia", "Barakaldo", "Barañáin", "Barañain", "Bariáin", "Barrika", "Basauri", "Bayonne", "Beasain", "Berango", "Berbinzana", "Bergara", "Bermeo", "Biarritz", "Bilbao", "Burlada", "Busturia", "Cascante", "Cintruénigo", "Corella", "Derio", "Donostia-San Sebastián", "Durango", "Eibar", "Elgoibar", "Elizondo", "Ermua", "Errenteria", "Esquiroz", "Estella", "Etxauri", "Galdakao", "Gallarta", "Garinoain", "Gernika", "Getaria", "Getxo", "Gorliz", "Hernani", "Hondarribia", "Ibero", "Igorre", "Irun", "Iruña", "Laguardia", "Larraga", "Leioa", "Lesaka", "Lezo", "Llodio", "Luiaondo", "Mundaka", "Mungia", "Murchante", "Mutriku", "Noáin", "Oiartzun", "Ondarroa", "Ordizia", "Oñati", "Pamplona", "Portugalete", "San Sebastián", "Santurtzi", "Sarriguren", "Sestao", "Sopela", "Tafalla", "Tolosa", "Tudela", "Valtierra", "Villaba", "Vitoria", "Vitoria-Gasteiz", "Zalla", "Zarautz", "Zizur Mayor", "Zumaia", "Zumarraga"]
+  }
+ }
+}

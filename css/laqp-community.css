@@ -1,0 +1,167 @@
+/* Mi cuenta, perfiles y moderación. Sólo se carga en esas páginas. */
+.laqp-account-page, .laqp-public-profile-page { box-sizing: border-box; width: min(1080px, calc(100% - 32px)); min-height: 60vh; margin: 26px auto 56px; color: var(--account-text); text-align: start; }
+:is(.laqp-account-page, .laqp-public-profile-page) *, .laqp-hero { box-sizing: border-box; }
+:is(.laqp-account-page, .laqp-public-profile-page) [hidden] { display: none !important; }
+:is(.laqp-account-page, .laqp-public-profile-page) :is(h1, h2, h3) { color: inherit; letter-spacing: 0; }
+.laqp-page-state { display: grid; justify-items: center; gap: 14px; max-width: 520px; margin: 12vh auto; text-align: center; }
+.laqp-page-state h1 { margin: 0; font-size: 29px; }
+.laqp-page-state p { margin: 0; color: var(--account-muted); line-height: 1.55; }
+
+/* ── Pestañas de la cuenta ── */
+.laqp-account-nav { display: flex; gap: 6px 26px; margin-bottom: 24px; border-bottom: 1px solid var(--account-line); overflow-x: auto; scrollbar-width: none; }
+.laqp-account-nav a { flex: none; padding: 14px 2px; border-bottom: 3px solid transparent; color: var(--account-muted); font-size: 15px; font-weight: 700; text-decoration: none; }
+.laqp-account-nav a:hover { color: var(--account-text); }
+.laqp-account-nav a:focus-visible { outline-offset: -3px; }
+.laqp-account-nav a[aria-current] { border-color: var(--account-warm); color: var(--account-text); }
+.laqp-account-nav .is-staff { margin-inline-start: auto; color: var(--account-warm); }
+.laqp-panel-head { margin-bottom: 18px; }
+.laqp-panel-head h1 { margin: 0; font-size: 27px; }
+.laqp-panel-head p { margin: 6px 0 0; color: var(--account-muted); line-height: 1.5; }
+
+/* ── Portada del perfil: una camiseta más que una ficha ── */
+.laqp-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: 148px minmax(0, 1fr) auto; gap: 20px 28px; align-items: center; padding: 34px 32px 30px; border-radius: 20px; overflow: hidden; background: linear-gradient(115deg, rgba(255, 150, 63, .17), transparent 42%), linear-gradient(295deg, rgba(48, 223, 196, .15), transparent 46%), var(--laqp-graphite-850, #1c1c1c); }
+.laqp-hero-mark { position: absolute; z-index: -1; inset-block-start: 50%; inset-inline-end: -40px; width: 340px; height: 340px; object-fit: contain; opacity: .09; translate: 0 -50%; filter: grayscale(.4); }
+.laqp-hero-avatar { width: 148px; height: 148px; box-shadow: 0 0 0 4px var(--laqp-graphite-850, #1c1c1c), 0 0 0 6px var(--account-accent); }
+.laqp-hero.is-official .laqp-hero-avatar { box-shadow: 0 0 0 4px var(--laqp-graphite-850, #1c1c1c), 0 0 0 6px var(--account-warm); }
+.laqp-hero-copy { min-width: 0; }
+.laqp-hero-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.laqp-hero-title h1 { margin: 0; font-size: clamp(25.5px, 4vw, 37px); line-height: 1.1; overflow-wrap: anywhere; }
+.laqp-hero-title .laqp-role-badge { font-size: 13.5px; }
+.laqp-hero-user { margin: 4px 0 0; color: var(--account-muted); }
+.laqp-hero-bio { max-width: 60ch; margin: 12px 0 0; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.laqp-hero-bio.is-empty { color: var(--account-muted); }
+.laqp-hero-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 10px 0 0; padding: 0; color: #cfcfcf; font-size: 14px; list-style: none; }
+.laqp-hero-friends { min-height: 40px; padding: 0; border: 0; background: none; color: var(--account-accent); font: inherit; font-weight: 800; cursor: pointer; }
+.laqp-hero-friends:hover { text-decoration: underline; }
+.laqp-hero-actions { grid-area: 1 / 3; display: grid; gap: 8px; align-self: start; min-width: 170px; }
+.laqp-relation { display: grid; gap: 8px; }
+.laqp-relation:empty { display: none; }
+.laqp-relation .laqp-quiet-button { color: var(--account-muted); }
+.laqp-colours { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 40px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.laqp-colours-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.laqp-colours-label { color: var(--account-muted); font-size: 13.5px; }
+.laqp-colours-team { display: flex; align-items: center; gap: 9px; min-height: 44px; color: var(--account-text); text-decoration: none; }
+.laqp-colours-team:hover { color: var(--account-accent); }
+.laqp-crest { flex: none; object-fit: contain; }
+.laqp-crest.is-face { border-radius: 8px; object-fit: cover; background: var(--account-surface-2); }
+.laqp-crest.is-letter { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; background: var(--account-surface-2); color: var(--account-warm); font-weight: 800; }
+
+/* ── Bloques y filas ── */
+.laqp-profile-body { display: grid; gap: 34px; margin-top: 34px; }
+.laqp-block { min-width: 0; scroll-margin-top: 100px; }
+.laqp-block h2 { margin: 0 0 6px; font-size: 19px; }
+.laqp-block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 6px; }
+.laqp-block-head h2 { margin: 0; }
+.laqp-block > .laqp-secondary-button, .laqp-people > .laqp-secondary-button, .laqp-activity > .laqp-secondary-button { margin-top: 14px; }
+.laqp-lines { margin: 0; padding: 0; list-style: none; }
+.laqp-lines > li { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--account-line); }
+.laqp-lines.is-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); column-gap: 32px; }
+.laqp-lines .laqp-person { flex: 1; }
+.laqp-lines .laqp-relation { display: flex; }
+.laqp-lines .laqp-relation .laqp-secondary-button { border-color: transparent; background: none; color: var(--account-muted); }
+.laqp-lines .laqp-relation .laqp-secondary-button:hover { border-color: var(--account-line); color: var(--account-text); }
+.laqp-line-copy { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.laqp-line-copy > :is(a, strong) { color: var(--account-text); font-size: 14.5px; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.laqp-line-copy > a:hover { color: var(--account-accent); }
+.laqp-line-copy p { margin: 0; color: #d6d6d6; line-height: 1.5; overflow-wrap: anywhere; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+.laqp-line-copy .is-muted, .laqp-line-copy time { color: var(--account-muted); font-size: 13px; }
+.laqp-stars { color: #f2c879; }
+.laqp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.laqp-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--account-line); border-radius: 999px; background: none; color: var(--account-muted); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.laqp-chip:hover { color: var(--account-text); }
+.laqp-chip[aria-pressed=true] { border-color: var(--account-accent); background: rgba(48, 223, 196, .1); color: var(--account-text); }
+.laqp-chip b { color: var(--account-warm); }
+.laqp-chip b:empty { display: none; }
+.laqp-activity { margin-top: 12px; }
+
+/* ── Configuración: título a un lado, controles al otro ── */
+:is(.laqp-setting, .laqp-profile-editor) :is(input:not([type=checkbox], [type=range], [type=file]), select, textarea), .laqp-people-search input, .laqp-mod-restrict select { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid #444; border-radius: 8px; background: var(--account-surface); color: var(--account-text); font: inherit; font-size: 16px; font-weight: 400; }
+.laqp-people-search { max-width: 420px; margin-top: 8px; }
+.laqp-setting { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 14px 40px; padding: 28px 0; border-top: 1px solid var(--account-line); scroll-margin-top: 90px; }
+.laqp-setting h2 { margin: 0; font-size: 17.5px; }
+.laqp-setting > header p { margin: 6px 0 0; color: var(--account-muted); font-size: 14px; line-height: 1.5; }
+.laqp-setting-body { min-width: 0; }
+.laqp-setting-body > h3 { margin: 20px 0 4px; font-size: 15px; }
+.laqp-setting-body > .laqp-empty { padding: 0; }
+.laqp-setting-form { display: grid; justify-items: start; gap: 12px; max-width: 420px; }
+.laqp-setting-form label { width: 100%; }
+/* Eliminar cuenta: separada del resto y con un solo botón lleno, el último. */
+.laqp-setting.is-danger-zone { margin-top: 36px; padding: 24px; border: 1px solid rgba(255, 127, 134, .42); border-radius: 12px; }
+.laqp-deletion { display: grid; justify-items: start; gap: 16px; max-width: 560px; font-size: 14.5px; line-height: 1.55; }
+.laqp-deletion h3 { margin: 0; font-size: 15px; outline: 0; }
+.laqp-deletion > h3 { color: var(--account-danger); font-size: 17px; }
+.laqp-deletion ul { margin: 8px 0 0; padding-inline-start: 20px; color: var(--account-muted); }
+.laqp-deletion li + li { margin-top: 5px; }
+.laqp-deletion p { margin: 0; }
+.laqp-deletion .laqp-deletion-accept.laqp-deletion-accept { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; cursor: pointer; }
+.laqp-deletion-accept input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #d8505a; }
+.laqp-danger-button.is-final:not(:disabled) { border-color: #b3323c; background: #b3323c; color: #fff; }
+.laqp-private-email { overflow-wrap: anywhere; }
+:is(.laqp-setting-form, .laqp-fields) label { display: grid; align-content: start; gap: 6px; color: #d0d0d0; font-size: 13.5px; font-weight: 700; }
+.laqp-switch, .laqp-choice { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 48px; border-bottom: 1px solid var(--account-line); font-size: 14.5px; cursor: pointer; }
+.laqp-choice { flex-wrap: wrap; gap: 6px 18px; padding: 8px 0; }
+.laqp-setting-body .laqp-choice.laqp-choice select { width: auto; max-width: 100%; }
+.laqp-switch input { appearance: none; position: relative; flex: none; width: 46px; height: 26px; margin: 0; border-radius: 13px; background: #555; cursor: pointer; transition: background .15s; }
+.laqp-switch input::after { content: ''; position: absolute; inset-block-start: 3px; inset-inline-start: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: inset-inline-start .15s; }
+.laqp-switch input:checked { background: #17917f; }
+.laqp-switch input:checked::after { inset-inline-start: 23px; }
+.laqp-access-methods { margin: 0; padding: 0; list-style: none; }
+.laqp-access-methods li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 48px; border-bottom: 1px solid var(--account-line); }
+.laqp-access-methods li:last-child { border: 0; }
+.laqp-access-methods small { color: var(--account-muted); overflow-wrap: anywhere; }
+.laqp-access-methods .laqp-quiet-button { margin-inline-start: auto; }
+
+/* ── Editor del perfil ── */
+.laqp-profile-editor { display: grid; gap: 24px; }
+.laqp-profile-editor fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.laqp-profile-editor legend { margin-bottom: 8px; padding: 0; color: #d0d0d0; font-size: 13.5px; font-weight: 700; }
+.laqp-edit-photo { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; }
+.laqp-edit-photo > div { display: grid; gap: 12px; min-width: 0; }
+.laqp-edit-photo h3 { margin: 0; font-size: 16px; }
+.laqp-hint { margin: -6px 0 0; color: var(--account-muted); font-size: 13px; line-height: 1.45; }
+.laqp-file-input-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.laqp-file-input-hidden:focus-visible + label { outline: 2px solid var(--account-warm); outline-offset: 2px; }
+.laqp-avatar-picker > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.laqp-avatar-option { padding: 3px; border: 2px solid transparent; border-radius: 50%; background: none; line-height: 0; cursor: pointer; }
+.laqp-avatar-option:hover { border-color: #666; }
+.laqp-avatar-option[aria-pressed=true] { border-color: var(--account-accent); }
+.laqp-avatar-crop > canvas { display: block; width: min(100%, 200px); height: auto; border-radius: 50%; background: var(--account-surface-2); }
+.laqp-avatar-crop > div { display: grid; gap: 4px; max-width: 320px; margin-top: 12px; }
+.laqp-avatar-crop label { display: grid; color: var(--account-muted); font-size: 13px; }
+.laqp-avatar-crop input { width: 100%; min-height: 32px; accent-color: var(--account-accent); }
+.laqp-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.laqp-fields .is-wide { grid-column: 1 / -1; }
+.laqp-fields small { color: var(--account-muted); font-weight: 400; line-height: 1.4; }
+.laqp-fields textarea { resize: vertical; }
+.laqp-username-cooldown.is-blocked { color: #f2c879; }
+.laqp-team-pickers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.laqp-team-pickers legend { font-size: 16px; }
+.laqp-team-pick { display: flex; align-items: center; gap: 8px; }
+.laqp-team-pick i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--account-surface); }
+.laqp-team-pick select { min-width: 0; }
+
+/* ── Moderación ── */
+.laqp-lines > .laqp-mod-row { display: grid; justify-items: start; gap: 8px; padding: 18px 0; }
+.laqp-mod-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; color: var(--account-muted); font-size: 13.5px; }
+.laqp-mod-meta a { color: var(--account-accent); }
+.laqp-mod-row .laqp-comment-content { margin: 0; }
+.laqp-mod-restrict select { width: auto; font-size: 14px; }
+
+@media (max-width: 820px) {
+  .laqp-hero { grid-template-columns: 104px minmax(0, 1fr); gap: 16px 18px; padding: 24px 20px; }
+  .laqp-hero-avatar { width: 104px; height: 104px; }
+  .laqp-hero-actions { grid-area: auto / 1 / auto / -1; display: flex; flex-wrap: wrap; }
+  .laqp-hero-actions .laqp-relation { display: contents; }
+  .laqp-setting { grid-template-columns: minmax(0, 1fr); }
+  .laqp-setting.is-danger-zone { padding: 18px; }
+  .laqp-team-pickers { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .laqp-account-page, .laqp-public-profile-page { width: calc(100% - 24px); margin-top: 12px; }
+  .laqp-account-nav { gap: 20px; }
+  .laqp-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; border-radius: 16px; }
+  .laqp-hero-title, .laqp-hero-facts, .laqp-colours, .laqp-colours-group, .laqp-hero-actions { justify-content: center; }
+  .laqp-colours { width: 100%; }
+  .laqp-fields, .laqp-edit-photo { grid-template-columns: minmax(0, 1fr); }
+  .laqp-lines.is-people > li:has(.laqp-relation button) { flex-wrap: wrap; }
+}

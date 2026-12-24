@@ -10,6 +10,9 @@ exclude:
   - .agents
   - .codex
   - AGENTS.md
+  - CLAUDE.md
+  # Maquetas privadas de diseño: nunca se publican.
+  - Referencias_de_diseno
   - LAQP_DRAFT_BETA_RELEASE.md
   - draft/docs
   - draft/tests
@@ -18,3 +21,27 @@ exclude:
   - draft/server
   - draft/sql
   - draft/release
+  - draft/shells
+  - draft/README.md
+  - draft/FASE6_ESTADO.md
+  - draft/FASE7_ESTADO.md
+  # Imágenes fuente y de los modos privados del Draft: el Draft público usa las versiones .webp.
+  - draft/assets/ui/backgrounds/stadium-night.png
+  - draft/assets/ui/economy/draft-coin-source.png
+  - draft/assets/ui/modes/career.png
+  - draft/assets/ui/modes/draft-classic.png
+  - draft/assets/ui/modes/survival.png
+  - draft/assets/ui/trophies
+  # Portadas originales: las páginas usan las .webp de la misma carpeta.
+  - assets/images/option-files/*.png
+  # Datos que sólo leen los generadores; ninguna página los pide.
+  - database/players_original.csv
+  - database/All appeaarances exported.csv
+  - database/All coachs exported.csv
+  - database/All uniforms exported.csv
+  - database/index.json
+  - database/medias_corregidas.csv
+  - database/descargas.csv
+  - database/guia-componentes.csv
+  # Audio de prueba sin licencia verificada (Tanda Final): nunca se publica.
+  - assets/audio/penales/local

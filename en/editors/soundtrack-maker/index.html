@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-page-language="en" data-page-locales="es,en,pt,it,ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Change the PES 2018 menu music: Soundtrack Maker (MP3 to CPK) | LAqP</title>
+  <meta name="description" content="Create or edit the PES 2018 menu soundtrack in your browser: load MP3s or your CPK, listen, replace and sort 12 to 32 songs and download a CPK ready to install.">
+  <link rel="canonical" href="https://laqp.website/en/editors/soundtrack-maker/">
+  <link rel="alternate" hreflang="es" href="https://laqp.website/editors/soundtrack-maker/">
+  <link rel="alternate" hreflang="en" href="https://laqp.website/en/editors/soundtrack-maker/">
+  <link rel="alternate" hreflang="pt" href="https://laqp.website/pt/editors/soundtrack-maker/">
+  <link rel="alternate" hreflang="it" href="https://laqp.website/it/editors/soundtrack-maker/">
+  <link rel="alternate" hreflang="ar" href="https://laqp.website/ar/editors/soundtrack-maker/">
+  <link rel="alternate" hreflang="x-default" href="https://laqp.website/editors/soundtrack-maker/">
+  <meta property="og:title" content="Soundtrack Maker · Your music in the PES 2018 menu | LAqP">
+  <meta property="og:description" content="Turn your MP3s into the PES 2018 menu soundtrack: 12 to 32 songs, in your order, in a CPK ready for the game.">
+  <meta property="og:url" content="https://laqp.website/en/editors/soundtrack-maker/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="LAqP">
+  <meta property="og:image" content="https://laqp.website/assets/images/social/soundtrack.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Soundtrack Maker · Your music in the PES 2018 menu | LAqP">
+  <meta name="twitter:description" content="Turn your MP3s into the PES 2018 menu soundtrack: 12 to 32 songs, in your order, in a CPK ready for the game.">
+  <meta name="twitter:image" content="https://laqp.website/assets/images/social/soundtrack.jpg">
+  <link rel="icon" href="/assets/images/portada/logo-96.webp" type="image/webp">
+  <link rel="stylesheet" href="/css/style.css?v=20261004c">
+  <link rel="stylesheet" href="/css/soundtrack-maker.css?v=20261221a">
+  <link rel="stylesheet" href="/css/editor-docs.css?v=20261221a">
+  <script defer src="/js/consent-mode.js?v=20261113-ga4"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "LAqP Soundtrack Maker", "softwareVersion": "1.0", "alternateName": "PES 2018 soundtrack maker", "url": "https://laqp.website/en/editors/soundtrack-maker/", "description": "Online editor for the PES 2018 menu soundtrack: imports MP3s, lets you sort them and edit titles and artists, converts to HCA and creates a CPK with BGM_P2P.acb, BGM_P2P.awb and Playlist.xml.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Import several MP3s at once, with drag and drop", "Titles and artists read from ID3 tags", "Custom order: the game shows the songs in that order", "Preview of every song", "Load and edit an existing soundtrack CPK: listen, replace and reorder without re-encoding", "Conversion to 48 kHz HCA in the browser", "CPK ready for the download folder", "12 to 32 songs"], "publisher": {"@type": "Organization", "name": "LAqP", "url": "https://laqp.website/en/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my songs uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reading, conversion and packing happen in your browser. No file is sent to LAqP or to external services."}}, {"@type": "Question", "name": "How many songs can I put in the PES 2018 soundtrack?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 32: that’s the game’s limit. Soundtrack Maker asks for at least 12, the same number as the original soundtrack."}}, {"@type": "Question", "name": "Why do I still hear the old music?", "acceptedAnswer": {"@type": "Answer", "text": "Another CPK with music has higher priority, for example one from a patch or Option File. In DpFileList Generator, give your soundtrack CPK higher priority than that one. If you use Sider with music in LiveCPK, that music replaces any CPK."}}, {"@type": "Question", "name": "Does it work on PS4?", "acceptedAnswer": {"@type": "Answer", "text": "For now it is designed and tested only for PES 2018 on PC."}}]}</script>
+  <script src="/js/i18n/pages/comun.en.js?v=20261221d"></script>
+  <script src="/js/i18n/pages/soundtrack.en.js?v=20261221a"></script>
+  <script src="/js/page-i18n.js?v=20261221d"></script>
+  <script defer src="/js/site.js"></script>
+  <script type="module" src="/js/soundtrack-maker/app.js?v=20261221a"></script>
+  <link rel="stylesheet" href="/css/download-donation.css?v=20261113-ga4">
+<link rel="stylesheet" href="/css/site-navigation.css?v=20261222" data-site-navigation>
+</head>
+<body class="soundtrack-maker-body">
+  <a class="sm-skip" href="#soundtrack-maker">Skip to the editor</a>
+  <header id="header" class="site-header-v2"><a href="/en/" class="header-logo-link" aria-label="Go to the LAqP home page"><img class="logo" src="/assets/images/portada/logo-96.webp" alt="" width="47" height="47"><span class="header-title"><bdi>LAqP</bdi></span></a><nav class="header-nav" id="site-main-nav" aria-label="Menu" data-nav-static><a href="/en/spider-patch/" class="header-nav-link">Spider Patch</a><details class="site-nav-group" data-nav-group="explore"><summary>Explore<svg aria-hidden="true" class="site-icon site-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="site-nav-panel"><div class="site-nav-column"><small>Explore</small><a href="/en/spider-patch-db/" class="header-nav-link">Spider Patch DB</a><a href="/en/managers/" class="header-nav-link">Managers</a><a href="/en/tactics/" class="header-nav-link">Historic tactics</a></div></div></details><details class="site-nav-group" data-nav-group="tools"><summary class="active">Tools<svg aria-hidden="true" class="site-icon site-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="site-nav-panel site-nav-columns"><div class="site-nav-column"><small>Tools</small><a href="/en/tools/football-lineup-builder/" class="header-nav-link">Lineup builder</a><a href="/en/tools/scouting-master-league/" class="header-nav-link">Scouting Master League</a><a href="/en/tools/pes-2018-rating-calculator/" class="header-nav-link">Overall rating calculator</a></div><div class="site-nav-column"><small>Editors</small><a href="/en/editors/miniface-studio/" class="header-nav-link">Miniface Studio</a><a href="/en/editors/kit-color-studio/" class="header-nav-link">Kit Color Studio</a><a href="/en/editors/soundtrack-maker/" class="header-nav-link active" aria-current="page">Soundtrack Maker</a></div></div></details><a href="/en/games/" class="header-nav-link">Games</a><a href="/en/guides/" class="header-nav-link">Guides</a><div class="site-nav-mobile"><a class="header-nav-link site-account-fallback" href="/en/account/">My account</a></div></nav><button type="button" class="site-search-button" aria-label="Search LAqP" aria-haspopup="dialog"><svg aria-hidden="true" class="site-icon site-icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></button><a class="site-account-pill" href="/en/account/"><svg aria-hidden="true" class="site-icon site-icon-account" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 7 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg><span>My account</span></a><button type="button" class="header-menu-toggle" aria-label="Open menu" aria-controls="site-main-nav" aria-expanded="false"><svg aria-hidden="true" class="site-icon site-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="site-icon site-icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button></header>
+
+  <main id="soundtrack-maker" class="sm-main" tabindex="-1">
+    <header class="sm-hero">
+      <div class="sm-hero-text">
+        <p class="sm-eyebrow"><a href="/en/">LAqP</a> <span aria-hidden="true">/</span> Editors</p>
+        <h1>Soundtrack Maker: your music in the PES 2018 menu <span class="editor-version">V1.0</span></h1>
+        <p class="sm-lead">Build the menu soundtrack with your own songs, with nothing to install: load your MP3s or a CPK you already have, sort, replace, fix titles and artists and download a CPK ready for the game. Everything is processed in your browser.</p>
+      </div>
+      <ul class="sm-chips" aria-label="Features">
+        <li>12 to 32 songs</li>
+        <li>MP3 → HCA 384 kbps</li>
+        <li>Ready-made CPK</li>
+      </ul>
+    </header>
+
+    <section class="sm-app" aria-labelledby="sm-app-title">
+      <h2 id="sm-app-title" class="sm-sr-only">Soundtrack editor</h2>
+      <div class="sm-library" id="sm-library">
+        <div class="sm-toolbar">
+          <button type="button" class="sm-button sm-button-primary" data-action="add"><span aria-hidden="true">＋</span>Add MP3</button>
+          <button type="button" class="sm-button" data-action="load-cpk"><span aria-hidden="true">⇪</span>Load CPK</button>
+          <div class="sm-sort">
+            <button type="button" class="sm-button" id="sm-sort" aria-haspopup="true" aria-expanded="false" aria-controls="sm-sort-menu" disabled><span aria-hidden="true">A–Z</span>Sort</button>
+            <div class="sm-sort-menu" id="sm-sort-menu" role="group" aria-label="Sort alphabetically" hidden>
+              <button type="button" data-sort="title">By title</button>
+              <button type="button" data-sort="artist">By artist or band</button>
+            </div>
+            <button type="button" class="sm-link" id="sm-sort-undo" hidden>Undo sorting</button>
+          </div>
+          <div class="sm-counter">
+            <div class="sm-counter-head"><strong id="sm-count">0/32</strong><span id="sm-total" class="sm-total"></span></div>
+            <div class="sm-meter" id="sm-meter" role="meter" aria-label="Songs in the soundtrack" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0"><span id="sm-meter-fill"></span><i aria-hidden="true" title="Minimum: 12"></i></div>
+          </div>
+        </div>
+        <p class="sm-summary" id="sm-summary" aria-live="polite"></p>
+        <p class="sm-fix-all-row"><button type="button" class="sm-button" id="sm-fix-all" hidden>Fix unsupported characters in the whole list</button></p>
+        <div class="sm-source" id="sm-source" hidden>
+          <div class="sm-source-head"><strong id="sm-source-text"></strong><button type="button" class="sm-link" data-action="clear-source">Empty list</button></div>
+          <ul id="sm-source-list"></ul>
+        </div>
+        <div class="sm-list-area">
+          <div class="sm-empty" id="sm-empty">
+            <p class="sm-empty-icon" aria-hidden="true">♫</p>
+            <p class="sm-empty-title">Drag your MP3s here</p>
+            <p>Or choose them from your computer. You can select several at once.</p>
+            <div class="sm-empty-actions">
+              <button type="button" class="sm-button sm-button-primary" data-action="add">Choose songs</button>
+              <button type="button" class="sm-button" data-action="load-cpk">Edit a CPK I already have</button>
+            </div>
+            <p class="sm-empty-note">You need between 12 and 32 songs. The title and artist fill in on their own if the MP3 includes them.</p>
+          </div>
+          <div class="sm-list-head" id="sm-list-head" aria-hidden="true" hidden><span>#</span><span>Title</span><span>Artist</span></div>
+          <ol class="sm-list" id="sm-list" aria-label="Soundtrack songs, in game order"></ol>
+          <div class="sm-drop" id="sm-drop" hidden><span>Drop to add the songs</span></div>
+        </div>
+        <input type="file" id="sm-file" class="sm-sr-only" tabindex="-1" accept=".mp3,audio/mpeg" multiple aria-label="Choose MP3 files">
+        <input type="file" id="sm-cpk-file" class="sm-sr-only" tabindex="-1" accept=".cpk" aria-label="Choose a CPK with a soundtrack">
+        <input type="file" id="sm-replace-file" class="sm-sr-only" tabindex="-1" accept=".mp3,audio/mpeg" aria-label="Choose the replacement MP3">
+        <audio id="sm-audio" preload="none" hidden></audio>
+      </div>
+
+      <aside class="sm-inspector" aria-label="Create the soundtrack">
+        <section class="sm-panel" aria-labelledby="sm-generate-title">
+          <h3 id="sm-generate-title">Create soundtrack <small>CPK for PES 2018 PC</small></h3>
+          <ul class="sm-checks" id="sm-checks" aria-label="Requirements"></ul>
+          <div class="sm-field">
+            <label for="sm-cpk-name">CPK name</label>
+            <div class="sm-input-suffix"><input type="text" id="sm-cpk-name" autocomplete="off" spellcheck="false" maxlength="31" value="LAqP_Soundtrack" aria-describedby="sm-cpk-name-hint"><span>.cpk</span></div>
+          </div>
+          <p class="sm-hint" id="sm-cpk-name-hint">Up to 31 characters (35 with “.cpk”). Don’t rename it to something longer: DpFileList Generator saves it wrong and the game won’t start.</p>
+          <button type="button" class="sm-button sm-button-primary sm-button-block" id="sm-generate" disabled>Create soundtrack</button>
+          <div class="sm-progress" id="sm-progress" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+            <div class="sm-progress-track"><span id="sm-progress-bar"></span></div>
+            <p id="sm-progress-text" aria-live="polite"></p>
+          </div>
+          <button type="button" class="sm-link" id="sm-cancel" hidden>Cancel</button>
+          <div class="sm-result" id="sm-result" hidden>
+            <p id="sm-result-text"></p>
+            <button type="button" class="sm-button sm-button-block" id="sm-redownload">Download again</button>
+            <p class="sm-hint"><a href="#instalar">How to install it</a></p>
+          </div>
+          <p class="sm-hint">The conversion happens in your browser: no song is uploaded. It takes a few seconds per song; don’t close the tab meanwhile.</p>
+        </section>
+        <section class="sm-panel" aria-labelledby="sm-project-title">
+          <h3 id="sm-project-title">Project <small>to continue another day</small></h3>
+          <div class="sm-row">
+            <button type="button" class="sm-button" id="sm-project-save" disabled>Save project</button>
+            <button type="button" class="sm-button" id="sm-project-open">Open project</button>
+          </div>
+          <input type="file" id="sm-project-file" class="sm-sr-only" tabindex="-1" accept=".laqpst" aria-label="Choose a Soundtrack Maker project">
+          <p class="sm-hint">Saves the songs (with their audio), names and order in a <code>.laqpst</code> file. Open it whenever you want to continue, even if you don’t have the 12 songs yet. You can also drag it onto the list.</p>
+        </section>
+        <details class="sm-panel sm-limits-panel">
+          <summary><h3 id="sm-limits-title">Game limits</h3></summary>
+          <dl class="sm-limits">
+            <div><dt>Songs</dt><dd>12 to 32 (the game doesn’t support more than 32)</dd></div>
+            <div><dt>Order</dt><dd>The game shows them in your list’s order</dd></div>
+            <div><dt>Title and artist</dt><dd>Up to 63 bytes each (about 60 letters). No accented capitals (Á, É, Í, Ó, Ú, Ñ) or symbols like ’ “ ” …: they stop the game from starting</dd></div>
+            <div><dt>Format</dt><dd>MP3 input; converted to 48 kHz stereo HCA</dd></div>
+            <div><dt>CPK name</dt><dd>Up to 35 characters including “.cpk”</dd></div>
+          </dl>
+        </details>
+        <p class="sm-status" id="sm-status" role="status" aria-live="polite"></p>
+      </aside>
+    </section>
+    <noscript><p class="sm-noscript">Turn on JavaScript to use Soundtrack Maker.</p></noscript>
+
+    <div class="editor-docs">
+      <section aria-labelledby="como-crear">
+        <h2 id="como-crear">How to change the PES 2018 menu music</h2>
+        <ol>
+          <li><strong>Load your songs.</strong> Drag the MP3s onto the list or tap “Add MP3”. The collection starts empty: the soundtrack is all yours.</li>
+          <li><strong>Check title and artist.</strong> They come from the MP3 tags or the file name, and you can fix them. That’s how they appear in the game’s music menu.</li>
+          <li><strong>Sort them.</strong> The game keeps that order. You can sort everything alphabetically by title or artist with “Sort”, type a song’s position number, swap two songs with <span aria-hidden="true">⇅</span>, use the arrows or drag the handle <span aria-hidden="true">⋮⋮</span>.</li>
+          <li><strong>Listen to them.</strong> With <span aria-hidden="true">▶</span> you can check that each file is the right one.</li>
+          <li><strong>Create the soundtrack.</strong> With 12 to 32 songs, “Create soundtrack” converts everything and downloads the CPK.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="editar-cpk">
+        <h2 id="editar-cpk">How to edit a soundtrack you already have</h2>
+        <ol>
+          <li><strong>Tap “Load CPK”</strong> and choose the file, even if it’s a big patch: only the music part is read.</li>
+          <li><strong>Listen to the songs.</strong> They appear with their titles, artists and order.</li>
+          <li><strong>Change whatever you want.</strong> With <span aria-hidden="true">⇄</span> you replace a song with another MP3 in the same spot. You can also add, remove, reorder and fix texts.</li>
+          <li><strong>Create the new CPK</strong> and install it with higher priority than the original, which isn’t modified.</li>
+        </ol>
+        <p>Songs you don’t change are copied as they are, with no quality loss. If the CPK has no <code>Playlist.xml</code>, the page tells you, creates a new one and lets you fill in the names. The new CPK only has the soundtrack: if the original had other things, keep it installed.</p>
+      </section>
+
+      <section aria-labelledby="instalar">
+        <h2 id="instalar">How to install the soundtrack</h2>
+        <ol>
+          <li>Copy the <code>.cpk</code> to the game’s <code>download</code> folder, for example <code>Pro Evolution Soccer 2018\download</code>.</li>
+          <li><strong>Don’t give it a long name:</strong> the file name can have at most 35 characters including “.cpk”. With a longer name, DpFileList Generator saves it wrong and PES 2018 won’t start.</li>
+          <li>Open DpFileList Generator, add the CPK and give it <strong>higher priority than any other CPK with music</strong> (for example, the one from the Option File or patch you use). Save <code>DpFileList.bin</code>.</li>
+          <li>Start PES 2018: in the <em>background music menu</em> you’ll see your songs, in your order.</li>
+        </ol>
+        <p>If you use Sider with music in a LiveCPK folder, that music replaces any CPK: remove it or disable that folder. To understand the differences, read the guide <a href="/en/guides/cpk-vs-sider-pes-2018/">CPK vs Sider in PES 2018</a>.</p>
+      </section>
+
+      <section aria-labelledby="formato">
+        <h2 id="formato">What Soundtrack Maker creates</h2>
+        <p>The CPK only has the three files the game needs for the menu music, built from scratch with the structure of the original soundtrack:</p>
+        <dl>
+          <div><dt>Audio</dt><dd><code>common/sound/menu/awb/BGM_P2P.awb</code>: 48 kHz stereo HCA, 384 kbps</dd></div>
+          <div><dt>Bank</dt><dd><code>common/sound/menu/acb/BGM_P2P.acb</code>: songs, menu volume and credits</dd></div>
+          <div><dt>List</dt><dd><code>common/sound/menu/playlist/Playlist.xml</code>: titles, artists and order</dd></div>
+          <div><dt>CPK</dt><dd>File-name mode, 512-byte alignment, compatible with CRI Packed File Maker</dd></div>
+        </dl>
+        <p>It doesn’t include the MP3s, temporary files or the game’s original songs. The menu music volume slider keeps working.</p>
+      </section>
+
+      <section class="is-wide" aria-labelledby="preguntas">
+        <h2 id="preguntas">Frequently asked questions</h2>
+        <details>
+          <summary>Are my songs uploaded to a server?</summary>
+          <p>No. Reading, conversion and packing happen in your browser. No file is sent to LAqP or to external services.</p>
+        </details>
+        <details>
+          <summary>How many songs can I put in the PES 2018 soundtrack?</summary>
+          <p>Up to 32: that’s the game’s limit. Soundtrack Maker asks for at least 12, the same number as the original soundtrack.</p>
+        </details>
+        <details>
+          <summary>Why do I still hear the old music?</summary>
+          <p>Another CPK with music has higher priority, for example one from a patch or Option File. In DpFileList Generator, give your soundtrack CPK higher priority than that one. If you use Sider with music in LiveCPK, that music replaces any CPK.</p>
+        </details>
+        <details>
+          <summary>Why can’t I use capital “Á” or “Ñ” in names?</summary>
+          <p>PES 2018 won’t start if a soundtrack title or artist has an accented capital, as in “Árbol”. Accented lowercase letters (á, é, í, ó, ú, ñ) do work. Soundtrack Maker warns you and “Fix” swaps them for the plain letter. As a precaution it does the same with symbols that are encoded in a similar way, such as the curly apostrophe ’, the quotes “ ” and the ellipsis ….</p>
+        </details>
+        <details>
+          <summary>I installed the soundtrack and the game won’t start</summary>
+          <p>Check the CPK file name: it must have at most 35 characters including “.cpk”. DpFileList Generator reserves 36 bytes per name and, if the name is longer, it overwrites other data in the list and PES 2018 won’t start. Rename it to something short, for example “Rock_Mix.cpk”, and save DpFileList again.</p>
+        </details>
+        <details>
+          <summary>Can I leave the soundtrack half-done and continue another day?</summary>
+          <p>Yes. Tap “Save project”: a <code>.laqpst</code> file is downloaded with the songs, names and order. To continue, open the page, tap “Open project” and choose that file. You don’t need all 12 songs to save it. The page doesn’t save anything by itself: if you close it without saving the project, the list is lost.</p>
+        </details>
+        <details>
+          <summary>Does it work on PS4?</summary>
+          <p>For now it is designed and tested only for PES 2018 on PC.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+<footer class="site-footer" id="site-footer"><section class="laqp-support-strip" id="apoyar-laqp" aria-labelledby="laqp-support-strip-title"><div class="laqp-support-strip-copy"><h2 class="laqp-support-strip-title" id="laqp-support-strip-title">Help us keep growing LAqP <span aria-hidden="true">❤️</span></h2><p class="laqp-support-strip-body">Behind every patch, tool and update there are many hours of work. If you enjoy what we do, your support helps us keep creating free content for everyone.</p></div><a class="laqp-support-strip-cta" href="/en/support/">I want to support the project</a></section><div class="site-footer-inner"><a class="site-footer-brand" href="/en/" aria-label="LAqP home"><img src="/assets/images/portada/logo-96.webp" alt="" width="40" height="40" loading="lazy"><bdi>LAqP</bdi></a><nav class="site-footer-links" aria-label="About this site"><a href="/en/about/">About LAqP</a><a href="/en/contact/">Contact</a><a href="/en/faq/">Help</a><a href="/en/legal/privacy-policy/">Privacy</a><a href="/en/legal/cookies/">Cookies</a><a href="/en/legal/terms/">Terms</a><a href="/en/legal/dmca/">DMCA</a></nav><nav class="site-footer-social" aria-label="Social media"><a href="https://www.youtube.com/@L.A.q.P" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/laaranapicante/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@laaraniapicante" target="_blank" rel="noopener noreferrer">TikTok</a></nav><nav class="site-footer-languages" aria-label="Language"><a href="/editors/soundtrack-maker/" hreflang="es" lang="es" data-laqp-language="es">Español</a><a href="/en/editors/soundtrack-maker/" hreflang="en" lang="en" data-laqp-language="en" aria-current="true">English</a><a href="/pt/editors/soundtrack-maker/" hreflang="pt" lang="pt" data-laqp-language="pt">Português</a><a href="/it/editors/soundtrack-maker/" hreflang="it" lang="it" data-laqp-language="it">Italiano</a><a href="/ar/editors/soundtrack-maker/" hreflang="ar" lang="ar" data-laqp-language="ar">العربية</a></nav></div></footer>
+</body>
+</html>

@@ -1,0 +1,1370 @@
+[
+[
+"Ingresá un nombre de usuario.",
+"Enter a username.",
+"Digite um nome de usuário.",
+"Inserisci un nome utente.",
+"أدخل اسم مستخدم.",
+"js"
+],
+[
+"Usá entre 3 y 24 letras, números, punto o guion bajo.",
+"Use 3 to 24 letters, numbers, dots or underscores.",
+"Use de 3 a 24 letras, números, ponto ou sublinhado.",
+"Usa da 3 a 24 lettere, numeri, punti o trattini bassi.",
+"استخدم من 3 إلى 24 حرفاً أو رقماً أو نقطة أو شرطة سفلية.",
+"js"
+],
+[
+"No pudimos completar la operación.",
+"We could not complete the operation.",
+"Não foi possível concluir a operação.",
+"Impossibile completare l’operazione.",
+"تعذر إكمال العملية.",
+"js"
+],
+[
+"El correo o la contraseña no son correctos.",
+"The email or password is incorrect.",
+"O e-mail ou a senha estão incorretos.",
+"Email o password non corretti.",
+"البريد أو كلمة المرور غير صحيحة.",
+"js"
+],
+[
+"Primero confirmá tu correo desde el mensaje que te enviamos.",
+"First confirm your email from the message we sent you.",
+"Primeiro confirme seu e-mail pela mensagem que enviamos.",
+"Prima conferma la tua email dal messaggio che ti abbiamo inviato.",
+"أكّد بريدك أولاً من الرسالة التي أرسلناها.",
+"js"
+],
+[
+"Ese correo ya tiene una cuenta.",
+"That email already has an account.",
+"Esse e-mail já tem uma conta.",
+"Questa email ha già un account.",
+"لهذا البريد حساب بالفعل.",
+"js"
+],
+[
+"La contraseña no cumple los requisitos mínimos.",
+"The password does not meet the minimum requirements.",
+"A senha não atende aos requisitos mínimos.",
+"La password non rispetta i requisiti minimi.",
+"كلمة المرور لا تستوفي الحد الأدنى من المتطلبات.",
+"js"
+],
+[
+"Hubo demasiados intentos. Esperá unos minutos y probá de nuevo.",
+"Too many attempts. Wait a few minutes and try again.",
+"Muitas tentativas. Espere alguns minutos e tente de novo.",
+"Troppi tentativi. Attendi qualche minuto e riprova.",
+"محاولات كثيرة. انتظر بضع دقائق وحاول مجدداً.",
+"js"
+],
+[
+"No podés volver a cambiar tu nombre de usuario todavía.",
+"You cannot change your username again yet.",
+"Você ainda não pode mudar o nome de usuário de novo.",
+"Non puoi ancora cambiare di nuovo il nome utente.",
+"لا يمكنك تغيير اسم المستخدم مجدداً بعد.",
+"js"
+],
+[
+"Ese nombre de usuario ya está utilizado.",
+"That username is already taken.",
+"Esse nome de usuário já está em uso.",
+"Questo nome utente è già in uso.",
+"اسم المستخدم هذا محجوز.",
+"js"
+],
+[
+"No pudimos conectarnos. Revisá tu conexión e intentá otra vez.",
+"We could not connect. Check your connection and try again.",
+"Não foi possível conectar. Verifique sua conexão e tente de novo.",
+"Impossibile connettersi. Controlla la connessione e riprova.",
+"تعذر الاتصال. تحقق من اتصالك وحاول مجدداً.",
+"js"
+],
+[
+"Podés cambiar tu nombre de usuario.",
+"You can change your username.",
+"Você pode mudar seu nome de usuário.",
+"Puoi cambiare il tuo nome utente.",
+"يمكنك تغيير اسم المستخدم.",
+"js"
+],
+[
+"Podrás volver a cambiar tu nombre de usuario el {0}. Los cambios sólo de mayúsculas/minúsculas siguen permitidos.",
+"You can change your username again on {0}. Changes in capitalisation only are still allowed.",
+"Você poderá mudar seu nome de usuário de novo em {0}. Mudanças só de maiúsculas/minúsculas continuam permitidas.",
+"Potrai cambiare di nuovo il nome utente il {0}. Le modifiche solo di maiuscole/minuscole restano consentite.",
+"يمكنك تغيير اسم المستخدم مجدداً في {0}. يبقى تغيير حالة الأحرف فقط مسموحاً.",
+"js"
+],
+[
+"Correo electrónico",
+"Email",
+"E-mail",
+"Email",
+"البريد الإلكتروني",
+"js"
+],
+[
+"Iniciar sesión",
+"Sign in",
+"Entrar",
+"Accedi",
+"تسجيل الدخول",
+"js"
+],
+[
+"Mi cuenta",
+"My account",
+"Minha conta",
+"Il mio account",
+"حسابي",
+"js"
+],
+[
+"Cerrar sesión",
+"Sign out",
+"Sair",
+"Esci",
+"تسجيل الخروج",
+"js"
+],
+[
+"Cerrar",
+"Close",
+"Fechar",
+"Chiudi",
+"إغلاق",
+"js"
+],
+[
+"Continuar con Google",
+"Continue with Google",
+"Continuar com o Google",
+"Continua con Google",
+"المتابعة عبر Google",
+"js"
+],
+[
+"o con email",
+"or with email",
+"ou com e-mail",
+"o con email",
+"أو بالبريد",
+"js"
+],
+[
+"Nombre de usuario",
+"Username",
+"Nome de usuário",
+"Nome utente",
+"اسم المستخدم",
+"js"
+],
+[
+"Contraseña",
+"Password",
+"Senha",
+"Password",
+"كلمة المرور",
+"js"
+],
+[
+"Repetir contraseña",
+"Repeat password",
+"Repetir senha",
+"Ripeti password",
+"كرر كلمة المرور",
+"js"
+],
+[
+"Crear cuenta",
+"Create account",
+"Criar conta",
+"Crea account",
+"إنشاء حساب",
+"js"
+],
+[
+"Elegí tu nombre público. El correo nunca se muestra en tu perfil.",
+"Choose your public name. Your email is never shown on your profile.",
+"Escolha seu nome público. O e-mail nunca aparece no seu perfil.",
+"Scegli il tuo nome pubblico. L’email non viene mai mostrata nel profilo.",
+"اختر اسمك العام. لا يظهر بريدك في ملفك أبداً.",
+"js"
+],
+[
+"Recuperar contraseña",
+"Recover password",
+"Recuperar senha",
+"Recupera password",
+"استعادة كلمة المرور",
+"js"
+],
+[
+"Te enviaremos un enlace seguro para elegir una contraseña nueva.",
+"We will send you a secure link to choose a new password.",
+"Enviaremos um link seguro para escolher uma nova senha.",
+"Ti invieremo un link sicuro per scegliere una nuova password.",
+"سنرسل لك رابطاً آمناً لاختيار كلمة مرور جديدة.",
+"js"
+],
+[
+"Enviar enlace",
+"Send link",
+"Enviar link",
+"Invia link",
+"إرسال الرابط",
+"js"
+],
+[
+"Nueva contraseña",
+"New password",
+"Nova senha",
+"Nuova password",
+"كلمة مرور جديدة",
+"js"
+],
+[
+"Elegí una contraseña nueva para tu cuenta.",
+"Choose a new password for your account.",
+"Escolha uma nova senha para sua conta.",
+"Scegli una nuova password per il tuo account.",
+"اختر كلمة مرور جديدة لحسابك.",
+"js"
+],
+[
+"Guardar contraseña",
+"Save password",
+"Salvar senha",
+"Salva password",
+"حفظ كلمة المرور",
+"js"
+],
+[
+"Entrá para comentar y responder en LAqP.",
+"Sign in to comment and reply on LAqP.",
+"Entre para comentar e responder na LAqP.",
+"Accedi per commentare e rispondere su LAqP.",
+"سجّل الدخول للتعليق والرد في LAqP.",
+"js"
+],
+[
+"Repetir nueva contraseña",
+"Repeat new password",
+"Repetir nova senha",
+"Ripeti la nuova password",
+"كرر كلمة المرور الجديدة",
+"js"
+],
+[
+"Ya tengo cuenta",
+"I already have an account",
+"Já tenho conta",
+"Ho già un account",
+"لدي حساب بالفعل",
+"js"
+],
+[
+"Olvidé mi contraseña",
+"Forgot my password",
+"Esqueci minha senha",
+"Password dimenticata",
+"نسيت كلمة المرور",
+"js"
+],
+[
+"Procesando…",
+"Processing…",
+"Processando…",
+"Elaborazione…",
+"جارٍ المعالجة…",
+"js"
+],
+[
+"La contraseña debe tener al menos 8 caracteres.",
+"The password must have at least 8 characters.",
+"A senha deve ter pelo menos 8 caracteres.",
+"La password deve avere almeno 8 caratteri.",
+"يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+"js"
+],
+[
+"Las contraseñas no coinciden.",
+"The passwords do not match.",
+"As senhas não coincidem.",
+"Le password non coincidono.",
+"كلمتا المرور غير متطابقتين.",
+"js"
+],
+[
+"Cuenta creada. Ya podés participar.",
+"Account created. You can take part now.",
+"Conta criada. Você já pode participar.",
+"Account creato. Ora puoi partecipare.",
+"تم إنشاء الحساب. يمكنك المشاركة الآن.",
+"js"
+],
+[
+"Revisá tu correo para confirmar la cuenta.",
+"Check your email to confirm the account.",
+"Verifique seu e-mail para confirmar a conta.",
+"Controlla la tua email per confermare l’account.",
+"راجع بريدك لتأكيد الحساب.",
+"js"
+],
+[
+"Revisá tu correo para continuar con la recuperación.",
+"Check your email to continue the recovery.",
+"Verifique seu e-mail para continuar a recuperação.",
+"Controlla la tua email per continuare il recupero.",
+"راجع بريدك لمتابعة الاستعادة.",
+"js"
+],
+[
+"Contraseña actualizada. Iniciá sesión con tu nueva contraseña.",
+"Password updated. Sign in with your new password.",
+"Senha atualizada. Entre com sua nova senha.",
+"Password aggiornata. Accedi con la nuova password.",
+"تم تحديث كلمة المرور. سجّل الدخول بها.",
+"js"
+],
+[
+"Sesión iniciada.",
+"Signed in.",
+"Sessão iniciada.",
+"Accesso effettuato.",
+"تم تسجيل الدخول.",
+"js"
+],
+[
+"Abriendo Google…",
+"Opening Google…",
+"Abrindo o Google…",
+"Apertura di Google…",
+"جارٍ فتح Google…",
+"js"
+],
+[
+"No pudimos iniciar sesión con Google.",
+"We could not sign in with Google.",
+"Não foi possível entrar com o Google.",
+"Impossibile accedere con Google.",
+"تعذر تسجيل الدخول عبر Google.",
+"js"
+],
+[
+"Elegí uno de los avatares de LAqP disponibles o subí una foto de perfil.",
+"Choose one of the available LAqP avatars or upload a profile photo.",
+"Escolha um dos avatares LAqP disponíveis ou envie uma foto de perfil.",
+"Scegli uno degli avatar LAqP disponibili o carica una foto profilo.",
+"اختر إحدى صور LAqP المتاحة أو ارفع صورة شخصية.",
+"js"
+],
+[
+"Esperá a que termine el cambio de foto.",
+"Wait for the photo change to finish.",
+"Espere a troca de foto terminar.",
+"Attendi la fine del cambio foto.",
+"انتظر حتى ينتهي تغيير الصورة.",
+"js"
+],
+[
+"La sesión cambió. Volvé a ingresar.",
+"The session changed. Sign in again.",
+"A sessão mudou. Entre novamente.",
+"La sessione è cambiata. Accedi di nuovo.",
+"تغيّرت الجلسة. سجّل الدخول مجدداً.",
+"js"
+],
+[
+"Reintentar",
+"Retry",
+"Tentar de novo",
+"Riprova",
+"إعادة المحاولة",
+"js"
+],
+[
+"Configuración",
+"Settings",
+"Configurações",
+"Impostazioni",
+"الإعدادات",
+"js"
+],
+[
+"Perfil",
+"Profile",
+"Perfil",
+"Profilo",
+"الملف الشخصي",
+"js"
+],
+[
+"Actividad",
+"Activity",
+"Atividade",
+"Attività",
+"النشاط",
+"js"
+],
+[
+"Nombre visible",
+"Display name",
+"Nome visível",
+"Nome visibile",
+"الاسم الظاهر",
+"js"
+],
+[
+"Cancelar",
+"Cancel",
+"Cancelar",
+"Annulla",
+"إلغاء",
+"js"
+],
+[
+"Zoom",
+"Zoom",
+"Zoom",
+"Zoom",
+"التكبير",
+"js"
+],
+[
+"Horizontal",
+"Horizontal",
+"Horizontal",
+"Orizzontale",
+"أفقي",
+"js"
+],
+[
+"Bio",
+"Bio",
+"Bio",
+"Bio",
+"نبذة",
+"js"
+],
+[
+"Guardar cambios",
+"Save changes",
+"Salvar alterações",
+"Salva modifiche",
+"حفظ التغييرات",
+"js"
+],
+[
+"Avatar {0}",
+"Avatar {0}",
+"Avatar {0}",
+"Avatar {0}",
+"صورة {0}",
+"js"
+],
+[
+"Miembro desde {0}",
+"Member since {0}",
+"Membro desde {0}",
+"Membro da {0}",
+"عضو منذ {0}",
+"js"
+],
+[
+"Perfil de usuario",
+"User profile",
+"Perfil de usuário",
+"Profilo utente",
+"ملف المستخدم",
+"js"
+],
+[
+"Guardando…",
+"Saving…",
+"Salvando…",
+"Salvataggio…",
+"جارٍ الحفظ…",
+"js"
+],
+[
+"No se pudo inicializar el cliente de Supabase.",
+"The Supabase client could not be started.",
+"Não foi possível iniciar o cliente do Supabase.",
+"Impossibile avviare il client Supabase.",
+"تعذر تشغيل عميل Supabase.",
+"js"
+],
+[
+"Valoraciones",
+"Ratings",
+"Avaliações",
+"Valutazioni",
+"التقييمات",
+"js"
+],
+[
+"Contenido",
+"Content",
+"Conteúdo",
+"Contenuto",
+"المحتوى",
+"js"
+],
+[
+"Comentario eliminado",
+"Comment deleted",
+"Comentário excluído",
+"Commento eliminato",
+"تعليق محذوف",
+"js"
+],
+[
+"Oculto por moderación",
+"Hidden by moderation",
+"Oculto pela moderação",
+"Nascosto dalla moderazione",
+"أخفته الإدارة",
+"js"
+],
+[
+"Oculto",
+"Hidden",
+"Oculto",
+"Nascosto",
+"مخفي",
+"js"
+],
+[
+"Eliminado",
+"Deleted",
+"Excluído",
+"Eliminato",
+"محذوف",
+"js"
+],
+[
+"Quitar",
+"Remove",
+"Remover",
+"Rimuovi",
+"إزالة",
+"js"
+],
+[
+"Eliminar",
+"Delete",
+"Excluir",
+"Elimina",
+"حذف",
+"js"
+],
+[
+"Enlace copiado",
+"Link copied",
+"Link copiado",
+"Link copiato",
+"تم نسخ الرابط",
+"js"
+],
+[
+"Administrador",
+"Administrator",
+"Administrador",
+"Amministratore",
+"مدير",
+"js"
+],
+[
+"Moderador",
+"Moderator",
+"Moderador",
+"Moderatore",
+"مشرف",
+"js"
+],
+[
+"No pudimos cargar este perfil.",
+"We could not load this profile.",
+"Não foi possível carregar este perfil.",
+"Impossibile caricare questo profilo.",
+"تعذر تحميل هذا الملف.",
+"js"
+],
+[
+"Usuario de LAqP",
+"LAqP user",
+"Usuário da LAqP",
+"Utente LAqP",
+"مستخدم LAqP",
+"js"
+],
+[
+"Ya reportaste este comentario.",
+"You have already reported this comment.",
+"Você já denunciou este comentário.",
+"Hai già segnalato questo commento.",
+"أبلغت عن هذا التعليق مسبقاً.",
+"js"
+],
+[
+"Esperá unos segundos antes de volver a publicar.",
+"Wait a few seconds before posting again.",
+"Espere alguns segundos antes de publicar de novo.",
+"Attendi qualche secondo prima di pubblicare di nuovo.",
+"انتظر بضع ثوانٍ قبل النشر مجدداً.",
+"js"
+],
+[
+"No se pudo responder a ese comentario.",
+"Could not reply to that comment.",
+"Não foi possível responder a esse comentário.",
+"Impossibile rispondere a quel commento.",
+"تعذر الرد على هذا التعليق.",
+"js"
+],
+[
+"Cargando comentarios…",
+"Loading comments…",
+"Carregando comentários…",
+"Caricamento commenti…",
+"جارٍ تحميل التعليقات…",
+"js"
+],
+[
+"No pudimos cargar los comentarios.",
+"We could not load the comments.",
+"Não foi possível carregar os comentários.",
+"Impossibile caricare i commenti.",
+"تعذر تحميل التعليقات.",
+"js"
+],
+[
+"Publicar",
+"Post",
+"Publicar",
+"Pubblica",
+"نشر",
+"js"
+],
+[
+"Responder",
+"Reply",
+"Responder",
+"Rispondi",
+"رد",
+"js"
+],
+[
+"Escribí un comentario antes de publicar.",
+"Write a comment before posting.",
+"Escreva um comentário antes de publicar.",
+"Scrivi un commento prima di pubblicare.",
+"اكتب تعليقاً قبل النشر.",
+"js"
+],
+[
+"No pudimos publicar el comentario.",
+"We could not post the comment.",
+"Não foi possível publicar o comentário.",
+"Impossibile pubblicare il commento.",
+"تعذر نشر التعليق.",
+"js"
+],
+[
+"Editar",
+"Edit",
+"Editar",
+"Modifica",
+"تعديل",
+"js"
+],
+[
+"Reportar",
+"Report",
+"Denunciar",
+"Segnala",
+"إبلاغ",
+"js"
+],
+[
+"¿Querés eliminar este comentario?",
+"Delete this comment?",
+"Quer excluir este comentário?",
+"Vuoi eliminare questo commento?",
+"هل تريد حذف هذا التعليق؟",
+"js"
+],
+[
+"No pudimos eliminar el comentario.",
+"We could not delete the comment.",
+"Não foi possível excluir o comentário.",
+"Impossibile eliminare il commento.",
+"تعذر حذف التعليق.",
+"js"
+],
+[
+"Reportar comentario",
+"Report comment",
+"Denunciar comentário",
+"Segnala commento",
+"الإبلاغ عن تعليق",
+"js"
+],
+[
+"Elegí el motivo. El autor no verá quién realizó el reporte.",
+"Choose the reason. The author will not see who reported it.",
+"Escolha o motivo. O autor não verá quem denunciou.",
+"Scegli il motivo. L’autore non vedrà chi ha fatto la segnalazione.",
+"اختر السبب. لن يعرف الكاتب من أبلغ عنه.",
+"js"
+],
+[
+"Motivo",
+"Reason",
+"Motivo",
+"Motivo",
+"السبب",
+"js"
+],
+[
+"Contenido inapropiado",
+"Inappropriate content",
+"Conteúdo inadequado",
+"Contenuto inappropriato",
+"محتوى غير لائق",
+"js"
+],
+[
+"Otro",
+"Other",
+"Outro",
+"Altro",
+"أخرى",
+"js"
+],
+[
+"Enviar reporte",
+"Send report",
+"Enviar denúncia",
+"Invia segnalazione",
+"إرسال البلاغ",
+"js"
+],
+[
+"Enviando…",
+"Sending…",
+"Enviando…",
+"Invio…",
+"جارٍ الإرسال…",
+"js"
+],
+[
+"Reporte enviado. Gracias por avisar.",
+"Report sent. Thanks for letting us know.",
+"Denúncia enviada. Obrigado por avisar.",
+"Segnalazione inviata. Grazie per l’avviso.",
+"تم إرسال البلاغ. شكراً لإعلامنا.",
+"js"
+],
+[
+"No pudimos enviar el reporte.",
+"We could not send the report.",
+"Não foi possível enviar a denúncia.",
+"Impossibile inviare la segnalazione.",
+"تعذر إرسال البلاغ.",
+"js"
+],
+[
+"Comentarios",
+"Comments",
+"Comentários",
+"Commenti",
+"التعليقات",
+"js"
+],
+[
+"Cargar más comentarios",
+"Load more comments",
+"Carregar mais comentários",
+"Carica altri commenti",
+"تحميل المزيد من التعليقات",
+"js"
+],
+[
+"Ocultar",
+"Hide",
+"Ocultar",
+"Nascondi",
+"إخفاء",
+"js"
+],
+[
+"Quitar de guardadas",
+"Remove from saved",
+"Remover das salvas",
+"Rimuovi dai salvati",
+"إزالة من المحفوظات",
+"js"
+],
+[
+"Guardar táctica",
+"Save tactic",
+"Salvar tática",
+"Salva tattica",
+"حفظ الخطة",
+"js"
+],
+[
+"♥ Quitar favorito",
+"♥ Remove favourite",
+"♥ Remover favorito",
+"♥ Rimuovi preferito",
+"♥ إزالة من المفضلة",
+"js"
+],
+[
+"♡ Agregar favorito",
+"♡ Add favourite",
+"♡ Adicionar favorito",
+"♡ Aggiungi preferito",
+"♡ إضافة إلى المفضلة",
+"js"
+],
+[
+"Tu valoración",
+"Your rating",
+"Sua avaliação",
+"La tua valutazione",
+"تقييمك",
+"js"
+],
+[
+"Preferencias de analítica",
+"Analytics preferences",
+"Preferências de análise",
+"Preferenze di analisi",
+"تفضيلات التحليلات",
+"js"
+],
+[
+"Cookies y analítica",
+"Cookies and analytics",
+"Cookies e análise",
+"Cookie e analisi",
+"ملفات الارتباط والتحليلات",
+"js"
+],
+[
+"LAqP usa almacenamiento técnico para recordar preferencias. Podés aceptar o rechazar la medición de visitas con Google Analytics.",
+"LAqP uses technical storage to remember preferences. You can accept or reject visit measurement with Google Analytics.",
+"A LAqP usa armazenamento técnico para lembrar preferências. Você pode aceitar ou recusar a medição de visitas com o Google Analytics.",
+"LAqP usa l’archiviazione tecnica per ricordare le preferenze. Puoi accettare o rifiutare la misurazione delle visite con Google Analytics.",
+"يستخدم LAqP تخزيناً تقنياً لتذكر التفضيلات. يمكنك قبول قياس الزيارات عبر Google Analytics أو رفضه.",
+"js"
+],
+[
+"Ver detalles",
+"See details",
+"Ver detalhes",
+"Vedi dettagli",
+"عرض التفاصيل",
+"js"
+],
+[
+"Rechazar",
+"Reject",
+"Recusar",
+"Rifiuta",
+"رفض",
+"js"
+],
+[
+"Aceptar",
+"Accept",
+"Aceitar",
+"Accetta",
+"قبول",
+"js"
+],
+[
+"No pudimos cargar este perfil. Probá de nuevo más tarde.",
+"We couldn’t load this profile. Try again later.",
+"Não foi possível carregar este perfil. Tente novamente mais tarde.",
+"Non siamo riusciti a caricare questo profilo. Riprova più tardi.",
+"تعذّر تحميل هذا الملف الشخصي. حاول مجددًا لاحقًا.",
+"js"
+],
+[
+"Probá de nuevo más tarde.",
+"Try again later.",
+"Tente novamente mais tarde.",
+"Riprova più tardi.",
+"حاول مجددًا لاحقًا.",
+"js"
+],
+[
+"Agregar a amigos",
+"Add friend",
+"Adicionar aos amigos",
+"Aggiungi agli amici",
+"إضافة إلى الأصدقاء",
+"js"
+],
+[
+"Bloquear",
+"Block",
+"Bloquear",
+"Blocca",
+"حظر",
+"js"
+],
+[
+"Cancelar solicitud",
+"Cancel request",
+"Cancelar solicitação",
+"Annulla richiesta",
+"إلغاء الطلب",
+"js"
+],
+[
+"Cuenta oficial de LAqP",
+"Official LAqP account",
+"Conta oficial da LAqP",
+"Account ufficiale di LAqP",
+"الحساب الرسمي لـ LAqP",
+"js"
+],
+[
+"Desbloquear",
+"Unblock",
+"Desbloquear",
+"Sblocca",
+"إلغاء الحظر",
+"js"
+],
+[
+"Eliminar amistad",
+"Remove friend",
+"Desfazer amizade",
+"Rimuovi dagli amici",
+"إزالة الصداقة",
+"js"
+],
+[
+"Esa solicitud ya no está disponible.",
+"That request is no longer available.",
+"Essa solicitação não está mais disponível.",
+"Questa richiesta non è più disponibile.",
+"لم يعد هذا الطلب متاحًا.",
+"js"
+],
+[
+"Ese comentario ya no está disponible.",
+"That comment is no longer available.",
+"Esse comentário não está mais disponível.",
+"Questo commento non è più disponibile.",
+"لم يعد هذا التعليق متاحًا.",
+"js"
+],
+[
+"Ese nombre está reservado para el equipo de LAqP.",
+"That name is reserved for the LAqP team.",
+"Esse nome é reservado para a equipe da LAqP.",
+"Questo nome è riservato al team di LAqP.",
+"هذا الاسم محجوز لفريق LAqP.",
+"js"
+],
+[
+"Esta persona no recibe solicitudes de amistad.",
+"This person isn't accepting friend requests.",
+"Esta pessoa não recebe solicitações de amizade.",
+"Questa persona non accetta richieste di amicizia.",
+"هذا الشخص لا يستقبل طلبات الصداقة.",
+"js"
+],
+[
+"Hiciste muchas acciones seguidas. Esperá un rato y probá de nuevo.",
+"Too many actions in a row. Wait a while and try again.",
+"Você fez muitas ações seguidas. Espere um pouco e tente de novo.",
+"Troppe azioni di seguito. Aspetta un po' e riprova.",
+"أجريت عمليات كثيرة متتالية. انتظر قليلًا ثم أعد المحاولة.",
+"js"
+],
+[
+"Iniciá sesión para continuar.",
+"Sign in to continue.",
+"Entre para continuar.",
+"Accedi per continuare.",
+"سجّل الدخول للمتابعة.",
+"js"
+],
+[
+"No podés interactuar con esta persona.",
+"You can't interact with this person.",
+"Você não pode interagir com esta pessoa.",
+"Non puoi interagire con questa persona.",
+"لا يمكنك التفاعل مع هذا الشخص.",
+"js"
+],
+[
+"No se puede bloquear a la cuenta oficial.",
+"The official account can't be blocked.",
+"Não é possível bloquear a conta oficial.",
+"L'account ufficiale non può essere bloccato.",
+"لا يمكن حظر الحساب الرسمي.",
+"js"
+],
+[
+"No se puede restringir a una persona del equipo.",
+"Team members can't be restricted.",
+"Não é possível restringir alguém da equipe.",
+"Non è possibile limitare un membro del team.",
+"لا يمكن تقييد أحد أعضاء الفريق.",
+"js"
+],
+[
+"Tu cuenta tiene una restricción temporal para participar.",
+"Your account is temporarily restricted from participating.",
+"Sua conta está temporariamente impedida de participar.",
+"Il tuo account è temporaneamente limitato e non può partecipare.",
+"حسابك مقيّد مؤقتًا ولا يمكنه المشاركة.",
+"js"
+],
+[
+"¿Querés bloquear a esta persona? Dejarán de ser amigos y no podrá responderte ni mencionarte.",
+"Block this person? You'll stop being friends and they won't be able to reply to you or mention you.",
+"Quer bloquear esta pessoa? Vocês deixarão de ser amigos e ela não poderá responder nem mencionar você.",
+"Vuoi bloccare questa persona? Non sarete più amici e non potrà risponderti né menzionarti.",
+"هل تريد حظر هذا الشخص؟ ستنتهي صداقتكما ولن يتمكن من الرد عليك أو الإشارة إليك.",
+"js"
+],
+[
+"¿Querés eliminar esta amistad?",
+"Remove this friend?",
+"Quer desfazer esta amizade?",
+"Vuoi rimuovere questa amicizia?",
+"هل تريد إزالة هذه الصداقة؟",
+"js"
+],
+[
+"Cargando…",
+"Loading…",
+"Carregando…",
+"Caricamento…",
+"جارٍ التحميل…",
+"js"
+],
+[
+"Marcar como leída",
+"Mark as read",
+"Marcar como lida",
+"Segna come letta",
+"وضع علامة مقروء",
+"js"
+],
+[
+"Marcar todas como leídas",
+"Mark all as read",
+"Marcar todas como lidas",
+"Segna tutte come lette",
+"وضع علامة مقروء على الكل",
+"js"
+],
+[
+"No pudimos cargar tus notificaciones.",
+"We couldn't load your notifications.",
+"Não conseguimos carregar suas notificações.",
+"Non siamo riusciti a caricare le notifiche.",
+"تعذّر تحميل إشعاراتك.",
+"js"
+],
+[
+"No tenés notificaciones por ahora.",
+"You have no notifications for now.",
+"Você não tem notificações por enquanto.",
+"Per ora non hai notifiche.",
+"لا توجد إشعارات حاليًا.",
+"js"
+],
+[
+"Notificaciones",
+"Notifications",
+"Notificações",
+"Notifiche",
+"الإشعارات",
+"js"
+],
+[
+"Notificaciones: {0} sin leer",
+"Notifications: {0} unread",
+"Notificações: {0} não lidas",
+"Notifiche: {0} da leggere",
+"الإشعارات: {0} غير مقروءة",
+"js"
+],
+[
+"Ver anteriores",
+"See earlier ones",
+"Ver anteriores",
+"Vedi precedenti",
+"عرض الأقدم",
+"js"
+],
+[
+"aceptó tu solicitud de amistad",
+"accepted your friend request",
+"aceitou sua solicitação de amizade",
+"ha accettato la tua richiesta di amicizia",
+"قبِل طلب صداقتك",
+"js"
+],
+[
+"respondió tu comentario",
+"replied to your comment",
+"respondeu ao seu comentário",
+"ha risposto al tuo commento",
+"ردّ على تعليقك",
+"js"
+],
+[
+"te envió una solicitud de amistad",
+"sent you a friend request",
+"enviou uma solicitação de amizade para você",
+"ti ha inviato una richiesta di amicizia",
+"أرسل إليك طلب صداقة",
+"js"
+],
+[
+"te mencionó en un comentario",
+"mentioned you in a comment",
+"mencionou você em um comentário",
+"ti ha menzionato in un commento",
+"أشار إليك في تعليق",
+"js"
+],
+[
+"tiene novedades para vos",
+"has news for you",
+"tem novidades para você",
+"ha novità per te",
+"لديه جديد لك",
+"js"
+],
+[
+"Amigo",
+"Friend",
+"Amigo",
+"Amico",
+"صديق",
+"js"
+],
+[
+"Más recientes",
+"Newest",
+"Mais recentes",
+"Più recenti",
+"الأحدث",
+"js"
+],
+[
+"Más antiguos",
+"Oldest",
+"Mais antigos",
+"Meno recenti",
+"الأقدم",
+"js"
+],
+[
+"Con más likes",
+"Most liked",
+"Mais curtidos",
+"Con più like",
+"الأكثر إعجابًا",
+"js"
+],
+[
+"Ordenar por",
+"Sort by",
+"Ordenar por",
+"Ordina per",
+"الترتيب حسب",
+"js"
+],
+[
+"Editá tu comentario",
+"Edit your comment",
+"Edite seu comentário",
+"Modifica il tuo commento",
+"عدّل تعليقك",
+"js"
+],
+[
+"Eliminar (moderación)",
+"Delete (moderation)",
+"Excluir (moderação)",
+"Elimina (moderazione)",
+"حذف (الإشراف)",
+"js"
+],
+[
+"Ocultar (moderación)",
+"Hide (moderation)",
+"Ocultar (moderação)",
+"Nascondi (moderazione)",
+"إخفاء (الإشراف)",
+"js"
+],
+[
+"Escribí tu respuesta…",
+"Write your reply…",
+"Escreva sua resposta…",
+"Scrivi la tua risposta…",
+"اكتب ردّك…",
+"js"
+],
+[
+"Iniciá sesión para sumarte a la conversación.",
+"Sign in to join the conversation.",
+"Entre para participar da conversa.",
+"Accedi per partecipare alla conversazione.",
+"سجّل الدخول للمشاركة في النقاش.",
+"js"
+],
+[
+"Me gusta · {0}",
+"Like · {0}",
+"Curtir · {0}",
+"Mi piace · {0}",
+"أعجبني · {0}",
+"js"
+],
+[
+"Mencionar a alguien",
+"Mention someone",
+"Mencionar alguém",
+"Menziona qualcuno",
+"الإشارة إلى شخص",
+"js"
+],
+[
+"Más opciones",
+"More options",
+"Mais opções",
+"Altre opzioni",
+"خيارات أخرى",
+"js"
+],
+[
+"Persona bloqueada.",
+"Person blocked.",
+"Pessoa bloqueada.",
+"Persona bloccata.",
+"تم حظر الشخص.",
+"js"
+],
+[
+"Spam",
+"Spam",
+"Spam",
+"Spam",
+"رسائل مزعجة",
+"js"
+],
+[
+"Sumate a la conversación…",
+"Join the conversation…",
+"Participe da conversa…",
+"Partecipa alla conversazione…",
+"شارك في النقاش…",
+"js"
+],
+[
+"Todavía no hay comentarios. Abrí la conversación.",
+"No comments yet. Start the conversation.",
+"Ainda não há comentários. Comece a conversa.",
+"Ancora nessun commento. Inizia tu la conversazione.",
+"لا توجد تعليقات بعد. ابدأ النقاش.",
+"js"
+],
+[
+"Ver {0} respuestas más",
+"See {0} more replies",
+"Ver mais {0} respostas",
+"Vedi altre {0} risposte",
+"عرض {0} من الردود الأخرى",
+"js"
+],
+[
+"Ver 1 respuesta más",
+"See 1 more reply",
+"Ver mais 1 resposta",
+"Vedi un'altra risposta",
+"عرض رد آخر",
+"js"
+],
+[
+"¿Eliminar este comentario? No se puede deshacer.",
+"Delete this comment? This can't be undone.",
+"Excluir este comentário? Não é possível desfazer.",
+"Eliminare questo commento? L'operazione non è reversibile.",
+"حذف هذا التعليق؟ لا يمكن التراجع.",
+"js"
+],
+[
+"¿Ocultar este comentario?",
+"Hide this comment?",
+"Ocultar este comentário?",
+"Nascondere questo commento?",
+"إخفاء هذا التعليق؟",
+"js"
+],
+[
+"¿Qué opinás de este DT?",
+"What do you think of this manager?",
+"O que você acha deste treinador?",
+"Cosa pensi di questo allenatore?",
+"ما رأيك في هذا المدرب؟",
+"js"
+],
+[
+"¿Qué opinás de este equipo?",
+"What do you think of this team?",
+"O que você acha deste time?",
+"Cosa pensi di questa squadra?",
+"ما رأيك في هذا الفريق؟",
+"js"
+],
+[
+"¿Qué opinás de este jugador?",
+"What do you think of this player?",
+"O que você acha deste jogador?",
+"Cosa pensi di questo giocatore?",
+"ما رأيك في هذا اللاعب؟",
+"js"
+],
+[
+"¿Qué te parece esta táctica?",
+"What do you think of this tactic?",
+"O que você acha desta tática?",
+"Cosa pensi di questa tattica?",
+"ما رأيك في هذه الخطة؟",
+"js"
+],
+[
+"Mi actividad",
+"My activity",
+"Minha atividade",
+"La mia attività",
+"نشاطي",
+"js"
+]
+]

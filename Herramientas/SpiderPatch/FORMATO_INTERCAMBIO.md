@@ -98,7 +98,7 @@ Cada objeto exige `platform`; los demás campos tienen valores predeterminados.
 | Campo | Tipo / predeterminado | Uso |
 | --- | --- | --- |
 | id | ID generado | Identidad de la edición. |
-| slug | ID; id de edición | Segmento de `/option-files/<slug>/`. |
+| slug | ID; id de edición | Identidad histórica: redirección `/option-files/<slug>/` y comentarios. La ruta pública sale de temporada, versión y plataforma. |
 | comments_id | ID; slug | Identidad de comentarios; debe ser exactamente el slug. |
 | platform | pc, playstation o all; obligatorio | Plataforma lógica de la edición. |
 | platforms | Lista | PC usa `["PC"]`; PlayStation una lista no vacía de PS4/PS5; all permite PC/PS4/PS5. Sin duplicados. |

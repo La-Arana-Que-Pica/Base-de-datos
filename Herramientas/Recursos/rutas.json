@@ -1,0 +1,47 @@
+{
+  "comentario": "Arquitectura pública de LAqP.website. Única fuente de rutas: la leen rutas.py (redirecciones, sitemap, hreflang) y las pruebas. js/site.js lleva una copia que header-navigation.test.js compara.",
+  "actualizado": "2026-12-21",
+  "paginas": {
+    "games": {"ruta": "/games/", "antes": ["/entretenimiento.html"]},
+    "hangman": {"ruta": "/games/hangman/", "antes": ["/ahorcado-futbolero.html"]},
+    "draft": {"ruta": "/games/draft/", "antes": ["/draft/", "/draft/album/", "/draft/cards/", "/draft/career/", "/draft/carrera/", "/draft/carrera/sobres/", "/draft/clasico/", "/draft/classic/", "/draft/coleccion/", "/draft/coleccion/album/", "/draft/coleccion/mis-cartas/", "/draft/collection/", "/draft/dream-team/", "/draft/dream/", "/draft/historial/", "/draft/historial/records/", "/draft/history/", "/draft/mis-cartas/", "/draft/perfil/", "/draft/perfil/editar/", "/draft/perfil/logros/", "/draft/profile/", "/draft/rankings/", "/draft/supervivencia/", "/draft/supervivencia/dream-team/", "/draft/survival-dream/", "/draft/survival/"]},
+    "shootout-cup": {"ruta": "/games/shootout-cup/", "antes": ["/penales.html"]},
+    "tier-list": {"ruta": "/games/tier-list/", "antes": ["/tier-list.html"]},
+    "football-games-ranking": {"ruta": "/games/football-games-ranking/", "antes": ["/ranking-juegos-futbol.html"]},
+    "lineups": {"ruta": "/tools/football-lineup-builder/", "antes": ["/alineaciones.html"]},
+    "calculator": {"ruta": "/tools/pes-2018-rating-calculator/", "antes": ["/calculadora-medias.html"]},
+    "scouting": {"ruta": "/tools/scouting-master-league/", "antes": ["/rankings.html"]},
+    "miniface-studio": {"ruta": "/editors/miniface-studio/", "antes": ["/miniface-studio.html"]},
+    "kit-color-studio": {"ruta": "/editors/kit-color-studio/", "antes": ["/kit-color-studio.html"]},
+    "soundtrack-maker": {"ruta": "/editors/soundtrack-maker/", "antes": ["/soundtrack-maker.html"]},
+    "guides": {"ruta": "/guides/", "antes": ["/guias.html"]},
+    "managers": {"ruta": "/managers/", "antes": ["/database/DTs/"]},
+    "tactics": {"ruta": "/tactics/", "antes": ["/tactics.html"]},
+    "about": {"ruta": "/about/", "antes": ["/acerca-de.html", "/about.html"]},
+    "contact": {"ruta": "/contact/", "antes": ["/contact.html"]},
+    "faq": {"ruta": "/faq/", "antes": ["/faq.html"]},
+    "privacy": {"ruta": "/legal/privacy-policy/", "antes": ["/privacy-policy.html"]},
+    "cookies": {"ruta": "/legal/cookies/", "antes": ["/cookies.html"]},
+    "terms": {"ruta": "/legal/terms/", "antes": ["/terms.html"]},
+    "dmca": {"ruta": "/legal/dmca/", "antes": ["/dmca.html"]},
+    "account": {"ruta": "/account/", "antes": ["/mi-cuenta.html"], "noindex": true},
+    "account-comments": {"ruta": "/account/comments/", "antes": ["/admin-comments.html"], "noindex": true},
+    "profile": {"ruta": "/profile/", "antes": ["/perfil/"], "noindex": true},
+    "news": {"ruta": "/news/", "antes": ["/news.html"], "noindex": true}
+  },
+  "guias": {
+    "como-crear-minifaces-pes-2018-sin-photoshop": "create-minifaces-pes-2018",
+    "consejos-crear-caras-pes-2018-editor-interno": "create-faces-pes-2018",
+    "diferencia-option-file-parche-pes": "option-file-vs-patch-pes-2018",
+    "importar-kits-pes-2018": "configure-kits-pes-2018",
+    "instalar-option-file-pes-2018-2026": "install-option-file-pes-2018",
+    "sider-y-cpk-pes-2018": "cpk-vs-sider-pes-2018",
+    "sistema-medias-pes-2018": "player-ratings-pes-2018"
+  },
+  "otras_redirecciones": {
+    "/tutorials.html": "/guides/#videos",
+    "/tools/": "/#home-tools-0",
+    "/editors/": "/#home-tools-0",
+    "/legal/": "/legal/terms/"
+  }
+}

@@ -2,6 +2,11 @@
 
 (function () {
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // Cada idioma tiene su índice, con los textos ya traducidos por paginas_localizadas.py.
+  const LANGUAGE = document.documentElement.dataset.pageLanguage || 'es';
+  const INDEX = `/database/guides-search${LANGUAGE === 'es' ? '' : '.' + LANGUAGE}.json`;
+  // En árabe «ياقة» también debe encontrar «الياقة»: se quita el artículo, con o sin conjunción.
+  const term = LANGUAGE === 'ar' ? value => normalize(value).replace(/^[وبف]?ال(?=.{2})/, '') : normalize;
   const node = (tag, text, className) => {
     const result = document.createElement(tag);
     if (text !== undefined) result.textContent = text;
@@ -54,12 +59,12 @@
     const original = [...grid.childNodes].map(n => n.cloneNode(true));
     try {
       const [response, module] = await Promise.all([
-        fetch('/database/guides-search.json'), import('/js/vendor/minisearch.js'),
+        fetch(INDEX), import('/js/vendor/minisearch.js'),
       ]);
       if (!response.ok) throw new Error('Índice no disponible');
       const { documents } = await response.json();
       const MiniSearch = module.default;
-      const index = new MiniSearch({ fields: ['title', 'content'], storeFields: ['title'], processTerm: normalize });
+      const index = new MiniSearch({ fields: ['title', 'content'], storeFields: ['title'], processTerm: term });
       index.addAll(documents);
       const query = document.getElementById('guide-query');
       const scope = document.getElementById('guide-scope');
@@ -90,7 +95,9 @@
           copy.append(node('span', doc.category, 'gl-card-kicker'), title, description, meta); cardLink.append(media,copy);article.append(cardLink); grid.append(article);
         }
         document.getElementById('guide-empty').hidden = !!results.length;
-        status.textContent = `${results.length} ${results.length === 1 ? 'guía' : 'guías'}${value ? ` para “${value}”` : ' para explorar'}`;
+        status.textContent = value
+          ? (results.length === 1 ? `1 guía para “${value}”` : `${results.length} guías para “${value}”`)
+          : (results.length === 1 ? '1 guía para explorar' : `${results.length} guías para explorar`);
         if (save) {
           const next = new URL(location.href);
           for (const key of ['q', 'scope', 'category', 'platform']) next.searchParams.delete(key);

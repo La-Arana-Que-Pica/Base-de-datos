@@ -1,0 +1,1 @@
+window.LAQP_PAGE_STRINGS={"Continuar":"متابعة","Ahorcado Futbolero":"تخمين اللاعب","Ranking de juegos de fútbol":"ترتيب ألعاب كرة القدم","Rankings":"الترتيبات","hace {0} h":"منذ {0} س","hace {0} min":"منذ {0} د","Jugar":"العب","Nuevo":"جديد","Abrir":"فتح"};

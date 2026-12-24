@@ -1,0 +1,234 @@
+/* Portadas de LAqP (/, /en/, /pt/, /it/, /ar/) — diseño aprobado «Inicio y navegación general».
+   Transcripción de inicio.css y destacados.css con ámbito propio (.laqp-home). La cabecera común
+   y el buscador viven en css/site-navigation.css. Imágenes: derivados en /assets/images/portada/. */
+html:has(body.laqp-home){background:#111;scroll-padding-top:var(--header-height,77px)}
+body.laqp-home{--t:#30dfc4;--o:#ffb466;--line:#393939;--home-hero:image-set(url("/assets/images/portada/julian-1280.webp") type("image/webp"),url("/assets/images/home-banner-main-2.webp") type("image/png"));--home-hero-small:image-set(url("/assets/images/portada/julian-768.webp") type("image/webp"),url("/assets/images/home-banner-main-2.webp") type("image/png"));margin:0;color:#fafafa;background:#111;font:16px/1.45 Arial,sans-serif;-webkit-text-size-adjust:100%}
+.laqp-home *{box-sizing:border-box}
+:where(.laqp-home) :where(main) :where(button,a,input){color:inherit;font:inherit}
+:where(.laqp-home) :where(main) :where(a,button){cursor:pointer;font-weight:700;text-decoration:none}
+:where(.laqp-home) :where(main) :where(button){border:0;padding:0;background:none}
+:where(.laqp-home) :where(main) :where(button,a):hover{color:var(--t)}
+.laqp-home main :focus-visible{outline:3px solid #ff9951;outline-offset:3px}
+.laqp-home [hidden]{display:none!important}
+:where(.laqp-home) :where(main) svg{width:21px;height:21px;flex:none;vertical-align:middle}
+:where(.laqp-home) :where(main) .arrow{margin-inline-start:auto;width:18px}
+.laqp-home .wrap{width:min(1180px,92%);margin:auto}
+.laqp-home .home-skip{position:fixed;top:-90px;inset-inline-start:8px;z-index:400;background:#222;padding:14px;color:#fafafa;font-weight:700}
+.laqp-home .home-skip:focus{top:4px}
+.laqp-home :is(.under,.heading,.games,.more,.news,.guide,.tools a,.launch a,.switch,.switch button,main strong,.heading a,main small){display:flex;align-items:center}
+:where(.laqp-home) main small{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;gap:9px;color:var(--o)}
+:where(.laqp-home) main :is(h1,h2,h3){font-weight:900;letter-spacing:-.05em;line-height:1.02;margin:0}
+.laqp-home main h1{font-size:clamp(52px,5.5vw,80px);margin:18px 0 20px}
+.laqp-home main em{color:var(--t);font-style:normal}
+:where(.laqp-home) main h2{font-size:32px;margin:0 0 20px}
+:where(.laqp-home) main h3{font-size:38px}
+
+/* Apertura con la fotografía de Julián Álvarez. */
+.laqp-home .hero{margin-top:24px;position:relative;isolation:isolate;overflow:hidden;border-radius:22px 22px 0 0;background:#14372f}
+.laqp-home .scene{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#102c27 0%,#102c27 30%,#11372ffa 39%,#123a3355 58%,transparent 73%),var(--home-hero) right 50% / 70% auto no-repeat}
+.laqp-home .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at 0 165%,transparent 0 21px,#30dfc42a 22px,transparent 24px);-webkit-mask-image:linear-gradient(90deg,#000,transparent 70%);mask-image:linear-gradient(90deg,#000,transparent 70%)}
+.laqp-home .hero:after{content:"";position:absolute;right:-22px;bottom:0;width:75px;height:80%;transform:skew(-18deg);background:linear-gradient(90deg,var(--o) 12%,transparent 12% 24%,var(--t) 24%)}
+.laqp-home .copy{padding:42px 4.5%;position:relative}
+.laqp-home .copy p{font-size:18px;max-width:41ch;margin:0;color:#e1efea}
+.laqp-home .launch{display:grid;grid-template-columns:1fr 1fr;border-radius:0 0 20px 20px;overflow:hidden}
+.laqp-home .launch a{gap:20px;padding:23px 7%;background:var(--t);color:#101515}
+.laqp-home .launch .patch{background:var(--o)}
+.laqp-home :is(.launch a,.feature,.more):hover{filter:brightness(1.07);color:#101515}
+.laqp-home .launch a:hover{text-decoration:underline}
+.laqp-home .launch b{display:block;font-size:25px;line-height:1.2;letter-spacing:-.8px}
+.laqp-home .launch span{font-size:15px;font-weight:500}
+.laqp-home .launch svg{width:32px;height:32px}
+.laqp-home .launch .arrow{border:1px solid #1118;border-radius:50%;width:43px;height:43px;padding:10px}
+.laqp-home :is(.launch a,.feature):focus-visible{outline:3px solid #111;outline-offset:-5px}
+
+/* Del campo al juego + Herramientas. */
+.laqp-home .pair{display:grid;grid-template-columns:1.28fr 1fr;gap:42px;margin:42px 0}
+.laqp-home .feature{border-radius:16px;display:grid;align-items:center;color:#1e1918;position:relative;overflow:hidden}
+.laqp-home .feature small{color:#73242a}
+.laqp-home .feature h3{margin:12px 0;font-size:clamp(29px,2.55vw,37px);text-wrap:balance}
+.laqp-home .feature p{margin:0 0 18px;max-width:31ch;font-weight:500}
+.laqp-home .feature strong{gap:12px;font-size:15px}
+.laqp-home .feature .arrow{margin:0}
+.laqp-home .under{gap:10px 20px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.laqp-home .under a{padding:9px 0;color:var(--t)}
+.laqp-home .switch{padding:5px;background:#282828;border-radius:12px}
+.laqp-home .switch button{justify-content:center;gap:9px;min-height:44px;flex:1;border-radius:8px;font-size:15px}
+.laqp-home .switch [aria-pressed=true]{background:var(--t);color:#101515}
+.laqp-home :where(.tools .list a,.guide,.news){padding:18px 4px;border-bottom:1px solid var(--line);gap:16px;font-size:18px;min-height:70px}
+.laqp-home .tools .list a span{font:700 14px monospace;color:var(--o)}
+.laqp-home .tools .list-label{margin:18px 0 0;color:var(--o)}
+.laqp-home .tools.enhanced .list-label{display:none}
+
+/* Rotaciones: una pieza visible por bloque, altura estable con grid superpuesto. */
+.laqp-home .rotation{min-width:0}
+.laqp-home :is(.rot-title,.rot-nav){display:flex;align-items:center;gap:8px}
+.laqp-home .rot-title{justify-content:space-between;margin-bottom:14px;min-height:44px}
+.laqp-home .rot-title h2{margin:0}
+.laqp-home .rot-nav{display:none;gap:2px;flex:none}
+.laqp-home .ready .rot-nav{display:flex}
+.laqp-home .rot-nav button{width:44px;height:44px;display:grid;place-items:center;border:1px solid #555;border-radius:50%}
+.laqp-home .rot-nav button:hover{border-color:var(--t)}
+.laqp-home .rot-nav .arrow{margin:0}
+.laqp-home .rot-nav button:first-child .arrow{transform:rotate(180deg)}
+[dir=rtl] .laqp-home .rot-nav button:first-child .arrow{transform:none}
+.laqp-home .rot-nav bdi{font:700 13px Arial;min-width:40px;text-align:center;direction:ltr;color:#ccc}
+.laqp-home .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.laqp-home .deck{display:grid;grid-template-columns:minmax(0,1fr)}
+.laqp-home .deck>a{grid-area:1/1;visibility:hidden;min-width:0}
+.laqp-home .rotation:not(.ready) .deck>a:first-child,.laqp-home .deck>a.visible{visibility:visible}
+
+/* Fotografías de las fichas, con espacio estable para todas las variantes. */
+.laqp-home .tactics .feature{padding:0;grid-template-columns:46% 54%;background:var(--paper);gap:0}
+.laqp-home .feature>div:first-child{padding-block:25px;padding-inline:26px 14px}
+.laqp-home .team-photo{position:relative;align-self:stretch;min-height:218px;background:var(--edge);clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
+[dir=rtl] .laqp-home .team-photo{clip-path:polygon(0 0,92% 0,100% 100%,0 100%)}
+.laqp-home .team-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% center}
+
+/* Hora de jugar. */
+.laqp-home .games{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;background:#c0a1ff;color:#191426;cursor:pointer;gap:18px;padding:22px 32px;padding-inline-start:29%;min-height:162px}
+.laqp-home .games:hover,.laqp-home .games:hover strong{color:#191426}
+.laqp-home .games:hover strong{background:white}
+.laqp-home .games:focus-visible{outline-color:#fff}
+.laqp-home .games small{width:fit-content;padding:3px 10px;background:#191426;color:#fff;font-weight:800;text-transform:uppercase}
+.laqp-home .games.cup{background:#5fdcb6}.laqp-home .games.cards{background:#ffdf52}.laqp-home .games.tiers{background:#ffab68}.laqp-home .games.rank{background:#7fd2ff}
+.laqp-home .games h3{font-size:clamp(26px,2.5vw,36px);margin:8px 0}
+.laqp-home .games p{margin:0;max-width:56ch;font-weight:500}
+.laqp-home .pixel{position:absolute;inset:0 auto 0 0;width:27%;clip-path:polygon(0 0,100% 0,85% 100%,0 100%);display:flex;align-items:center;justify-content:center;background:#a583eb;}
+.laqp-home .pixel img{width:100%;height:100%;object-fit:cover}
+.laqp-home .more{margin-inline-start:auto;gap:20px;border-radius:30px;background:#171419;color:white;padding:14px 22px;white-space:nowrap;font-size:16px}
+.laqp-home .more:hover{background:white}
+.laqp-home .arcade .under{margin-top:4px}
+
+/* Guías y última edición. */
+.laqp-home .heading{justify-content:space-between;gap:10px;margin-bottom:20px}
+.laqp-home .heading h2{margin:0}
+.laqp-home .heading a{color:var(--t);font-size:14px;gap:6px}
+.laqp-home .guide img{width:84px;height:56px;object-fit:cover;border-radius:6px;flex:none}
+.laqp-home .guide{padding:10px 0}
+.laqp-home .guide .lang-note{display:block;margin-top:2px;color:#ccc;font-size:12px;font-weight:500}
+.laqp-home .news{flex-wrap:wrap;gap:4px;font-size:21px;padding:17px 0}
+.laqp-home .news small{flex-basis:100%}
+.laqp-home .bottom{margin-block:50px}
+.laqp-home :is(.install){display:flex;gap:0 16px;flex-wrap:wrap;align-items:center;color:#ccc;font-size:14px}
+.laqp-home .install a{padding:12px 0}
+.laqp-home .install a{color:var(--t);min-width:48px;text-align:center}
+
+.laqp-home .guide-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+
+/* Novedades: resumen a la izquierda, lo más importante a la derecha y el resto plegado. */
+.laqp-home .update{margin:50px 0;padding:30px 32px;border-radius:18px;border-inline-start:6px solid var(--t);background:#1b1b1b}
+.laqp-home .update-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:36px}
+.laqp-home .update-intro h3{margin:10px 0 14px;font-size:34px;text-wrap:balance}
+.laqp-home .update-intro p{margin:0 0 14px;color:#ddd}
+.laqp-home .update-intro .news{border-top:1px solid var(--line);border-bottom:0;padding:16px 0 4px;font-size:19px}
+.laqp-home .update ul{list-style:none;margin:0;padding:0}
+.laqp-home .update-list>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.laqp-home .update-list>ul>li{display:grid;border-bottom:1px solid var(--line)}
+.laqp-home .update-list>ul a{display:block;padding:14px 0}
+.laqp-home .update h4{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:18px;font-weight:800;line-height:1.25;color:var(--o)}
+.laqp-home .update a:hover h4{color:var(--t)}
+.laqp-home .update-list a p{margin:0;font-size:15px;font-weight:400;color:#ddd}
+.laqp-home .update summary{display:flex;align-items:center;gap:8px;min-height:48px;margin-top:6px;width:fit-content;color:var(--t);font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.laqp-home .update summary::-webkit-details-marker{display:none}
+.laqp-home .update details[open] summary svg{transform:rotate(180deg)}
+.laqp-home .update details li{position:relative;padding:5px 0;padding-inline-start:18px;font-size:15px;color:#ddd}
+.laqp-home .update details li:before{content:"";position:absolute;inset-inline-start:0;top:14px;width:7px;height:7px;background:var(--o);border-radius:2px}
+
+/* Colaboración (franja compartida de js/laqp-support.js) y pie. */
+
+.laqp-home .under a{min-height:44px;display:inline-flex;align-items:center}
+
+/* RTL: se espejan orden y flechas, nunca fotos ni marcas. */
+[dir=rtl] .laqp-home main .arrow{transform:scaleX(-1)}
+[dir=rtl] .laqp-home .pixel{right:0;left:auto;transform:scaleX(-1)}
+[dir=rtl] .laqp-home .pixel img{transform:scaleX(-1)}
+[dir=rtl] .laqp-home .hero:after{left:-25px;right:auto;transform:skew(18deg)}
+[dir=rtl] .laqp-home main :is(h1,h2,h3,small,.launch b){letter-spacing:0;line-height:1.28}
+[dir=rtl] .laqp-home .copy p{max-width:35ch}
+
+/* Posición de la foto principal por ancho (ajuste final aprobado). */
+.laqp-home .scene{background-position:center,right 50%}
+@media(min-width:641px){[dir=rtl] .laqp-home .scene{background:linear-gradient(90deg,transparent 29%,#102c27 43%),var(--home-hero) left center / 72% auto no-repeat;background-position:center,calc(-.28 * min(92vw,1180px)) center}}
+
+@media(max-width:1100px){
+.laqp-home .pair{gap:24px}
+.laqp-home .feature>div:first-child{padding:20px 12px;padding-inline-start:18px}
+.laqp-home .feature h3{font-size:27px}
+.laqp-home .games{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.laqp-home .games .more{padding:12px 14px;gap:8px;margin:0}
+.laqp-home .rot-title h2{font-size:27px}
+.laqp-home .scene{background-size:auto,auto 100%}
+.laqp-home .copy p{max-width:35ch}
+.laqp-home .launch a{padding:20px;gap:12px}
+.laqp-home .launch b{font-size:22px}
+.laqp-home .launch span{font-size:14px}
+.laqp-home .under{gap:8px 13px}
+}
+@media(min-width:641px) and (max-width:960px){.laqp-home .scene{background-position:center,right center}}
+@media(min-width:641px) and (max-width:930px){
+[dir=rtl] .laqp-home .scene{background-image:linear-gradient(90deg,transparent 79%,#102c27 100%),var(--home-hero);background-size:auto,auto 100%;background-position:center,100% center;right:57%}
+[dir=rtl] .laqp-home .hero{background:#102c27}
+}
+@media(max-width:820px){
+.laqp-home :is(.update-grid,.guide-row){grid-template-columns:1fr}
+.laqp-home .update-grid{gap:14px}
+.laqp-home .pair{grid-template-columns:1fr}
+.laqp-home .launch .arrow{width:22px;height:22px;border:none;padding:0}
+.laqp-home .launch svg:first-child{display:none}
+.laqp-home .hero .copy{padding:26px}
+.laqp-home .copy h1{font-size:46px}
+.laqp-home .copy p{font-size:16px;max-width:30ch}
+.laqp-home .games{display:flex;align-items:start;flex-direction:column;padding-inline-start:35%;gap:12px}
+.laqp-home .games .pixel{width:33%}
+.laqp-home .games .more{margin:0;width:fit-content}
+.laqp-home .arcade .under{justify-content:space-between}
+}
+@media(max-width:640px){
+.laqp-home .wrap{width:92%}
+.laqp-home .hero{margin-top:14px;border-radius:16px 16px 0 0;background:#10322c}
+.laqp-home .scene,[dir=rtl] .laqp-home .scene{background:linear-gradient(0deg,#10322c 1%,transparent 44%),var(--home-hero-small) right 48% / cover;right:0;bottom:auto;height:48vw;max-height:264px}
+.laqp-home .hero .copy{padding:clamp(104px,34vw,192px) 18px 20px}
+[dir=rtl] .laqp-home .hero .copy{padding-inline-end:30px}
+.laqp-home .hero:after{height:36%;width:42px;right:-18px}
+[dir=rtl] .laqp-home .hero:after{left:-18px;right:auto}
+.laqp-home .copy h1{font-size:clamp(29px,9.15vw,48px);margin:10px 0 12px}
+.laqp-home .copy p{max-width:94%;font-size:15px}
+.laqp-home main small{font-size:10px}
+.laqp-home .launch{grid-template-columns:1fr;border-radius:0 0 16px 16px}
+.laqp-home .launch svg:first-child{display:block;width:24px}
+.laqp-home .launch a{padding:14px 17px;min-height:78px}
+.laqp-home .launch b{font-size:20px}
+.laqp-home .launch span{font-size:13px;display:block}
+.laqp-home :is(.pair,.bottom){margin:28px 0;gap:27px}
+.laqp-home main h2{font-size:26px;margin-bottom:14px}
+.laqp-home .feature p{font-size:14px;max-width:100%;margin:0}
+.laqp-home .under{font-size:13px;justify-content:space-between;gap:4px}
+.laqp-home .under a{padding:12px 0}
+.laqp-home .switch button{font-size:14px;gap:6px}
+.laqp-home :is(.tools .list a,.guide){font-size:16px;min-height:58px;padding:13px 0}
+.laqp-home .heading{margin-bottom:6px}
+.laqp-home .heading h2{max-width:70%}
+.laqp-home .guide img{width:62px;height:48px}
+
+.laqp-home .update{margin:28px 0;padding:20px 16px}
+.laqp-home .update-intro h3{font-size:27px}
+.laqp-home .update-list>ul{grid-template-columns:1fr}
+.laqp-home .install{font-size:13px}
+.laqp-home .rot-nav{gap:0}
+.laqp-home .rot-nav bdi{font-size:12px;min-width:34px}
+.laqp-home .rot-title{margin-bottom:10px}
+.laqp-home .rot-title h2{font-size:clamp(21px,6vw,26px)}
+.laqp-home .tactics .feature{grid-template-columns:100%;grid-template-rows:auto 1fr}
+.laqp-home .team-photo,[dir=rtl] .laqp-home .team-photo{grid-row:1;clip-path:none;min-height:0;aspect-ratio:1.75;width:100%;border-bottom:4px solid var(--edge)}
+.laqp-home .feature>div:first-child{padding:16px 18px 12px}
+.laqp-home .feature h3{font-size:clamp(23px,6.4vw,30px);margin:6px 0}
+.laqp-home .feature strong{min-height:40px;font-size:14px}
+.laqp-home .games{padding:0 18px 18px;gap:10px;display:grid;grid-template-rows:125px 1fr auto;grid-template-columns:100%}
+.laqp-home .games .pixel{position:relative;inset:auto;margin:0 -18px;width:calc(100% + 36px);height:125px;padding:0;clip-path:none}
+.laqp-home .games p{font-size:15px}
+.laqp-home .games h3{font-size:25px}
+.laqp-home .games .more{width:100%;justify-content:center}
+.laqp-home .games .more .arrow{margin:0}
+
+}
+@media(prefers-reduced-motion:reduce){.laqp-home *{transition:none!important;animation:none!important}}

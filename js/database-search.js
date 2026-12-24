@@ -39,8 +39,8 @@
   function rank(records, query, nameFor) {
     const prepared = prepare(query);
     if (!prepared.text) return records.slice();
-    return records.map(record => ({ record, name: prepare(nameFor(record)) }))
-      .map(item => ({ ...item, score: score(item.name, prepared) })).filter(item => item.score > 0)
+    return records.map(record => ({ record, names: [].concat(nameFor(record)).map(prepare) }))
+      .map(item => ({ record: item.record, name: item.names[0], score: Math.max(...item.names.map(name => score(name, prepared))) })).filter(item => item.score > 0)
       .sort((a, b) => b.score - a.score || a.name.text.localeCompare(b.name.text, 'es'))
       .map(item => item.record);
   }

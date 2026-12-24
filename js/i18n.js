@@ -9,8 +9,27 @@ const I18N_LANGUAGES = {
   en: { label: 'English', native: 'English' },
   pt: { label: 'Português', native: 'Português' },
   it: { label: 'Italiano', native: 'Italiano' },
-  ...(window.location.pathname.endsWith('/alineaciones.html') ? { ar: { label:'Arabic', native:'العربية' } } : {}),
+  ...(laqpIsLocalizedSectionPath() ? { ar: { label:'Arabic', native:'العربية' } } : {}),
 };
+
+// Estándar multidioma de LAqP.website: español en la raíz y /en/, /pt/, /it/, /ar/ (siempre en minúsculas).
+// Las páginas sin versión por idioma conservan la preferencia guardada.
+const LAQP_URL_LANGUAGES = ['es', 'en', 'pt', 'it', 'ar'];
+function laqpPathLanguage(pathname = window.location.pathname) {
+  const match = /^\/(en|pt|it|ar)(?=\/|$)/.exec(pathname || '');
+  return match ? match[1] : 'es';
+}
+function laqpStripLanguagePrefix(pathname = window.location.pathname) {
+  return String(pathname || '/').replace(/^\/(en|pt|it|ar)(?=\/|$)/, '') || '/';
+}
+function laqpIsLocalizedSectionPath(pathname = window.location.pathname) {
+  // Spider Patch DB, y toda página que declare data-page-locales (la agrega paginas_localizadas.py).
+  return /^\/spider-patch-db(?:\/|$)/.test(laqpStripLanguagePrefix(pathname)) || Boolean(document.documentElement?.dataset.pageLocales);
+}
+function laqpLocalizedPath(lang, pathname = window.location.pathname) {
+  const base = laqpStripLanguagePrefix(pathname);
+  return lang && lang !== 'es' ? `/${lang}${base.startsWith('/') ? base : `/${base}`}` : base;
+}
 
 const I18N_DEFAULT_LANG = 'es';
 const I18N_SUPPORTED_PROMPT_LANGS = new Set(['en', 'pt', 'it']);
@@ -26,7 +45,7 @@ const I18N_MESSAGES = {
     'nav.kit-color-studio': 'Kit Color Studio',
     'nav.dts': 'DTs',
     'nav.guides': 'Guías',
-    'nav.scouting': 'Scouting',
+    'nav.scouting': 'Scouting Master League',
     'nav.tactics': 'Tácticas',
     'nav.calculator': 'Calculadora',
     'nav.about': 'Acerca de',
@@ -199,7 +218,7 @@ const I18N_MESSAGES = {
     'nav.kit-color-studio': 'Kit Color Studio',
     'nav.dts': 'Managers',
     'nav.guides': 'Guides',
-    'nav.scouting': 'Scouting',
+    'nav.scouting': 'Scouting Master League',
     'nav.tactics': 'Tactics',
     'nav.calculator': 'Calculator',
     'nav.about': 'About',
@@ -372,7 +391,7 @@ const I18N_MESSAGES = {
     'nav.kit-color-studio': 'Kit Color Studio',
     'nav.dts': 'Treinadores',
     'nav.guides': 'Guias',
-    'nav.scouting': 'Scouting',
+    'nav.scouting': 'Scouting Master League',
     'nav.tactics': 'Táticas',
     'nav.calculator': 'Calculadora',
     'nav.about': 'Sobre',
@@ -545,7 +564,7 @@ const I18N_MESSAGES = {
     'nav.kit-color-studio': 'Kit Color Studio',
     'nav.dts': 'Allenatori',
     'nav.guides': 'Guide',
-    'nav.scouting': 'Scouting',
+    'nav.scouting': 'Scouting Master League',
     'nav.tactics': 'Tattiche',
     'nav.calculator': 'Calcolatrice',
     'nav.about': 'Chi siamo',
@@ -881,9 +900,9 @@ const I18N_MAPS = {
   },
   countries: {
     es: {},
-    en: { '11':'Iran','13':'Japan','15':'North Korea','16':'South Korea','19':'Lebanon','26':'Oman','31':'Saudi Arabia','37':'United Arab Emirates','44':'Algeria','50':'Cameroon','51':'Cape Verde','52':'Central African Republic','56':'Ivory Coast','58':'Egypt','62':'Gabon','66':'Guinea-Bissau','70':'Libya','73':'Mali','76':'Morocco','79':'Niger','87':'South Africa','92':'Tunisia','95':'Zimbabwe','115':'Dominican Republic','124':'Mexico','128':'Panama','135':'United States','145':'Bolivia','146':'Brazil','151':'Peru','190':'Turkey','197':'Belgium','198':'Bosnia and Herzegovina','202':'Czech Republic','203':'Denmark','204':'England','208':'France','210':'Germany','215':'Italy','224':'Netherlands','225':'Northern Ireland','226':'Norway','228':'Portugal','230':'Russia','232':'Scotland','234':'Slovakia','236':'Spain','238':'Switzerland','241':'Wales' },
-    pt: { '11':'Irã','13':'Japão','15':'Coreia do Norte','16':'Coreia do Sul','19':'Líbano','26':'Omã','31':'Arábia Saudita','37':'Emirados Árabes Unidos','44':'Argélia','50':'Camarões','51':'Cabo Verde','52':'República Centro-Africana','56':'Costa do Marfim','58':'Egito','62':'Gabão','66':'Guiné-Bissau','70':'Líbia','73':'Mali','76':'Marrocos','79':'Níger','87':'África do Sul','92':'Tunísia','95':'Zimbábue','115':'Rep. Dominicana','124':'México','128':'Panamá','135':'Estados Unidos','145':'Bolívia','146':'Brasil','151':'Peru','190':'Turquia','197':'Bélgica','198':'Bósnia e Herzegovina','202':'Rep. Tcheca','203':'Dinamarca','204':'Inglaterra','208':'França','210':'Alemanha','215':'Itália','224':'Países Baixos','225':'Irlanda do Norte','226':'Noruega','228':'Portugal','230':'Rússia','232':'Escócia','234':'Eslováquia','236':'Espanha','238':'Suíça','241':'País de Gales' },
-    it: { '11':'Iran','13':'Giappone','15':'Corea del Nord','16':'Corea del Sud','19':'Libano','26':'Oman','31':'Arabia Saudita','37':'Emirati Arabi Uniti','44':'Algeria','50':'Camerun','51':'Capo Verde','52':'Repubblica Centrafricana','56':'Costa d Avorio','58':'Egitto','62':'Gabon','66':'Guinea-Bissau','70':'Libia','73':'Mali','76':'Marocco','79':'Niger','87':'Sudafrica','92':'Tunisia','95':'Zimbabwe','115':'Rep. Dominicana','124':'Messico','128':'Panama','135':'Stati Uniti','145':'Bolivia','146':'Brasile','151':'Peru','190':'Turchia','197':'Belgio','198':'Bosnia ed Erzegovina','202':'Rep. Ceca','203':'Danimarca','204':'Inghilterra','208':'Francia','210':'Germania','215':'Italia','224':'Paesi Bassi','225':'Irlanda del Nord','226':'Norvegia','228':'Portogallo','230':'Russia','232':'Scozia','234':'Slovacchia','236':'Spagna','238':'Svizzera','241':'Galles' },
+    en: { '11':'Iran','13':'Japan','15':'North Korea','16':'South Korea','19':'Lebanon','26':'Oman','31':'Saudi Arabia','37':'United Arab Emirates','44':'Algeria','50':'Cameroon','51':'Cape Verde','52':'Central African Republic','56':'Ivory Coast','58':'Egypt','62':'Gabon','66':'Guinea-Bissau','70':'Libya','73':'Mali','76':'Morocco','79':'Niger','87':'South Africa','92':'Tunisia','95':'Zimbabwe','115':'Dominican Republic','124':'Mexico','128':'Panama','135':'United States','145':'Bolivia','146':'Brazil','151':'Peru','190':'Turkey','197':'Belgium','198':'Bosnia and Herzegovina','202':'Czech Republic','203':'Denmark','204':'England','208':'France','210':'Germany','215':'Italy','224':'Netherlands','225':'Northern Ireland','226':'Norway','228':'Portugal','230':'Russia','232':'Scotland','234':'Slovakia','236':'Spain','238':'Switzerland','241':'Wales','7':'China','8':'Hong Kong','9':'India','10':'Indonesia','12':'Iraq','14':'Jordan','17':'Kuwait','21':'Malaysia','28':'Palestine','29':'Philippines','30':'Qatar','32':'Singapore','34':'Syria','36':'Thailand','38':'Vietnam','45':'Angola','46':'Benin','48':'Burkina Faso','49':'Burundi','54':'Comoros','55':'DR Congo','59':'Equatorial Guinea','63':'Gambia','64':'Ghana','65':'Guinea','67':'Kenya','71':'Madagascar','74':'Mauritania','77':'Mozambique','80':'Nigeria','83':'Senegal','85':'Sierra Leone','90':'Tanzania','91':'Togo','94':'Zambia','98':'Congo','110':'Canada','112':'Costa Rica','120':'Haiti','121':'Honduras','122':'Jamaica','129':'Puerto Rico','133':'Trinidad and Tobago','139':'Suriname','140':'Curaçao','144':'Argentina','147':'Chile','148':'Colombia','149':'Ecuador','150':'Paraguay','152':'Uruguay','153':'Venezuela','162':'Australia','166':'New Zealand','189':'Israel','191':'Albania','193':'Armenia','194':'Austria','196':'Belarus','199':'Bulgaria','200':'Croatia','201':'Cyprus','205':'Estonia','206':'Faroe Islands','207':'Finland','209':'Georgia','211':'Greece','212':'Hungary','213':'Iceland','214':'Ireland','216':'Kazakhstan','217':'Latvia','219':'Lithuania','220':'Luxembourg','221':'North Macedonia','223':'Moldova','227':'Poland','229':'Romania','235':'Slovenia','237':'Sweden','239':'Ukraine','240':'Uzbekistan','303':'Serbia','304':'Montenegro','311':'Kosovo' },
+    pt: { '11':'Irã','13':'Japão','15':'Coreia do Norte','16':'Coreia do Sul','19':'Líbano','26':'Omã','31':'Arábia Saudita','37':'Emirados Árabes Unidos','44':'Argélia','50':'Camarões','51':'Cabo Verde','52':'República Centro-Africana','56':'Costa do Marfim','58':'Egito','62':'Gabão','66':'Guiné-Bissau','70':'Líbia','73':'Mali','76':'Marrocos','79':'Níger','87':'África do Sul','92':'Tunísia','95':'Zimbábue','115':'Rep. Dominicana','124':'México','128':'Panamá','135':'Estados Unidos','145':'Bolívia','146':'Brasil','151':'Peru','190':'Turquia','197':'Bélgica','198':'Bósnia e Herzegovina','202':'Rep. Tcheca','203':'Dinamarca','204':'Inglaterra','208':'França','210':'Alemanha','215':'Itália','224':'Países Baixos','225':'Irlanda do Norte','226':'Noruega','228':'Portugal','230':'Rússia','232':'Escócia','234':'Eslováquia','236':'Espanha','238':'Suíça','241':'País de Gales','7':'China','8':'Hong Kong','9':'Índia','10':'Indonésia','12':'Iraque','14':'Jordânia','17':'Kuwait','21':'Malásia','28':'Palestina','29':'Filipinas','30':'Catar','32':'Singapura','34':'Síria','36':'Tailândia','38':'Vietnã','45':'Angola','46':'Benin','48':'Burkina Faso','49':'Burundi','54':'Comores','55':'RD Congo','59':'Guiné Equatorial','63':'Gâmbia','64':'Gana','65':'Guiné','67':'Quênia','71':'Madagascar','74':'Mauritânia','77':'Moçambique','80':'Nigéria','83':'Senegal','85':'Serra Leoa','90':'Tanzânia','91':'Togo','94':'Zâmbia','98':'Congo','110':'Canadá','112':'Costa Rica','120':'Haiti','121':'Honduras','122':'Jamaica','129':'Porto Rico','133':'Trinidad e Tobago','139':'Suriname','140':'Curaçao','144':'Argentina','147':'Chile','148':'Colômbia','149':'Equador','150':'Paraguai','152':'Uruguai','153':'Venezuela','162':'Austrália','166':'Nova Zelândia','189':'Israel','191':'Albânia','193':'Armênia','194':'Áustria','196':'Belarus','199':'Bulgária','200':'Croácia','201':'Chipre','205':'Estônia','206':'Ilhas Faroé','207':'Finlândia','209':'Geórgia','211':'Grécia','212':'Hungria','213':'Islândia','214':'Irlanda','216':'Cazaquistão','217':'Letônia','219':'Lituânia','220':'Luxemburgo','221':'Macedônia do Norte','223':'Moldávia','227':'Polônia','229':'Romênia','235':'Eslovênia','237':'Suécia','239':'Ucrânia','240':'Uzbequistão','303':'Sérvia','304':'Montenegro','311':'Kosovo' },
+    it: { '11':'Iran','13':'Giappone','15':'Corea del Nord','16':'Corea del Sud','19':'Libano','26':'Oman','31':'Arabia Saudita','37':'Emirati Arabi Uniti','44':'Algeria','50':'Camerun','51':'Capo Verde','52':'Repubblica Centrafricana','56':'Costa d Avorio','58':'Egitto','62':'Gabon','66':'Guinea-Bissau','70':'Libia','73':'Mali','76':'Marocco','79':'Niger','87':'Sudafrica','92':'Tunisia','95':'Zimbabwe','115':'Rep. Dominicana','124':'Messico','128':'Panama','135':'Stati Uniti','145':'Bolivia','146':'Brasile','151':'Peru','190':'Turchia','197':'Belgio','198':'Bosnia ed Erzegovina','202':'Rep. Ceca','203':'Danimarca','204':'Inghilterra','208':'Francia','210':'Germania','215':'Italia','224':'Paesi Bassi','225':'Irlanda del Nord','226':'Norvegia','228':'Portogallo','230':'Russia','232':'Scozia','234':'Slovacchia','236':'Spagna','238':'Svizzera','241':'Galles','7':'Cina','8':'Hong Kong','9':'India','10':'Indonesia','12':'Iraq','14':'Giordania','17':'Kuwait','21':'Malaysia','28':'Palestina','29':'Filippine','30':'Qatar','32':'Singapore','34':'Siria','36':'Thailandia','38':'Vietnam','45':'Angola','46':'Benin','48':'Burkina Faso','49':'Burundi','54':'Comore','55':'RD del Congo','59':'Guinea Equatoriale','63':'Gambia','64':'Ghana','65':'Guinea','67':'Kenya','71':'Madagascar','74':'Mauritania','77':'Mozambico','80':'Nigeria','83':'Senegal','85':'Sierra Leone','90':'Tanzania','91':'Togo','94':'Zambia','98':'Congo','110':'Canada','112':'Costa Rica','120':'Haiti','121':'Honduras','122':'Giamaica','129':'Porto Rico','133':'Trinidad e Tobago','139':'Suriname','140':'Curaçao','144':'Argentina','147':'Cile','148':'Colombia','149':'Ecuador','150':'Paraguay','152':'Uruguay','153':'Venezuela','162':'Australia','166':'Nuova Zelanda','189':'Israele','191':'Albania','193':'Armenia','194':'Austria','196':'Bielorussia','199':'Bulgaria','200':'Croazia','201':'Cipro','205':'Estonia','206':'Isole Fær Øer','207':'Finlandia','209':'Georgia','211':'Grecia','212':'Ungheria','213':'Islanda','214':'Irlanda','216':'Kazakistan','217':'Lettonia','219':'Lituania','220':'Lussemburgo','221':'Macedonia del Nord','223':'Moldavia','227':'Polonia','229':'Romania','235':'Slovenia','237':'Svezia','239':'Ucraina','240':'Uzbekistan','303':'Serbia','304':'Montenegro','311':'Kosovo' },
   },
 };
 
@@ -915,7 +934,6 @@ const SITE_PAGE_MESSAGES = {
     'tutorials.loading': 'Cargando tutoriales...',
     'tutorials.title': 'Tutoriales PES 2018 actualizado: instalacion, caras, stats y parches',
     'tutorials.subtitle': 'Guias en video para instalar, configurar y editar PES 2018 actualizado: caras, kits, Option Files y herramientas.',
-    'faq.breadcrumb': 'Ayuda / FAQ',
     'faq.title': 'Ayuda, contacto y politicas del sitio',
     'faq.subtitle': 'Información útil sobre descargas, instalación, uso de la web, privacidad y créditos del contenido.',
     'faq.downloadQ': '¿Cómo descargo la última versión?',
@@ -958,15 +976,6 @@ const SITE_PAGE_MESSAGES = {
     'news.viewTutorial': 'Ver tutorial',
     'news.fileAvailable': 'Archivo disponible en la sección de descargas.',
     'news.empty': 'No hay novedades disponibles en este momento.',
-    'squad.title': 'Cargar lista de jugadores',
-    'squad.help': 'Pegá tu plantilla para ordenar y filtrar por media, potencial, edad, sueldo, cláusula y valor de mercado.',
-    'squad.placeholder': 'Pegá aquí tu plantilla...',
-    'squad.process': 'Procesar plantilla',
-    'squad.clear': 'Limpiar',
-    'squad.search': 'Buscar por nombre...',
-    'squad.allPositions': 'Todas las posiciones',
-    'squad.minOverall': 'Media mínima',
-    'squad.minPotential': 'Potencial mínimo',
     'team.shirtNumbers': 'Dorsales',
     'team.showShirtNumbers': 'Ver dorsales 1-99',
     'team.hideShirtNumbers': 'Ocultar dorsales',
@@ -999,7 +1008,6 @@ const SITE_PAGE_MESSAGES = {
     'tutorials.loading': 'Loading tutorials...',
     'tutorials.title': 'PES 2018 tutorials: installation, Option Files, faces and patches',
     'tutorials.subtitle': 'Video guides to install, configure and edit updated PES 2018 on PS4, PS5 and PC.',
-    'faq.breadcrumb': 'Help / FAQ',
     'faq.title': 'Help, contact and site policies',
     'faq.subtitle': 'Useful information about downloads, installation, website use, privacy and content credits.',
     'faq.downloadQ': 'How do I download the latest version?',
@@ -1042,24 +1050,6 @@ const SITE_PAGE_MESSAGES = {
     'news.viewTutorial': 'View tutorial',
     'news.fileAvailable': 'File available in the downloads section.',
     'news.empty': 'There are no news items available right now.',
-    'squad.title': 'Load player list',
-    'squad.help': 'Paste your squad to sort and filter by overall, potential, age, wage, clause and market value.',
-    'squad.placeholder': 'Paste your squad here...',
-    'squad.process': 'Process squad',
-    'squad.clear': 'Clear',
-    'squad.search': 'Search by name...',
-    'squad.allPositions': 'All positions',
-    'squad.minOverall': 'Minimum overall',
-    'squad.minPotential': 'Minimum potential',
-    'squad.potential': 'Potential',
-    'squad.contract': 'Contract',
-    'squad.wage': 'Wage',
-    'squad.clause': 'Clause',
-    'squad.market': 'Market value',
-    'squad.summary': '{shown} of {total} players',
-    'squad.noResults': 'No players match that filter.',
-    'squad.parseError': 'The list could not be interpreted. Check the format and try again.',
-    'squad.parseSuccess': 'Squad processed successfully ({count} players).',
     'team.shirtNumbers': 'Shirt numbers',
     'team.showShirtNumbers': 'View numbers 1-99',
     'team.hideShirtNumbers': 'Hide numbers',
@@ -1092,7 +1082,6 @@ const SITE_PAGE_MESSAGES = {
     'tutorials.loading': 'Carregando tutoriais...',
     'tutorials.title': 'Tutoriais PES 2018: instalação, Option Files, faces e patches',
     'tutorials.subtitle': 'Guias em video para instalar, configurar e editar PES 2018 atualizado no PS4, PS5 e PC.',
-    'faq.breadcrumb': 'Ajuda / FAQ',
     'faq.title': 'Ajuda, contato e politicas do site',
     'faq.subtitle': 'Informações úteis sobre downloads, instalação, uso do site, privacidade e créditos do conteúdo.',
     'faq.downloadQ': 'Como baixar a última versão?',
@@ -1135,15 +1124,6 @@ const SITE_PAGE_MESSAGES = {
     'news.viewTutorial': 'Ver tutorial',
     'news.fileAvailable': 'Arquivo disponível na seção de downloads.',
     'news.empty': 'Não há novidades disponíveis no momento.',
-    'squad.title': 'Carregar lista de jogadores',
-    'squad.help': 'Cole seu elenco para ordenar e filtrar por overall, potencial, idade, salário, cláusula e valor de mercado.',
-    'squad.placeholder': 'Cole seu elenco aqui...',
-    'squad.process': 'Processar elenco',
-    'squad.clear': 'Limpar',
-    'squad.search': 'Buscar por nome...',
-    'squad.allPositions': 'Todas as posições',
-    'squad.minOverall': 'Overall mínimo',
-    'squad.minPotential': 'Potencial mínimo',
     'team.shirtNumbers': 'Números',
     'team.showShirtNumbers': 'Ver números 1-99',
     'team.hideShirtNumbers': 'Ocultar números',
@@ -1176,7 +1156,6 @@ const SITE_PAGE_MESSAGES = {
     'tutorials.loading': 'Caricamento tutorial...',
     'tutorials.title': 'Tutorial PES 2018: installazione, Option File, volti e patch',
     'tutorials.subtitle': 'Guide video per installare, configurare e modificare PES 2018 aggiornato su PS4, PS5 e PC.',
-    'faq.breadcrumb': 'Aiuto / FAQ',
     'faq.title': 'Aiuto, contatti e policy del sito',
     'faq.subtitle': 'Informazioni utili su download, installazione, uso del sito, privacy e crediti dei contenuti.',
     'faq.downloadQ': 'Come scarico l ultima versione?',
@@ -1209,24 +1188,6 @@ const SITE_PAGE_MESSAGES = {
     'about.contactText': 'Commenti, segnalazioni di errori e suggerimenti aiutano a migliorare ogni nuova versione dei contenuti.',
     'news.header': 'Novità',
     'news.loading': 'Caricamento novità...',
-    'squad.title': 'Carica lista giocatori',
-    'squad.help': 'Incolla la tua rosa per ordinare e filtrare per overall, potenziale, età, stipendio, clausola e valore di mercato.',
-    'squad.placeholder': 'Incolla qui la tua rosa...',
-    'squad.process': 'Elabora rosa',
-    'squad.clear': 'Pulisci',
-    'squad.search': 'Cerca per nome...',
-    'squad.allPositions': 'Tutte le posizioni',
-    'squad.minOverall': 'Overall minimo',
-    'squad.minPotential': 'Potenziale minimo',
-    'squad.potential': 'Potenziale',
-    'squad.contract': 'Contratto',
-    'squad.wage': 'Stipendio',
-    'squad.clause': 'Clausola',
-    'squad.market': 'Valore mercato',
-    'squad.summary': '{shown} di {total} giocatori',
-    'squad.noResults': 'Nessun giocatore per questo filtro.',
-    'squad.parseError': 'Impossibile interpretare la lista. Controlla il formato e riprova.',
-    'squad.parseSuccess': 'Rosa elaborata correttamente ({count} giocatori).',
     'team.shirtNumbers': 'Numeri maglia',
     'team.showShirtNumbers': 'Vedi numeri 1-99',
     'team.hideShirtNumbers': 'Nascondi numeri',
@@ -1516,7 +1477,7 @@ const DATABASE_UI_MESSAGES = {
     'player.analysisYoung': 'Por edad, también puede leerse como una pieza de proyección.',
     'player.analysisExperienced': 'Por edad, encaja mejor como pieza de rendimiento inmediato.',
     'player.analysisStyle': 'Su estilo de juego registrado es {style}.',
-    'player.openScouting': 'Abrir Scouting', 'player.interpretRatings': 'Cómo interpretar medias',
+    'player.openScouting': 'Abrir Scouting Master League', 'player.interpretRatings': 'Cómo interpretar medias',
     'player.explorePlayers': 'Explorar más jugadores',
     'player.similarNote': 'Perfiles cercanos en la base: {players}. Abrir esas fichas ayuda a comparar alternativas por media, posición y fortalezas.',
     'team.optionFile': 'PES 2018 · Option File', 'team.pesId': 'PES ID', 'team.players': '{count} jugadores',
@@ -1549,7 +1510,7 @@ const DATABASE_UI_MESSAGES = {
     'db.heroTitle': 'PES 2018 stats and faces database', 'db.heroDesc': 'Players, teams, leagues, stats, ratings, squads, faces/minifaces and editing references to keep PES 2018 up to date with modern data.',
     'db.searchEverything': 'Search player, team or league...', 'db.advancedSearch': 'Advanced search',
     'db.featuredPlayers': 'Featured players', 'db.featuredTeams': 'Featured teams',
-    'db.featuredLeagues': 'Featured leagues', 'db.masterLeagueFaces': 'Caras Liga Master',
+    'db.featuredLeagues': 'Featured leagues', 'db.masterLeagueFaces': 'Master League faces',
     'db.viewSaved': 'View saved', 'db.noFavoritesTitle': 'No saved favorites',
     'db.noFavoritesText': 'Star players to see them here.',
     'db.staticCount': 'Includes {memberships} player-team relationships, {teams} teams and {leagues} leagues.',
@@ -1575,7 +1536,7 @@ const DATABASE_UI_MESSAGES = {
     'player.analysisYoung': 'At this age, the player can also be viewed as a development prospect.',
     'player.analysisExperienced': 'At this age, the player fits better as an immediate-impact option.',
     'player.analysisStyle': 'The registered playing style is {style}.',
-    'player.openScouting': 'Open Scouting', 'player.interpretRatings': 'How to read ratings',
+    'player.openScouting': 'Open Scouting Master League', 'player.interpretRatings': 'How to read ratings',
     'player.explorePlayers': 'Explore more players',
     'player.similarNote': 'Similar profiles in the database: {players}. Open those profiles to compare overall, position and strengths.',
     'team.optionFile': 'PES 2018 · Option File', 'team.pesId': 'PES ID', 'team.players': '{count} players',
@@ -1608,7 +1569,7 @@ const DATABASE_UI_MESSAGES = {
     'db.heroTitle': 'Banco de dados de stats e faces para PES 2018', 'db.heroDesc': 'Jogadores, times, ligas, stats, médias, elencos, faces/minifaces e referências de edição para manter o PES 2018 atualizado com dados modernos.',
     'db.searchEverything': 'Buscar jogador, time ou liga...', 'db.advancedSearch': 'Busca avançada',
     'db.featuredPlayers': 'Jogadores em destaque', 'db.featuredTeams': 'Times em destaque',
-    'db.featuredLeagues': 'Ligas em destaque', 'db.masterLeagueFaces': 'Caras Liga Master',
+    'db.featuredLeagues': 'Ligas em destaque', 'db.masterLeagueFaces': 'Rostos da Master League',
     'db.viewSaved': 'Ver salvos', 'db.noFavoritesTitle': 'Nenhum favorito salvo',
     'db.noFavoritesText': 'Marque jogadores com a estrela para vê-los aqui.',
     'db.staticCount': 'Inclui {memberships} relações jogador-time, {teams} times e {leagues} ligas.',
@@ -1634,7 +1595,7 @@ const DATABASE_UI_MESSAGES = {
     'player.analysisYoung': 'Pela idade, também pode ser visto como uma peça de projeção.',
     'player.analysisExperienced': 'Pela idade, encaixa melhor como opção de rendimento imediato.',
     'player.analysisStyle': 'Seu estilo de jogo registrado é {style}.',
-    'player.openScouting': 'Abrir Scouting', 'player.interpretRatings': 'Como interpretar médias',
+    'player.openScouting': 'Abrir Scouting Master League', 'player.interpretRatings': 'Como interpretar médias',
     'player.explorePlayers': 'Explorar mais jogadores',
     'player.similarNote': 'Perfis próximos no banco: {players}. Abra essas fichas para comparar média, posição e pontos fortes.',
     'team.optionFile': 'PES 2018 · Option File', 'team.pesId': 'PES ID', 'team.players': '{count} jogadores',
@@ -1667,7 +1628,7 @@ const DATABASE_UI_MESSAGES = {
     'db.heroTitle': 'Database di statistiche e volti per PES 2018', 'db.heroDesc': 'Giocatori, squadre, campionati, statistiche, valutazioni, rose, volti/miniface e riferimenti di modifica per mantenere PES 2018 aggiornato con dati moderni.',
     'db.searchEverything': 'Cerca giocatore, squadra o campionato...', 'db.advancedSearch': 'Ricerca avanzata',
     'db.featuredPlayers': 'Giocatori in evidenza', 'db.featuredTeams': 'Squadre in evidenza',
-    'db.featuredLeagues': 'Campionati in evidenza', 'db.masterLeagueFaces': 'Caras Liga Master',
+    'db.featuredLeagues': 'Campionati in evidenza', 'db.masterLeagueFaces': 'Volti Campionato Master',
     'db.viewSaved': 'Vedi salvati', 'db.noFavoritesTitle': 'Nessun preferito salvato',
     'db.noFavoritesText': 'Contrassegna i giocatori con la stella per vederli qui.',
     'db.staticCount': 'Include {memberships} relazioni giocatore-squadra, {teams} squadre e {leagues} campionati.',
@@ -1693,7 +1654,7 @@ const DATABASE_UI_MESSAGES = {
     'player.analysisYoung': 'Per età, può essere considerato anche un prospetto in crescita.',
     'player.analysisExperienced': 'Per età, si adatta meglio come opzione di rendimento immediato.',
     'player.analysisStyle': 'Lo stile di gioco registrato è {style}.',
-    'player.openScouting': 'Apri Scouting', 'player.interpretRatings': 'Come leggere le valutazioni',
+    'player.openScouting': 'Apri Scouting Master League', 'player.interpretRatings': 'Come leggere le valutazioni',
     'player.explorePlayers': 'Esplora altri giocatori',
     'player.similarNote': 'Profili simili nel database: {players}. Apri le schede per confrontare valutazione, posizione e punti di forza.',
     'team.optionFile': 'PES 2018 · Option File', 'team.pesId': 'PES ID', 'team.players': '{count} giocatori',
@@ -1740,6 +1701,14 @@ Object.entries({
 Object.entries({ es: 'Mostrar carteles de caras', en: 'Show face badges', pt: 'Mostrar indicadores de rostos', it: 'Mostra indicatori dei volti' })
   .forEach(([lang, label]) => { I18N_MESSAGES[lang]['faces.showBadges'] = label; });
 
+// Face origin (player page status and listing icons). Same five cases as the generator.
+Object.entries({
+  es: ['Cara editada manualmente por LAqP', 'Cara generada automáticamente con el programa de LAqP', 'Cara original escaneada en PES 2018', 'Cara copiada de otro jugador', 'Apariencia sin modificaciones', 'Sin ícono: apariencia sin modificaciones', 'Referencias de los íconos de caras', 'Mostrar origen de las caras'],
+  en: ['Face edited manually by LAqP', 'Face generated automatically with the LAqP program', 'Original face scanned in PES 2018', 'Face copied from another player', 'Unmodified appearance', 'No icon: unmodified appearance', 'Face icon legend', 'Show face origin'],
+  pt: ['Rosto editado manualmente por LAqP', 'Rosto gerado automaticamente com o programa da LAqP', 'Rosto original escaneado no PES 2018', 'Rosto copiado de outro jogador', 'Aparência sem modificações', 'Sem ícone: aparência sem modificações', 'Legenda dos ícones de rostos', 'Mostrar origem dos rostos'],
+  it: ['Volto modificato manualmente da LAqP', 'Volto generato automaticamente con il programma di LAqP', 'Volto originale scansionato in PES 2018', 'Volto copiato da un altro giocatore', 'Aspetto senza modifiche', 'Nessuna icona: aspetto senza modifiche', 'Legenda delle icone dei volti', "Mostra l'origine dei volti"],
+}).forEach(([lang, labels]) => ['player.faceStatus.edited', 'player.faceStatus.generated', 'player.faceStatus.scanned', 'player.faceStatus.copied', 'player.faceStatus.none', 'faces.legendNone', 'faces.legendTitle', 'faces.showBadges'].forEach((key, i) => { I18N_MESSAGES[lang][key] = labels[i]; }));
+
 const PES2018_OFFICIAL = window.PES2018_OFFICIAL_I18N || {};
 I18N_MAPS.advancedTactics = {
   es: { '1':'Pegados a la banda','2':'Falso nueve','3':'Laterales interiores','4':'Laterales ofensivos','5':'Rotación de banda','6':'Tiki-taka','7':'Centros al área','8':'Defensivo','9':'Falso extremo','10':'Acumular jugadores en el área','11':'Línea defensiva retrasada','12':'Presión tras pérdida','13':'Marcaje estrecho','14':'Delantero liberado','15':'Extremos defensivos' },
@@ -1766,6 +1735,15 @@ Object.entries(SPANISH_OVERRIDES).forEach(([group, values]) => {
   if (Array.isArray(values)) I18N_MAPS[group].es = values;
   else I18N_MAPS[group].es = Object.assign(I18N_MAPS[group].es || {}, values);
 });
+// Correcciones sobre el diccionario del editor: un estilo mal traducido y etiquetas que la fuente árabe no trae.
+I18N_MAPS.tacticValues.pt['attackStyle.1'] = 'Jogo de posse';
+I18N_MAPS.appearanceFields.ar = Object.assign({
+  'Eyebrow Colour R': 'لون الحاجب R', 'Eyebrow Colour G': 'لون الحاجب G', 'Eyebrow Colour B': 'لون الحاجب B',
+  'Facial Hair Colour R': 'لون اللحية R', 'Facial Hair Colour G': 'لون اللحية G', 'Facial Hair Colour B': 'لون اللحية B',
+  'Hair Colour R': 'لون الشعر R', 'Hair Colour G': 'لون الشعر G', 'Hair Colour B': 'لون الشعر B',
+  'Height': 'الطول (سم)', 'Weight': 'الوزن (كغ)', 'Gloves': 'قفازات الحارس',
+  'Drib. Hunching': 'انحناء الظهر', 'Drib. Arm Move.': 'حركة الذراعين', 'Run. Hunching': 'انحناء الظهر', 'Run. Arm Move.': 'حركة الذراعين',
+}, I18N_MAPS.appearanceFields.ar);
 // Algunas definiciones de apariencia usan ahora el texto exacto del TXT
 // español como clave estable. Conservamos sus equivalentes en los otros
 // idiomas para que el cambio de idioma no deje etiquetas sin traducir.
@@ -1798,7 +1776,7 @@ Object.entries({
     "classicHelp": "PES 2018 clásico: minifaces sobre el césped",
     "tacticalHelp": "Pizarra cenital sin fotografías",
     "draftHelp": "Cancha en perspectiva y cartas originales",
-    "heading": "Creador de alineaciones PES 2018",
+    "heading": "Creador de alineaciones de fútbol",
     "intro": "Creá tu alineación de PES 2018 con los jugadores de la Base de Datos LAqP. Elegí una formación, mové jugadores y sumá fichajes; guardá, compartí o exportá el mismo equipo en tres estilos de cancha.",
     "pitch": "Cancha. Ataque hacia arriba",
     "empty": "Libre",
@@ -1821,7 +1799,7 @@ Object.entries({
     "classicHelp": "Classic PES 2018: player faces on the grass",
     "tacticalHelp": "Overhead tactical board without photos",
     "draftHelp": "Original cards on a perspective pitch",
-    "heading": "PES 2018 Lineup Builder",
+    "heading": "Football lineup builder",
     "intro": "Build your PES 2018 lineup with players from the LAqP Database. Choose a formation, move players and add transfers; save, share or export the same team in three pitch styles.",
     "pitch": "Pitch. Attacking upwards",
     "empty": "Empty",
@@ -1844,7 +1822,7 @@ Object.entries({
     "classicHelp": "PES 2018 clássico: rostos sobre o gramado",
     "tacticalHelp": "Prancheta vista de cima, sem fotos",
     "draftHelp": "Cartas originais e campo em perspectiva",
-    "heading": "Criador de escalações PES 2018",
+    "heading": "Criador de escalação de futebol",
     "intro": "Monte sua escalação de PES 2018 com jogadores da Base de Dados LAqP. Escolha uma formação, mova jogadores e contrate reforços; salve, compartilhe ou exporte o mesmo time em três estilos de campo.",
     "pitch": "Campo. Ataque para cima",
     "empty": "Livre",
@@ -1867,7 +1845,7 @@ Object.entries({
     "classicHelp": "PES 2018 classico: volti sul prato",
     "tacticalHelp": "Lavagna dall’alto senza fotografie",
     "draftHelp": "Carte originali e campo in prospettiva",
-    "heading": "Creatore di formazioni PES 2018",
+    "heading": "Creatore di formazioni di calcio",
     "intro": "Crea la tua formazione di PES 2018 con i giocatori del Database LAqP. Scegli uno schema, sposta i giocatori e aggiungi acquisti; salva, condividi o esporta la stessa squadra con tre stili di campo.",
     "pitch": "Campo. Attacco verso l’alto",
     "empty": "Libero",
@@ -1890,7 +1868,7 @@ Object.entries({
     "classicHelp": "PES 2018 الكلاسيكي: وجوه اللاعبين فوق العشب",
     "tacticalHelp": "لوحة تكتيكية من الأعلى بدون صور",
     "draftHelp": "البطاقات الأصلية وملعب بمنظور مائل",
-    "heading": "منشئ تشكيلات PES 2018",
+    "heading": "صانع تشكيلة كرة القدم",
     "intro": "أنشئ تشكيلتك في PES 2018 باستخدام لاعبي قاعدة بيانات LAqP. اختر خطة وحرك اللاعبين وأضف تعاقدات، ثم احفظ الفريق نفسه أو شاركه أو صدّره بثلاثة أنماط للملعب.",
     "pitch": "الملعب. الهجوم إلى الأعلى",
     "empty": "متاح",
@@ -1934,12 +1912,14 @@ function i18nPageSupportsTranslations() {
     .map(part => part.toLowerCase());
   const first = parts[0] || '';
   const file = (parts[parts.length - 1] || 'index.html').toLowerCase();
+  if (laqpIsLocalizedSectionPath()) return true;
   if (['player', 'team', 'league'].includes(first)) return true;
-  if (['database.html', 'player.html', 'team.html', 'league.html', 'calculadora-medias.html', 'alineaciones.html'].includes(file)) return true;
+  if (['database.html', 'player.html', 'team.html', 'league.html'].includes(file)) return true;
   return first === 'database' && ['players', 'teams', 'leagues'].includes(parts[1] || '');
 }
 
 function getActiveLanguage() {
+  if (laqpIsLocalizedSectionPath()) return laqpPathLanguage();
   return i18nPageSupportsTranslations() ? getStoredLanguage() : I18N_DEFAULT_LANG;
 }
 
@@ -1948,6 +1928,11 @@ function setLanguage(lang) {
   try {
     localStorage.setItem(I18N_STORAGE_KEY, next);
   } catch {}
+  if (laqpIsLocalizedSectionPath()) {
+    // Cada idioma tiene su propia URL: se va a la página equivalente, nunca al inicio.
+    if (next !== laqpPathLanguage()) window.location.assign(laqpLocalizedPath(next) + window.location.search + window.location.hash);
+    return;
+  }
   // Pages with a live editor can localize in place after the shared preference
   // is saved. Other pages keep their existing reload behavior.
   const change = new CustomEvent('laqp:language-change', { detail: { language: next }, cancelable: true });
@@ -1988,7 +1973,7 @@ function i18nPairs(group) {
 }
 
 function applyI18nToDocument(root = document) {
-  if (document.documentElement.dataset.spiderLanguage) return;
+  if (document.documentElement.dataset.spiderLanguage || document.documentElement.dataset.pageLanguage) return;
   document.documentElement.lang = getActiveLanguage();
   document.documentElement.dir = getActiveLanguage() === 'ar' ? 'rtl' : 'ltr';
   root.querySelectorAll('[data-i18n]').forEach(el => {
@@ -2016,17 +2001,28 @@ function applyI18nToDocument(root = document) {
 }
 
 function detectedBrowserLanguage() {
+  const localized = laqpIsLocalizedSectionPath();
   const candidates = [navigator.language, ...(navigator.languages || [])]
-    .map(i18nNormalizeLang)
-    .filter(lang => I18N_SUPPORTED_PROMPT_LANGS.has(lang));
+    .map(lang => String(lang || '').toLowerCase().split('-')[0])
+    .filter(lang => localized ? LAQP_URL_LANGUAGES.includes(lang) : I18N_SUPPORTED_PROMPT_LANGS.has(lang));
   return candidates[0] || '';
 }
+
+const LAQP_LANGUAGE_PROMPT = {
+  es: ['Esta página está disponible en español', '¿Querés verla en español?', 'Ver en español', 'Seguir en {language}'],
+  en: ['This page is available in English', 'Do you want to read it in English?', 'Switch to English', 'Stay in {language}'],
+  pt: ['Esta página está disponível em português', 'Quer vê-la em português?', 'Ver em português', 'Continuar em {language}'],
+  it: ['Questa pagina è disponibile in italiano', 'Vuoi vederla in italiano?', 'Passa all’italiano', 'Resta in {language}'],
+  ar: ['هذه الصفحة متاحة بالعربية', 'هل تريد عرضها بالعربية؟', 'عرض بالعربية', 'البقاء على {language}'],
+};
 
 function renderLanguagePrompt() {
   if (!i18nPageSupportsTranslations()) return;
   const detected = detectedBrowserLanguage();
   if (!detected || getCurrentLanguage() === detected) return;
   try {
+    // Quien ya eligió el idioma de esta URL no vuelve a recibir la sugerencia.
+    if (laqpIsLocalizedSectionPath() && localStorage.getItem(I18N_STORAGE_KEY) === getCurrentLanguage()) return;
     if (localStorage.getItem(`${I18N_PROMPT_KEY}:${detected}`)) return;
   } catch {}
   const existing = document.querySelector('.language-prompt');
@@ -2034,12 +2030,25 @@ function renderLanguagePrompt() {
 
   const prompt = document.createElement('div');
   prompt.className = 'language-prompt';
+  const localized = laqpIsLocalizedSectionPath();
+  const current = I18N_LANGUAGES[getCurrentLanguage()]?.native || '';
+  // En páginas con URL propia el aviso habla en el idioma del navegador, que es el que entiende quien lo lee.
+  const own = localized && LAQP_LANGUAGE_PROMPT[detected];
+  const title = own ? own[0] : t('language.promptTitle');
+  const body = own ? own[1] : t('language.promptBody', { language: I18N_LANGUAGES[detected].native });
+  const accept = own ? own[2] : t('language.promptAccept');
+  const decline = own ? own[3].replace('{language}', current) : t('language.promptDecline');
+  prompt.setAttribute('role', 'dialog');
+  prompt.setAttribute('lang', own ? detected : getCurrentLanguage());
+  prompt.setAttribute('dir', (own ? detected : getCurrentLanguage()) === 'ar' ? 'rtl' : 'ltr');
+  prompt.setAttribute('data-no-i18n', '');
+  prompt.setAttribute('aria-label', title);
   prompt.innerHTML = `
-    <div class="language-prompt-title">${t('language.promptTitle')}</div>
-    <div class="language-prompt-body">${t('language.promptBody', { language: I18N_LANGUAGES[detected].native })}</div>
+    <div class="language-prompt-title">${title}</div>
+    <div class="language-prompt-body">${body}</div>
     <div class="language-prompt-actions">
-      <button type="button" class="language-prompt-accept">${t('language.promptAccept')}</button>
-      <button type="button" class="language-prompt-decline">${t('language.promptDecline')}</button>
+      <button type="button" class="language-prompt-accept">${accept}</button>
+      <button type="button" class="language-prompt-decline">${decline}</button>
     </div>`;
   document.body.appendChild(prompt);
 
@@ -2067,6 +2076,9 @@ window.i18nLookup = i18nLookup;
 window.i18nPairs = i18nPairs;
 window.applyI18nToDocument = applyI18nToDocument;
 window.renderLanguagePrompt = renderLanguagePrompt;
+window.laqpPathLanguage = laqpPathLanguage;
+window.laqpLocalizedPath = laqpLocalizedPath;
+window.laqpIsLocalizedSectionPath = laqpIsLocalizedSectionPath;
 
 
 

@@ -9,14 +9,14 @@
     "locale": "es",
     "visibility": "catalog",
     "indexable": true,
-    "image": "/assets/images/guias/instalar-minifaces/portada-guia-hacer-minifaces.png",
-    "thumbnail": "/assets/images/guias/instalar-minifaces/portada-guia-hacer-minifaces.png",
+    "image": "/assets/images/guias/instalar-minifaces/portada-guia-hacer-minifaces.webp",
+    "thumbnail": "/assets/images/guias/instalar-minifaces/portada-guia-hacer-minifaces.webp",
     "thumbnailPosition": "50% 40%",
     "thumbnailFit": "cover",
     "seo": {
       "title": "Cómo crear minifaces para PES 2018 sin Photoshop | LAqP",
       "description": "Creá minifaces para PES 2018 gratis con LAqP Miniface Studio. Importá tu EDIT, quitá el fondo, ajustá las fotos y exportá un CPK para PC.",
-      "image": "/assets/images/guias/instalar-minifaces/portada-guia-hacer-minifaces.png"
+      "image": "/assets/images/guias/instalar-minifaces/portada-guia-hacer-minifaces.webp"
     },
     "related": [
       "sider-y-cpk-pes-2018",
@@ -62,7 +62,7 @@
         ],
         "list": [],
         "figure": {
-          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio.png",
+          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio.webp",
           "alt": "Pantalla principal de LAqP Miniface Studio con colección de jugadores a la izquierda, editor central y opciones a la derecha.",
           "caption": "Vista general de Miniface Studio y sus tres áreas principales."
         }
@@ -82,7 +82,7 @@
           "Agregá toda la plantilla con el botón + del club, o seleccioná solamente los jugadores que necesites."
         ],
         "figure": {
-          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-edit-con-equipo.png",
+          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-edit-con-equipo.webp",
           "alt": "Pestaña EDIT de Miniface Studio con una liga abierta, sus equipos y el botón más para agregar la plantilla.",
           "caption": "Elegí una liga y utilizá el botón + para agregar todos los jugadores de un equipo."
         }
@@ -101,7 +101,7 @@
           "Presioná Ctrl + V para pegarla."
         ],
         "figure": {
-          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-jugador-recien-pegado.png",
+          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-jugador-recien-pegado.webp",
           "alt": "Fotografía de un futbolista recién pegada en Miniface Studio, antes de quitar el fondo.",
           "caption": "Imagen original cargada en el editor, antes de recortarla."
         }
@@ -119,7 +119,7 @@
         ],
         "list": [],
         "figure": {
-          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-jugador-recortado-y-encuadrado.png",
+          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-jugador-recortado-y-encuadrado.webp",
           "alt": "Comparación de una foto original, el recorte del jugador sin fondo y la miniface terminada y encuadrada.",
           "caption": "Compará la imagen original con el recorte y el resultado final."
         }
@@ -139,7 +139,7 @@
           "Repetí el procedimiento hasta completar los jugadores que quieras."
         ],
         "figure": {
-          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-equipo-a-la-mitad.png",
+          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-equipo-a-la-mitad.webp",
           "alt": "Plantilla de PES 2018 cargada en Miniface Studio con varias minifaces terminadas y otras pendientes.",
           "caption": "Podés avanzar jugador por jugador y ver cuáles faltan en la colección."
         }
@@ -157,7 +157,7 @@
           "Guardá el archivo .laqpmf en tu computadora."
         ],
         "figure": {
-          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-proyectos.png",
+          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-proyectos.webp",
           "alt": "Pestaña Proyecto de Miniface Studio con los botones Exportar proyecto e Importar y combinar.",
           "caption": "Guardá una copia de tu proyecto para retomarlo otro día o en otra computadora."
         }
@@ -172,7 +172,7 @@
         ],
         "list": [],
         "figure": {
-          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-exportar-cpk.png",
+          "image": "/assets/images/guias/instalar-minifaces/vista-minifaces-studio-exportar-cpk.webp",
           "alt": "Panel Miniface de Miniface Studio mostrando el nombre del CPK y el botón Exportar todas CPK.",
           "caption": "Desde Exportar toda la colección podés generar un único CPK para tu juego."
         }
@@ -191,7 +191,7 @@
           "Abrí PES 2018 y comprobá las nuevas minifaces."
         ],
         "figure": {
-          "image": "/assets/images/guias/instalar-minifaces/insertar-cpk-de-minifaces.png",
+          "image": "/assets/images/guias/instalar-minifaces/insertar-cpk-de-minifaces.webp",
           "alt": "Ventana de DpFileList Generator con un archivo CPK de minifaces agregado junto a los demás CPK del juego.",
           "caption": "El CPK debe estar incluido en DpFileList Generator para que PES 2018 lo cargue."
         }
@@ -226,8 +226,8 @@
     "locale": "es",
     "visibility": "catalog",
     "indexable": true,
-    "image": "/assets/images/guias/configurar-kits.png",
-    "thumbnail": "/assets/images/guias/configurar-kits.png",
+    "image": "/assets/images/guias/configurar-kits.webp",
+    "thumbnail": "/assets/images/guias/configurar-kits.webp",
     "thumbnailPosition": "50% 27%",
     "thumbnailFit": "cover",
     "seo": {
@@ -282,7 +282,7 @@
           "Recién entonces importá la imagen del kit."
         ],
         "figure": {
-          "image": "assets/images/guias/configurar-kits/muestra-kit-antes-de-ser-pegado.png",
+          "image": "assets/images/guias/configurar-kits/muestra-kit-antes-de-ser-pegado.webp",
           "alt": "Captura del editor antes de aplicar el kit, mostrando colores de camiseta, pantalón y medias todavía editables.",
           "caption": "Configurá el uniforme base antes de aplicar la imagen del kit."
         }
@@ -295,7 +295,7 @@
         ],
         "list": [],
         "figure": {
-          "image": "assets/images/guias/configurar-kits/muestra-colores-en-kit.png",
+          "image": "assets/images/guias/configurar-kits/muestra-colores-en-kit.webp",
           "alt": "Imagen de un kit PNG donde se vean claramente los valores de color en la esquina inferior izquierda.",
           "caption": "Ejemplo de los valores de color que suelen acompañar a los kits."
         }
@@ -312,9 +312,9 @@
           "Copiá los valores que te devuelve y aplicalos en el editor del juego."
         ],
         "figure": {
-          "image": "/assets/images/guias/configurar-kits/kit-color-studio-en-uso.png",
+          "image": "/assets/images/guias/configurar-kits/kit-color-studio-en-uso.webp",
           "alt": "Kit Color Studio de LAqP con la imagen de un kit cargada y los valores de camiseta, pantalón y medias identificados.",
-          "caption": "Captura pendiente: mostrar Kit Color Studio con los colores listos para copiar."
+          "caption": "Kit Color Studio muestra los colores listos para copiar en el editor."
         }
       },
       {
@@ -324,7 +324,7 @@
         ],
         "list": [],
         "figure": {
-          "image": "assets/images/guias/configurar-kits/muestra-cuello-correcto.png",
+          "image": "assets/images/guias/configurar-kits/muestra-cuello-correcto.webp",
           "alt": "Comparación entre la camiseta real del club y la pantalla del editor donde se elige el tipo de cuello.",
           "caption": "Compará el cuello de la camiseta real con las opciones disponibles en PES 2018."
         }
@@ -337,7 +337,7 @@
         ],
         "list": [],
         "figure": {
-          "image": "assets/images/guias/configurar-kits/muestra-kit-final.png",
+          "image": "assets/images/guias/configurar-kits/muestra-kit-final.webp",
           "alt": "Captura del kit ya aplicado en el editor de PES 2018, mostrando el uniforme completo.",
           "caption": "Kit aplicado en el editor, con camiseta, pantalón y medias configurados."
         }
@@ -350,7 +350,7 @@
         ],
         "list": [],
         "figure": {
-          "image": "assets/images/guias/configurar-kits/muestra-importar-kits.png",
+          "image": "assets/images/guias/configurar-kits/muestra-importar-kits.webp",
           "alt": "Captura del menú de importación de imágenes en distintas resoluciones.",
           "caption": "Opciones de resolución al importar kits en PES 2018."
         }
@@ -368,7 +368,7 @@
           "Estilo de letra, cuando el editor permita cambiarlo."
         ],
         "figure": {
-          "image": "assets/images/guias/configurar-kits/comparacion-numeros.png",
+          "image": "assets/images/guias/configurar-kits/comparacion-numeros.webp",
           "alt": "Comparación entre camiseta real y dorsales configurados en el editor de PES 2018.",
           "caption": "Comparación entre la camiseta real y los dorsales configurados en el juego."
         }
@@ -381,7 +381,7 @@
         ],
         "list": [],
         "figure": {
-          "image": "assets/images/guias/configurar-kits/muestra-tipo-71.png",
+          "image": "assets/images/guias/configurar-kits/muestra-tipo-71.webp",
           "alt": "Captura con el estilo 71 seleccionado y el color secundario aplicado.",
           "caption": "Diseño 71 seleccionado para utilizar un segundo color en el marcador."
         }
@@ -408,8 +408,8 @@
     "locale": "es",
     "visibility": "catalog",
     "indexable": true,
-    "image": "assets/images/guias/consejos-caras.png",
-    "thumbnail": "/assets/images/guias/consejos-caras.png",
+    "image": "assets/images/guias/consejos-caras.webp",
+    "thumbnail": "/assets/images/guias/consejos-caras.webp",
     "thumbnailPosition": "50% 40%",
     "thumbnailFit": "cover",
     "seo": {
@@ -531,8 +531,8 @@
     "locale": "es",
     "visibility": "catalog",
     "indexable": true,
-    "image": "/assets/images/guias/sistema-medias.png",
-    "thumbnail": "assets/images/guias/sistema-medias.png",
+    "image": "/assets/images/guias/sistema-medias.webp",
+    "thumbnail": "assets/images/guias/sistema-medias.webp",
     "thumbnailPosition": "center",
     "thumbnailFit": "contain",
     "seo": {
@@ -647,8 +647,8 @@
     "locale": "es",
     "visibility": "catalog",
     "indexable": true,
-    "image": "/assets/images/guias/cpk-vs-sider.png",
-    "thumbnail": "assets/images/guias/cpk-vs-sider.png",
+    "image": "/assets/images/guias/cpk-vs-sider.webp",
+    "thumbnail": "assets/images/guias/cpk-vs-sider.webp",
     "thumbnailPosition": "center",
     "thumbnailFit": "contain",
     "seo": {
@@ -764,8 +764,8 @@
     "locale": "es",
     "visibility": "catalog",
     "indexable": true,
-    "image": "/assets/images/guias/parches-vs-option-files.png",
-    "thumbnail": "/assets/images/guias/parches-vs-option-files.png",
+    "image": "/assets/images/guias/parches-vs-option-files.webp",
+    "thumbnail": "/assets/images/guias/parches-vs-option-files.webp",
     "thumbnailPosition": "center",
     "thumbnailFit": "contain",
     "seo": {

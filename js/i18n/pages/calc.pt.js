@@ -1,0 +1,1 @@
+window.LAQP_PAGE_STRINGS={"Calculá la media de un jugador de PES 2018 en cada posición a partir de sus 23 atributos.":"Calcule o overall de um jogador de PES 2018 em cada posição a partir dos seus 23 atributos."};

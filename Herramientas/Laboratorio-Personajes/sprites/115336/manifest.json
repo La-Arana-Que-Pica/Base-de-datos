@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "player": "115336",
+  "states": {
+    "idle": {
+      "frames": [
+        "idle.png"
+      ],
+      "fps": 0,
+      "anchor": [
+        126,
+        764
+      ],
+      "heightPx": 757,
+      "size": [
+        258,
+        773
+      ],
+      "provisional": "Recortado de la ilustración de referencia (vista posterior). Sólo para la prueba de integración; falta el sprite definitivo."
+    },
+    "runStart": {
+      "frames": [
+        "runStart.png"
+      ],
+      "fps": 0,
+      "heightPx": 347,
+      "anchor": [
+        70,
+        339
+      ],
+      "size": [
+        164,
+        350
+      ],
+      "provisional": "Recortado de la hoja de referencia (fila de poses, ~350 px). Provisional hasta tener la ilustración en alta resolución."
+    },
+    "run": {
+      "frames": [
+        "run-0.png",
+        "run-1.png",
+        "run-2.png",
+        "run-3.png"
+      ],
+      "fps": 10.0,
+      "heightPx": 802,
+      "anchor": [
+        152,
+        776
+      ],
+      "size": [
+        414,
+        785
+      ],
+      "meta": [
+        {
+          "anchor": [
+            51,
+            771
+          ],
+          "size": [
+            448,
+            780
+          ]
+        },
+        {
+          "anchor": [
+            63,
+            729
+          ],
+          "size": [
+            467,
+            738
+          ]
+        },
+        {
+          "anchor": [
+            60,
+            764
+          ],
+          "size": [
+            376,
+            773
+          ]
+        },
+        {
+          "anchor": [
+            152,
+            776
+          ],
+          "size": [
+            414,
+            785
+          ]
+        }
+      ],
+      "provisional": "Paquete de poses (17/11/2026), lienzo 950 px."
+    },
+    "plant": {
+      "frames": [
+        "plant.png"
+      ],
+      "fps": 0,
+      "heightPx": 802,
+      "anchor": [
+        361,
+        775
+      ],
+      "size": [
+        562,
+        784
+      ],
+      "provisional": "Paquete de poses (17/11/2026), lienzo 950 px."
+    },
+    "kick": {
+      "frames": [
+        "kick.png"
+      ],
+      "fps": 0,
+      "heightPx": 802,
+      "anchor": [
+        418,
+        779
+      ],
+      "size": [
+        751,
+        788
+      ],
+      "contact": [
+        721,
+        407
+      ],
+      "provisional": "Paquete de poses (17/11/2026), lienzo 950 px."
+    },
+    "follow": {
+      "frames": [
+        "follow.png"
+      ],
+      "fps": 0,
+      "heightPx": 802,
+      "anchor": [
+        430,
+        777
+      ],
+      "size": [
+        625,
+        786
+      ],
+      "provisional": "Paquete de poses (17/11/2026), lienzo 950 px."
+    },
+    "celebrate": {
+      "frames": [
+        "celebrate.png"
+      ],
+      "fps": 0,
+      "heightPx": 818,
+      "anchor": [
+        232,
+        857
+      ],
+      "size": [
+        472,
+        866
+      ],
+      "provisional": "Hoja de referencia festejo/lamento (vista posterior, ~818 px)."
+    },
+    "lament": {
+      "frames": [
+        "lament.png"
+      ],
+      "fps": 0,
+      "heightPx": 818,
+      "anchor": [
+        192,
+        770
+      ],
+      "size": [
+        370,
+        779
+      ],
+      "provisional": "Hoja de referencia festejo/lamento (vista posterior, ~818 px)."
+    },
+    "celebrateMid": {
+      "frames": [
+        "celebrateMid.png"
+      ],
+      "fps": 0,
+      "heightPx": 802,
+      "anchor": [
+        224,
+        820
+      ],
+      "size": [
+        453,
+        829
+      ],
+      "provisional": "Paquete de poses (17/11/2026), lienzo 950 px."
+    },
+    "lamentMid": {
+      "frames": [
+        "lamentMid.png"
+      ],
+      "fps": 0,
+      "heightPx": 802,
+      "anchor": [
+        174,
+        811
+      ],
+      "size": [
+        362,
+        820
+      ],
+      "provisional": "Paquete de poses (17/11/2026), lienzo 950 px."
+    },
+    "crouch": {
+      "frames": [
+        "crouch.png"
+      ],
+      "fps": 0,
+      "heightPx": 802,
+      "anchor": [
+        246,
+        690
+      ],
+      "size": [
+        497,
+        699
+      ],
+      "provisional": "Paquete de poses (17/11/2026), lienzo 950 px."
+    },
+    "legDown": {
+      "frames": [
+        "legDown.png"
+      ],
+      "fps": 0,
+      "heightPx": 802,
+      "anchor": [
+        379,
+        785
+      ],
+      "size": [
+        499,
+        794
+      ],
+      "provisional": "Paquete de poses (17/11/2026), lienzo 950 px."
+    }
+  },
+  "heightM": 1.76
+}

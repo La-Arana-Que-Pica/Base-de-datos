@@ -1,7 +1,7 @@
 /*
  * Reconstrucción de OVR contrastada con fichas originales de PES 2018.
  * Aproximación: existen diferencias de un punto en las referencias verificadas.
- * Ver Herramientas/Formula medias PES 2018/README.md antes de cambiar pesos.
+ * Ver LAqP-externo/Desarrollo/Formula medias PES 2018/README.md (sólo local) antes de cambiar pesos.
  *
  * Esta es la única fuente de verdad JavaScript para el OVR de LAQP. El orden de
  * columnas de la matriz recuperada es distinto de los IDs numéricos del juego y

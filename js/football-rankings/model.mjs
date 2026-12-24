@@ -5,7 +5,8 @@ export const RECEIPT_KEY='laqp-football-vote-receipt-v1';
 export const POINTS=Object.freeze({5:[10,8,6,4,2],10:[10,9,8,7,6,5,4,3,2,1]});
 export function versions(game){return (game.platforms.length?game.platforms:['Edición general']).map(platform=>({id:game.id+':'+platform,gameId:game.id,platform,game}));}
 export function catalogVersions(games){return games.flatMap(versions);}
-export function initial(){return {version:1,mode:5,title:'Mi Top de fútbol',choices:[]};}
+const localized=text=>globalThis.laqpT?globalThis.laqpT(text):text;
+export function initial(){return {version:1,mode:5,title:localized('Mi Top de fútbol'),choices:[]};}
 // choices[i] is the version at position i+1; null marks an empty position while the Top is being built.
 export function validateTop(top,known,complete=false){
  const filled=Array.isArray(top?.choices)?top.choices.filter(id=>id!==null):[];
@@ -37,7 +38,7 @@ export function cover(game){
  if(game.cover?.src?.startsWith('/')&&!game.cover.src.startsWith('//')&&game.cover.credit&&game.cover.license)return game.cover.src;
  const text=game.title.slice(0,42).replace(/[<>&"']/g,'');
  const lines=(text.match(/.{1,15}(?:\s|$)|.{1,15}/g)||[]).slice(0,4);
- return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320"><rect width="240" height="320" fill="#142a32"/><circle cx="225" cy="270" r="140" fill="#21d4c2" opacity=".15"/><text x="18" y="38" fill="#21d4c2" font-family="sans-serif" font-size="18">LAqP / FÚTBOL</text>${lines.map((line,i)=>`<text x="18" y="${110+i*28}" fill="white" font-family="sans-serif" font-size="22">${line}</text>`).join('')}</svg>`);
+ return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="320"><rect width="240" height="320" fill="#262626"/><circle cx="225" cy="270" r="140" fill="#30dfc4" opacity=".15"/><text x="18" y="38" fill="#30dfc4" font-family="sans-serif" font-size="18">LAqP / FÚTBOL</text>${lines.map((line,i)=>`<text x="18" y="${110+i*28}" fill="white" font-family="sans-serif" font-size="22">${line}</text>`).join('')}</svg>`);
 }
 // Una fila por juego canónico (game_id). Si el backend todavía responde por versión (antes de la
 // migración rankings-games.sql), se agrupa acá; los votantes únicos no se pueden deducir: «aprox.».

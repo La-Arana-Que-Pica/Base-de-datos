@@ -1,0 +1,136 @@
+{
+  "comentario": "Pie único de LAqP.website. rutas.pie() arma el HTML; rutas.py lo copia en js/site.js. No escribir pies en las páginas.",
+  "redes": [
+    [
+      "YouTube",
+      "https://www.youtube.com/@L.A.q.P"
+    ],
+    [
+      "Instagram",
+      "https://www.instagram.com/laaranapicante/"
+    ],
+    [
+      "TikTok",
+      "https://www.tiktok.com/@laaraniapicante"
+    ]
+  ],
+  "enlaces": [
+    [
+      "acerca",
+      "/about/"
+    ],
+    [
+      "contacto",
+      "/contact/"
+    ],
+    [
+      "ayuda",
+      "/faq/"
+    ],
+    [
+      "privacidad",
+      "/legal/privacy-policy/"
+    ],
+    [
+      "cookies",
+      "/legal/cookies/"
+    ],
+    [
+      "terminos",
+      "/legal/terms/"
+    ],
+    [
+      "dmca",
+      "/legal/dmca/"
+    ]
+  ],
+  "idiomas": {
+    "es": "Español",
+    "en": "English",
+    "pt": "Português",
+    "it": "Italiano",
+    "ar": "العربية"
+  },
+  "textos": {
+    "es": {
+      "inicio": "Inicio de LAqP",
+      "apoyo_titulo": "Ayudanos a seguir haciendo crecer LAqP",
+      "apoyo_texto": "Detrás de cada parche, herramienta y actualización hay muchas horas de trabajo. Si disfrutás de lo que hacemos, tu apoyo nos ayuda a seguir creando contenido gratuito para todos.",
+      "apoyo_boton": "Quiero apoyar el proyecto",
+      "redes": "Redes",
+      "sitio": "Sobre el sitio",
+      "idioma": "Idioma",
+      "acerca": "Acerca de LAqP",
+      "contacto": "Contacto",
+      "ayuda": "Ayuda",
+      "privacidad": "Privacidad",
+      "cookies": "Cookies",
+      "terminos": "Términos",
+      "dmca": "DMCA"
+    },
+    "en": {
+      "inicio": "LAqP home",
+      "apoyo_titulo": "Help us keep growing LAqP",
+      "apoyo_texto": "Behind every patch, tool and update there are many hours of work. If you enjoy what we do, your support helps us keep creating free content for everyone.",
+      "apoyo_boton": "I want to support the project",
+      "redes": "Social media",
+      "sitio": "About this site",
+      "idioma": "Language",
+      "acerca": "About LAqP",
+      "contacto": "Contact",
+      "ayuda": "Help",
+      "privacidad": "Privacy",
+      "cookies": "Cookies",
+      "terminos": "Terms",
+      "dmca": "DMCA"
+    },
+    "pt": {
+      "inicio": "Início do LAqP",
+      "apoyo_titulo": "Ajude-nos a continuar fazendo o LAqP crescer",
+      "apoyo_texto": "Por trás de cada patch, ferramenta e atualização há muitas horas de trabalho. Se você curte o que fazemos, seu apoio nos ajuda a continuar criando conteúdo gratuito para todos.",
+      "apoyo_boton": "Quero apoiar o projeto",
+      "redes": "Redes sociais",
+      "sitio": "Sobre o site",
+      "idioma": "Idioma",
+      "acerca": "Sobre o LAqP",
+      "contacto": "Contato",
+      "ayuda": "Ajuda",
+      "privacidad": "Privacidade",
+      "cookies": "Cookies",
+      "terminos": "Termos",
+      "dmca": "DMCA"
+    },
+    "it": {
+      "inicio": "Home di LAqP",
+      "apoyo_titulo": "Aiutaci a far crescere LAqP",
+      "apoyo_texto": "Dietro ogni patch, strumento e aggiornamento ci sono molte ore di lavoro. Se ti piace quello che facciamo, il tuo sostegno ci aiuta a continuare a creare contenuti gratuiti per tutti.",
+      "apoyo_boton": "Voglio sostenere il progetto",
+      "redes": "Social",
+      "sitio": "Informazioni sul sito",
+      "idioma": "Lingua",
+      "acerca": "Informazioni su LAqP",
+      "contacto": "Contatti",
+      "ayuda": "Aiuto",
+      "privacidad": "Privacy",
+      "cookies": "Cookie",
+      "terminos": "Termini",
+      "dmca": "DMCA"
+    },
+    "ar": {
+      "inicio": "الصفحة الرئيسية لـ LAqP",
+      "apoyo_titulo": "ساعدنا على مواصلة تنمية LAqP",
+      "apoyo_texto": "وراء كل باتش وأداة وتحديث ساعات طويلة من العمل. إذا كنت تستمتع بما نقدمه، فإن دعمك يساعدنا على مواصلة إنشاء محتوى مجاني للجميع.",
+      "apoyo_boton": "أريد دعم المشروع",
+      "redes": "وسائل التواصل",
+      "sitio": "عن الموقع",
+      "idioma": "اللغة",
+      "acerca": "عن LAqP",
+      "contacto": "اتصل بنا",
+      "ayuda": "المساعدة",
+      "privacidad": "الخصوصية",
+      "cookies": "ملفات تعريف الارتباط",
+      "terminos": "الشروط",
+      "dmca": "DMCA"
+    }
+  }
+}

@@ -752,7 +752,7 @@ async function importProjectFile(file) {
     const existing = await store.getProject(project.id);
     let asCopy = false;
     if (existing) {
-      const r = await ask({ title: 'Este proyecto ya existe', text: `En este navegador ya está «${esc(existing.name)}» (modificado ${new Date(existing.updated).toLocaleString('es-AR')}). ¿Querés reemplazarlo con el archivo o importarlo como una copia?`, actions: [{ value: 'copy', label: 'Importar como copia', kind: 'primary' }, { value: 'replace', label: 'Reemplazar', kind: 'danger' }, { value: 'cancel', label: 'Cancelar', kind: 'ghost' }] });
+      const r = await ask({ title: 'Este proyecto ya existe', text: `En este navegador ya está «${esc(existing.name)}» (modificado ${new Date(existing.updated).toLocaleString(document.documentElement.lang === 'es' ? 'es-AR' : document.documentElement.lang)}). ¿Querés reemplazarlo con el archivo o importarlo como una copia?`, actions: [{ value: 'copy', label: 'Importar como copia', kind: 'primary' }, { value: 'replace', label: 'Reemplazar', kind: 'danger' }, { value: 'cancel', label: 'Cancelar', kind: 'ghost' }] });
       if (r.action === 'cancel') return;
       asCopy = r.action === 'copy';
     }
@@ -784,7 +784,7 @@ async function renderProjects() {
   const list = (await store.listProjects()).sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
   $('#kcs-project-list').innerHTML = list.map(p => {
     const kits = Object.values(p.nodes).filter(n => n.type === 'file' && n.role === 'kit').length, cur = p.id === state.project.id;
-    return `<li class="${cur ? 'is-current' : ''}"><div><b>${esc(p.name)}</b><span>${kits} kits · ${new Date(p.updated).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' })}${cur ? ' · abierto' : ''}</span></div>
+    return `<li class="${cur ? 'is-current' : ''}"><div><b>${esc(p.name)}</b><span>${kits} kits · ${new Date(p.updated).toLocaleString(document.documentElement.lang === 'es' ? 'es-AR' : document.documentElement.lang, { dateStyle: 'short', timeStyle: 'short' })}${cur ? ' · abierto' : ''}</span></div>
       <div class="kcs-project-actions">${cur ? '' : `<button type="button" class="kcs-btn kcs-btn-small" data-open-project="${p.id}">Abrir</button>`}<button type="button" class="kcs-btn kcs-btn-small kcs-btn-ghost" data-rename-project="${p.id}">Renombrar</button><button type="button" class="kcs-btn kcs-btn-small kcs-btn-ghost kcs-danger" data-delete-project="${p.id}">Eliminar</button></div></li>`;
   }).join('');
   const est = await store.storageEstimate();
@@ -815,8 +815,9 @@ async function exportPdf(single) {
 }
 
 function sheetText(n) {
-  const lines = [`${lib.pathOf(state.project, n.id).join(' / ')}`, 'Valores para el editor de PES 2018 (R G B de 0 a 63):'];
-  for (const r of ROLES) lines.push(`${r.label}: ${n.colors[r.key] ? `${valuesText(n.colors[r.key])} (#${n.colors[r.key]})` : 'sin definir'}`);
+  const T = window.laqpT || String;
+  const lines = [`${lib.pathOf(state.project, n.id).join(' / ')}`, T('Valores para el editor de PES 2018 (R G B de 0 a 63):')];
+  for (const r of ROLES) lines.push(`${T(r.label)}: ${n.colors[r.key] ? `${valuesText(n.colors[r.key])} (#${n.colors[r.key]})` : T('sin definir')}`);
   for (const c of n.custom || []) lines.push(`${c.name}: ${valuesText(c.hex)} (#${c.hex})`);
   return lines.join('\n');
 }

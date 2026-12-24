@@ -181,15 +181,15 @@ function syncControls() {
   document.querySelectorAll('[data-action="center"],[data-action="reset"],[data-action="zoom-in"],[data-action="zoom-out"],[data-action="zoom-in-10"],[data-action="zoom-out-10"],[data-action="export-dds"],[data-action="export-cpk"],[data-action="export-zip"],[data-action="export-png"],[data-action="export-image"]').forEach(button => { button.disabled = !has; });
   els.autoButton.disabled = !has || autoBusy;
   els.bgButton.disabled = !has || bgBusy;
-  els.bgButton.lastChild.textContent = active?.original ? 'Restaurar fondo' : 'Quitar fondo';
+  els.bgButton.querySelector('.ms-swap').dataset.show = active?.original ? '1' : '0';
   els.bgButton.classList.toggle('is-restore', Boolean(active?.original));
   els.undoButton.disabled = !active?.prevFrame;
-  els.undoReplace.hidden = !active || lastReplaced?.uid !== active.uid;
+  els.undoReplace.disabled = !active || lastReplaced?.uid !== active.uid;
   $('[data-action="move-active"]').disabled = !active;
   $('[data-action="prev"]').disabled = collection.indexOf(collection.activeUid) <= 0;
   $('[data-action="next-pending"]').disabled = collection.size < 2 && !(active && !active.source);
   els.skip.disabled = !active;
-  els.skip.textContent = active?.skipped ? 'Restaurar' : 'Omitir';
+  els.skip.querySelector('.ms-swap').dataset.show = active?.skipped ? '1' : '0';
   const zoom = Math.round(state.zoom * 100);
   els.zoom.value = String(zoom);
   els.zoomValue.textContent = zoom + '%';
@@ -209,10 +209,12 @@ function syncControls() {
   } else {
     els.source.textContent = active ? `${isPersonal() ? 'Miniface' : 'Jugador'} ${position} de ${collection.size} · sin imagen todavía` : 'Sin imagen cargada.';
   }
+  els.source.title = els.source.textContent;
   const team = teamOf(active);
   const name = active ? displayName(active) : '';
-  els.playerName.hidden = !(name || team);
-  els.playerName.innerHTML = name || team ? `${escapeHtml(name || 'Jugador')}${team ? `<small>${escapeHtml(team.name)}</small>` : ''}` : '';
+  els.playerName.classList.toggle('is-empty', !(name || team));
+  els.playerName.title = [name, team?.name].filter(Boolean).join(' · ');
+  els.playerName.innerHTML = name || team ? `${escapeHtml(name || 'Jugador')}${team ? `<small>${escapeHtml(team.name)}</small>` : ''}` : 'Sin nombre asignado';
 }
 
 state.subscribe(() => {
@@ -353,7 +355,7 @@ function renderCollectionNav(query) {
     return button;
   };
   els.crumbs.replaceChildren(crumb('Todas', '', !here), ...parts.map((part, index) => crumb(part, parts.slice(0, index + 1).join('/'), index === parts.length - 1)));
-  els.crumbs.hidden = Boolean(query) || !allFolders().length;
+  els.crumbs.style.visibility = query ? 'hidden' : '';
   const prefix = here ? here + '/' : '';
   const children = query ? [] : allFolders().filter(folder => folder.startsWith(prefix) && !folder.slice(prefix.length).includes('/'));
   const owners = new Map([...projectTeams.values()].map(team => [teamFolderOf(team), team]));
@@ -1088,11 +1090,11 @@ function updateTeamAvailability() {
   const teams = allTeams();
   els.clubSearch.disabled = !teams.length;
   const origin = editTeams.length ? '' : ' del proyecto';
-  els.clubSearch.placeholder = teams.length ? `Buscar entre ${teams.length.toLocaleString('es')} ${teams.length === 1 ? 'club' : 'clubes'}${origin}…` : 'Importá tu EDIT para ver los clubes';
+  els.clubSearch.placeholder = teams.length ? `Buscar entre ${teams.length.toLocaleString(document.documentElement.lang || 'es')} ${teams.length === 1 ? 'club' : 'clubes'}${origin}…` : 'Importá tu EDIT para ver los clubes';
   els.teamBadge.hidden = !projectTeams.size;
   els.teamBadge.textContent = String(projectTeams.size);
   els.playerGlobal.disabled = !editPlayers.length && !teams.length;
-  els.playerGlobal.placeholder = editPlayers.length ? `Buscar entre ${editPlayers.length.toLocaleString('es')} jugadores (nombre o ID)…`
+  els.playerGlobal.placeholder = editPlayers.length ? `Buscar entre ${editPlayers.length.toLocaleString(document.documentElement.lang || 'es')} jugadores (nombre o ID)…`
     : teams.length ? 'Buscar en los clubes del proyecto…' : 'Importá tu EDIT para buscar jugadores';
   renderLeagueList();
 }
@@ -1505,7 +1507,7 @@ async function importEdit(file) {
     const leagueTeams = new Set(result.leagues.flatMap(league => league.teamIds));
     for (const ids of playerTeams.values()) ids.sort((a, b) => Number(leagueTeams.has(b)) - Number(leagueTeams.has(a)));
     currentLeague = null;
-    els.editInfo.innerHTML = `EDIT leído: <strong>${result.teams.length.toLocaleString('es')} clubes</strong>, ${editLeagues.length} ligas y ${result.playerCount.toLocaleString('es')} jugadores. El archivo no se modificó ni se subió.`;
+    els.editInfo.innerHTML = `EDIT leído: <strong>${result.teams.length.toLocaleString(document.documentElement.lang || 'es')} clubes</strong>, ${editLeagues.length} ligas y ${result.playerCount.toLocaleString(document.documentElement.lang || 'es')} jugadores. El archivo no se modificó ni se subió.`;
     updateTeamAvailability();
     selectSubtab(els.subtabs[0]);
     setStatus('EDIT leído. Elegí una liga, buscá un club o buscá un jugador puntual.', 'ok');
@@ -1813,7 +1815,7 @@ function setupFolders() {
   }
 }
 
-// ---------- Encuadre automático (beta) ----------
+// ---------- Encuadre automático ----------
 
 let autoBusy = false;
 
@@ -1928,11 +1930,11 @@ function setupAutoFrame() {
   try { els.autoOnImport.checked = localStorage.getItem(AUTO_KEY) === '1'; } catch { /* sin almacenamiento */ }
   els.autoOnImport.addEventListener('change', () => {
     try { localStorage.setItem(AUTO_KEY, els.autoOnImport.checked ? '1' : '0'); } catch { /* sin almacenamiento */ }
-    setStatus(els.autoOnImport.checked ? 'Las imágenes que importes se encuadrarán automáticamente (beta).' : 'Encuadre automático al importar desactivado.', 'info');
+    setStatus(els.autoOnImport.checked ? 'Las imágenes que importes se encuadrarán automáticamente.' : 'Encuadre automático al importar desactivado.', 'info');
   });
 }
 
-// ---------- Recorte automático de fondo (beta) ----------
+// ---------- Recorte automático de fondo ----------
 
 let bgBusy = false;
 
@@ -1979,7 +1981,7 @@ async function runRemoveBackground(item, { onImport = false } = {}) {
     item.original = source;
     collection.setSource(item.uid, cut, { x: item.x, y: item.y, scale: item.scale }, { release: false });
     paintThumb(item);
-    setStatus('Fondo quitado (beta). Revisá los bordes; si no te convence, «Restaurar fondo» vuelve a la imagen original.', 'ok');
+    setStatus('Fondo quitado. Revisá los bordes; si no te convence, «Restaurar fondo» vuelve a la imagen original.', 'ok');
     return true;
   } catch (error) {
     console.warn('[Miniface Studio] recorte', error);
@@ -2014,7 +2016,7 @@ function setupBackground() {
   try { els.bgOnImport.checked = localStorage.getItem(BG_KEY) === '1'; } catch { /* sin almacenamiento */ }
   els.bgOnImport.addEventListener('change', () => {
     try { localStorage.setItem(BG_KEY, els.bgOnImport.checked ? '1' : '0'); } catch { /* sin almacenamiento */ }
-    setStatus(els.bgOnImport.checked ? 'A las imágenes con fondo se les quitará automáticamente al importarlas (beta).' : 'Recorte de fondo al importar desactivado.', 'info');
+    setStatus(els.bgOnImport.checked ? 'A las imágenes con fondo se les quitará automáticamente al importarlas.' : 'Recorte de fondo al importar desactivado.', 'info');
   });
 }
 
@@ -2040,7 +2042,7 @@ async function saveNow() {
   try {
     await store.save(projectState());
     els.saveDot.className = 'ms-tab-dot is-saved';
-    els.projectStatus.textContent = `Guardado automático en este navegador · ${new Date().toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}`;
+    els.projectStatus.textContent = `Guardado automático en este navegador · ${new Date().toLocaleTimeString(document.documentElement.lang || 'es', { hour: '2-digit', minute: '2-digit' })}`;
   } catch (error) {
     console.warn('[Miniface Studio] guardado', error);
     els.saveDot.className = 'ms-tab-dot is-error';
@@ -2101,7 +2103,7 @@ async function restoreProject() {
     renderCollection();
     const { done, pending } = collection.counts();
     els.saveDot.className = 'ms-tab-dot is-saved';
-    els.projectStatus.textContent = `Proyecto recuperado de este navegador (guardado ${new Date(saved.json.savedAt).toLocaleString('es')}).`;
+    els.projectStatus.textContent = `Proyecto recuperado de este navegador (guardado ${new Date(saved.json.savedAt).toLocaleString(document.documentElement.lang || 'es')}).`;
     setStatus(`Proyecto recuperado: ${done} terminada${done === 1 ? '' : 's'}, ${pending} pendiente${pending === 1 ? '' : 's'}.`, 'ok');
   } catch (error) {
     restoring = false;

@@ -124,7 +124,7 @@ async function bootNews() {
           title: row.title || 'Option File',
           description: row.description || t('news.featuredAvailable'),
           meta: Array.isArray(row.platforms) ? row.platforms.join(' / ') : '',
-          href: `/option-files/${encodeURIComponent(row.slug || row.id)}/`,
+          href: row.url || `/option-files/${encodeURIComponent(row.slug || row.id)}/`,
           cta: t('news.viewDownload'),
         });
       });
@@ -140,7 +140,7 @@ async function bootNews() {
           title: row.titulo || t('news.newTutorial'),
           description: row.descripcion || t('news.newContent'),
           meta: row.fecha || '',
-          href: typeof laqpPageUrl === 'function' ? laqpPageUrl('tutorials.html') : 'tutorials.html',
+          href: typeof laqpPageUrl === 'function' ? laqpPageUrl('/guides/') : '/guides/',
           cta: t('news.viewTutorial'),
         });
       });
@@ -155,7 +155,7 @@ async function bootNews() {
         title: row.title || 'Option File',
         description: row.description || t('news.fileAvailable'),
         meta: Array.isArray(row.platforms) ? row.platforms.join(' / ') : '',
-        href: `/option-files/${encodeURIComponent(row.slug || row.id)}/`,
+        href: row.url || `/option-files/${encodeURIComponent(row.slug || row.id)}/`,
         cta: t('news.viewDownload'),
       });
     });
@@ -171,10 +171,6 @@ async function bootNews() {
   if (!content) return;
 
   content.innerHTML = `
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="${typeof laqpPageUrl === 'function' ? laqpPageUrl('index.html') : 'index.html'}">${t('common.home')}</a>
-      <span>${t('news.header')}</span>
-    </nav>
     <div class="page-section-header">
       <h1 class="page-section-title">${t('news.header')}</h1>
       <p class="page-section-subtitle">${t('news.subtitle')}</p>

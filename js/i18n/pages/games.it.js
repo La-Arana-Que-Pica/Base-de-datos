@@ -1,0 +1,1 @@
+window.LAQP_PAGE_STRINGS={"Continuar":"Continua","Ahorcado Futbolero":"Impiccato del calcio","Ranking de juegos de fútbol":"Classifica dei giochi di calcio","Rankings":"Classifiche","hace {0} h":"{0} h fa","hace {0} min":"{0} min fa","Jugar":"Gioca","Nuevo":"Nuovo","Abrir":"Apri"};

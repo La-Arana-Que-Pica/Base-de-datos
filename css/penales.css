@@ -1,0 +1,200 @@
+/* Tanda Final (LAqP Arcade · penales). Estilos limitados a .tf-body. */
+.tf-body{--tf-bg:#08111b;--tf-panel:#0f1b27;--tf-panel-2:#132433;--tf-line:#1f3242;--tf-line-2:#2b4558;--tf-accent:#22cdbb;--tf-accent-2:#4fe0cf;--tf-accent-ink:#04211c;--tf-gold:#f4c35a;--tf-red:#ef4c5a;--tf-green:#2fbf71;--tf-text:#ecf3f6;--tf-muted:#94a9b6;--tf-soft:#c4d3da;background:var(--tf-bg);color:var(--tf-text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+.tf-body *{box-sizing:border-box}
+.tf-body [hidden]{display:none!important}
+.tf-main{position:relative;width:min(1180px,calc(100% - 24px));margin:0 auto;padding:12px 0 40px;min-width:0}
+.tf-main::before{content:"";position:absolute;inset:-40px 0 auto;height:420px;z-index:-1;pointer-events:none;background:radial-gradient(40% 60% at 25% 30%,#22cdbb1f,transparent 70%),radial-gradient(35% 50% at 80% 10%,#f4c35a12,transparent 70%);filter:blur(24px)}
+.tf-main :is(h1,h2,h3,p){margin-top:0}
+.tf-main a{color:inherit}
+.tf-main button{font-family:inherit;cursor:pointer}
+.tf-main :is(a,button,input,select,canvas):focus-visible{outline:3px solid #7ce9d8;outline-offset:2px}
+.tf-skip{position:fixed;top:-100px;left:16px;z-index:9999;background:var(--tf-accent);color:var(--tf-accent-ink);padding:12px 18px;border-radius:6px}
+.tf-skip:focus{top:10px}
+.tf-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tf-eyebrow{display:block;text-transform:uppercase;font-size:.68rem;font-weight:750;letter-spacing:.16em;color:#66d9ca}
+.tf-alert{margin:14px 0;padding:12px 14px;border-radius:12px;background:#3a1d22;border:1px solid #6b2d36;color:#ffd7db}
+
+.tf-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid var(--tf-accent);background:transparent;color:var(--tf-accent);font-weight:750;font-size:.95rem;text-decoration:none;transition:background .15s,transform .15s}
+.tf-btn.is-primary{background:var(--tf-accent);color:var(--tf-accent-ink);border-color:transparent}
+.tf-btn.is-primary:hover{background:var(--tf-accent-2)}
+.tf-btn.is-ghost{border-color:var(--tf-line-2);color:#d6e4e8}
+.tf-btn.is-ghost:hover{border-color:var(--tf-accent)}
+
+/* (Los estilos de menús están en css/shootout-cup.css.) */
+.tf-loading{display:flex;align-items:center;gap:12px;padding:36px 0;color:var(--tf-muted)}
+.tf-spinner{width:22px;height:22px;border-radius:50%;border:3px solid #24434a;border-top-color:var(--tf-accent);animation:tf-spin .8s linear infinite}
+@keyframes tf-spin{to{transform:rotate(360deg)}}
+
+/* Partido */
+body[data-screen="play"] .tf-main{width:min(1280px,100%);padding:6px 0 18px}
+.tf-play{display:grid;gap:8px;scroll-margin-top:84px}
+.tf-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;margin:0 8px;border-radius:14px;overflow:hidden;background:#0b1622;box-shadow:inset 0 0 0 1px #ffffff1f,0 6px 16px #0006}
+.tf-sb-team{--team:#888;display:flex;align-items:center;gap:12px;min-width:0;padding:7px 14px 7px 10px}
+.tf-sb-team > div{display:grid;gap:5px;min-width:0}
+.tf-sb-team.is-away{justify-content:flex-end;padding:7px 10px 7px 14px}
+.tf-sb-team.is-away > div{justify-items:end}
+.tf-sb-crest{flex:none;width:46px;height:46px}
+.tf-sb-crest .sc-crest{width:100%;height:100%}
+.tf-sb-name{min-width:0;max-width:100%;padding-bottom:3px;border-bottom:3px solid var(--team);font-size:1.02rem;line-height:1.1;font-weight:900}
+.tf-sb-name b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tf-sb-name abbr{display:none;letter-spacing:.06em}
+.tf-sb-dots{list-style:none;display:flex;gap:5px;margin:0;padding:0;flex-wrap:wrap}
+.tf-sb-dots li{position:relative;width:17px;height:17px;border-radius:50%;border:2px solid #40586c;background:#0003}
+.tf-sb-dots li.is-goal{background:var(--tf-green);border-color:var(--tf-green)}
+.tf-sb-dots li.is-goal::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.tf-sb-dots li:is(.is-saved,.is-missed){background:var(--tf-red);border-color:var(--tf-red)}
+.tf-sb-dots li:is(.is-saved,.is-missed)::after,.tf-sb-dots li:is(.is-saved,.is-missed)::before{content:"";position:absolute;left:2px;right:2px;top:calc(50% - 1px);height:2px;background:#fff;transform:rotate(45deg)}
+.tf-sb-dots li:is(.is-saved,.is-missed)::before{transform:rotate(-45deg)}
+.tf-sb-dots li.is-new{animation:tf-dot .5s cubic-bezier(.2,.8,.2,1.4)}
+@keyframes tf-dot{from{transform:scale(2.3);opacity:0}}
+.tf-sb-score{display:grid;align-content:center;justify-items:center;min-width:128px;padding:4px 16px;line-height:1;background:linear-gradient(180deg,#ffb238,#ff7a1a);color:#0b1530;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.tf-sb-score span{font-size:1.75rem;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tf-sb-score small{margin-top:3px;font-size:.66rem;font-weight:850;text-transform:uppercase;letter-spacing:.08em;text-align:center}
+.tf-sb-score.is-bump span{animation:tf-bump .45s ease-out}
+@keyframes tf-bump{35%{transform:scale(1.35)}}
+/* Práctica: un solo dato, sin equipos enfrentados */
+.tf-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 218px);min-height:300px;border-radius:16px;overflow:hidden;background:#050a16;box-shadow:0 20px 50px #0007;touch-action:none;user-select:none;-webkit-user-select:none}
+.tf-stage canvas#tf-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32'%3E%3Cpath d='M3 2v23l6-5.4 4.2 9.6 4.6-2-4.2-9.4 8.4-.6z' fill='%23fff' stroke='%230a121c' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M3.9 3.6v19.2l3.2-2.9V6.8z' fill='%23ff9f3d'/%3E%3C/svg%3E") 3 2,default}
+/* Atajando se ven sólo los guantes (los dibuja el lienzo). */
+.tf-stage canvas[data-cursor=gloves],.tf-stage canvas[data-cursor=place]:active{cursor:none!important}
+.tf-cards{display:flex;justify-content:space-between;gap:10px;margin:0 8px}
+.tf-card{display:flex;align-items:center;gap:8px;max-width:49%;min-width:0;padding:5px 12px 5px 5px;border-radius:14px;background:#08111bcc;border:1px solid #ffffff1f;backdrop-filter:blur(4px)}
+.tf-card.is-right{padding:5px 5px 5px 12px;text-align:right}
+.tf-card.is-user{border-color:var(--tf-accent);box-shadow:0 0 0 1px var(--tf-accent) inset}
+.tf-card canvas{width:44px;height:44px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#284055,#0c1520);flex:0 0 auto}
+.tf-card div{display:grid;min-width:0}
+.tf-card small{font-size:.6rem;text-transform:uppercase;letter-spacing:.12em;color:var(--tf-muted)}
+.tf-card strong{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tf-card span{font-size:.68rem;color:var(--tf-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tf-controls{position:absolute;top:10px;right:10px;display:flex;gap:8px}
+.tf-icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff33;background:#08111bb3;color:#fff;font-size:.9rem;font-weight:900;display:grid;place-items:center}
+.tf-icon-btn:hover{border-color:var(--tf-accent)}
+.tf-icon-btn.is-muted{opacity:.55;text-decoration:line-through}
+.tf-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#040810b3;backdrop-filter:blur(3px);padding:16px;z-index:5}
+.tf-panel{width:min(440px,100%);padding:22px;border-radius:20px;background:var(--tf-panel);border:1px solid var(--tf-line-2);box-shadow:0 20px 60px #000a;display:grid;gap:14px;text-align:center}
+.tf-panel h2{font-size:1.7rem;margin:0;letter-spacing:-.03em}
+.tf-panel-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tf-audio{display:grid;gap:8px;text-align:left;font-size:.88rem}
+.tf-audio input[type=range]{width:100%;accent-color:var(--tf-accent)}
+.tf-audio-note{font-size:.75rem;color:var(--tf-muted);margin:0}
+.tf-final-score{font-size:1.4rem;font-weight:900;margin:0}
+.tf-final-rows{display:grid;gap:8px}
+.tf-final-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:#0b1622}
+.tf-final-row strong{font-size:.9rem;text-align:left}
+
+/* Dos jugadores: pasar el dispositivo y elegir a escondidas */
+.tf-pass{--team:#36e2ff;z-index:6;background:radial-gradient(70% 60% at 50% 42%,color-mix(in srgb,var(--team) 34%,#0a1428),#070d1a 78%)!important;backdrop-filter:none!important;animation:tf-cover .22s ease-out}
+@keyframes tf-cover{from{transform:translateX(-100%)}}
+.tf-pass-card{display:grid;justify-items:center;gap:8px;max-width:440px;text-align:center}
+.tf-pass-card p{margin:0}
+.tf-pass-crest .sc-crest{width:96px;height:96px}
+.tf-pass-player{padding:4px 14px;border-radius:999px;background:#0b1530c9;font-weight:850}
+.tf-pass-card h2{margin:0;font-size:clamp(1.9rem,6vw,2.8rem);font-style:italic;font-weight:900;letter-spacing:-.02em;line-height:1}
+#tf-pass-text{color:#e3ecf7;font-weight:650;line-height:1.4}
+.tf-pass-card .tf-btn{min-width:240px;margin-top:8px}
+.tf-pass-card small{color:#b4c5da;font-weight:700}
+.tf-choice{position:absolute;inset:auto 0 12px;z-index:4;display:grid;justify-items:center;gap:8px;width:min(560px,calc(100% - 20px));margin:0 auto;padding:10px 14px 12px;border-radius:18px;background:#0b1530e8;box-shadow:0 0 0 1px #ffffff2e,0 12px 28px #0009}
+.tf-choice p{margin:0;font-size:.9rem;font-weight:800;text-align:center}
+.tf-power{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.tf-power button{--c:#fff;min-height:44px;padding:4px 2px;border-radius:12px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 16%,#0b1530);color:#fff;font-size:.78rem;font-weight:900}
+.tf-power button[aria-checked="true"]{background:var(--c);color:#0b1530}
+.tf-choice .tf-btn{min-width:220px}
+.tf-skip-scene{position:absolute;inset-inline-end:14px;bottom:14px;z-index:4;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid #ffffff4d;background:#0b1530d9;color:#fff;font-weight:850}
+.tf-skip-scene svg{width:18px;height:18px;fill:currentColor}
+.tf-skip-scene:hover{border-color:var(--tf-accent)}
+[dir="rtl"] .tf-skip-scene svg{transform:scaleX(-1)}
+.tf-final-score{display:flex;align-items:center;justify-content:center;gap:18px}
+.tf-final-score strong{font-size:2.3rem;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tf-final-score .sc-crest{width:56px;height:56px}
+
+@media (max-width:760px){
+  body[data-screen="play"] .tf-main{padding-top:2px}
+  .tf-stage{aspect-ratio:auto;height:calc(100svh - 200px);min-height:420px;max-height:none;border-radius:0}
+  .tf-cards{margin:0 4px;gap:6px}
+  .tf-scoreboard{margin:0 4px}
+  .tf-sb-team,.tf-sb-team.is-away{gap:7px;padding:5px 7px}
+  .tf-sb-crest{width:32px;height:32px}
+  .tf-sb-name{font-size:.84rem;padding-bottom:2px}
+  .tf-sb-name b{display:none}.tf-sb-name abbr{display:block}
+  .tf-sb-dots{gap:3px}
+  .tf-sb-dots li{width:13px;height:13px;border-width:1.5px}
+  .tf-sb-dots li.is-goal::after{left:3px;top:0;width:3px;height:6px}
+  .tf-sb-dots li:is(.is-saved,.is-missed)::after,.tf-sb-dots li:is(.is-saved,.is-missed)::before{left:1px;right:1px}
+  .tf-sb-score{min-width:92px;padding:4px 10px}
+  .tf-sb-score span{font-size:1.35rem}
+  .tf-sb-score small{font-size:.58rem}
+  .tf-card{max-width:49%;padding-right:8px}
+  .tf-card canvas{width:34px;height:34px}
+  .tf-card strong{font-size:.78rem}
+  .tf-card span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tf-spinner{animation-duration:2s}.tf-pass,.tf-sb-dots li.is-new,.tf-sb-score.is-bump span{animation:none}}
+
+/* Menús de Shootout Cup: ver css/shootout-cup.css (sistema visual compartido). */
+
+/* ═══════════ Shootout Cup · pantalla completa / modo inmersivo ═══════════
+   .is-immersive la pone systems/fullscreen.js sobre <main> (nativa o dentro de la página).
+   El lienzo nunca se estira: el renderizador recalcula la cámara con el tamaño real. */
+.sc-fs-btn{position:absolute;top:4px;right:0;z-index:6;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:12px;border:1px solid #ffffff38;background:#08111bd9;color:#fff;cursor:pointer;transition:border-color .15s,transform .15s}
+.sc-fs-btn:hover{border-color:var(--sc-cyan);transform:scale(1.06)}
+.sc-fs-btn svg,.sc-fs-ingame svg{width:22px;height:22px;fill:currentColor}
+.sc-fs-ingame{color:#fff}
+body[data-screen="play"] .sc-fs-btn{display:none}
+.sc-fs-status{position:absolute;top:50px;right:0;z-index:6;max-width:min(420px,calc(100% - 20px));margin:0;padding:8px 12px;border-radius:12px;background:#0b1530f0;border:1px solid #36e2ff66;font-size:.8rem;color:var(--tf-soft)}
+.sc-fs-status:empty{display:none}
+.sc-preview-tag{right:auto;left:12px}
+html.sc-immersive-lock,html.sc-immersive-lock body{overflow:hidden!important}
+
+.tf-body .tf-main.is-immersive{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;gap:0;width:100%;max-width:none;height:100vh;height:100dvh;margin:0;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  overflow:hidden;background:radial-gradient(60% 70% at 15% 10%,#12406a,transparent 70%),radial-gradient(50% 60% at 90% 90%,#3a1450,transparent 70%),#050b16}
+.tf-main.is-immersive::backdrop{background:#050b16}
+.tf-main.is-immersive::before{display:none}
+.tf-main.is-immersive .sc-fs-btn{top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
+.tf-main.is-immersive .sc-fs-status{top:calc(max(10px,env(safe-area-inset-top)) + 46px);right:max(12px,env(safe-area-inset-right))}
+.tf-main.is-immersive > .sc-screen:not([hidden]),.tf-main.is-immersive > .tf-play:not([hidden]){flex:1 1 auto;min-height:0}
+
+/* Menú principal: ocupa la altura exacta, sin desplazamiento */
+.tf-main.is-immersive .sc-home{display:flex;flex-direction:column}
+.tf-main.is-immersive .sc-home-grid{flex:1 1 auto;min-height:0;grid-template-columns:minmax(280px,min(30vw,420px)) minmax(0,1fr)}
+.tf-main.is-immersive .sc-side{display:flex;flex-direction:column;justify-content:center;min-height:0;overflow:hidden;padding:clamp(12px,2.4vh,26px) clamp(14px,1.6vw,24px)}
+.tf-main.is-immersive .sc-logo{margin-bottom:clamp(8px,2.2vh,22px)}
+.tf-main.is-immersive .sc-logo-top{font-size:clamp(1.6rem,min(4.2vw,6.4vh),3.4rem)}
+.tf-main.is-immersive .sc-logo-cup{font-size:clamp(1.1rem,min(2.8vw,4.2vh),2.2rem)}
+.tf-main.is-immersive .sc-logo-ball{width:clamp(40px,min(6vw,9vh),78px)}
+.tf-main.is-immersive .sc-nav{gap:clamp(6px,1.4vh,14px)}
+.tf-main.is-immersive .sc-btn{min-height:clamp(44px,8.6vh,72px)}
+.tf-main.is-immersive .sc-preview{min-height:0}
+.tf-main.is-immersive .sc-footnote{margin-top:8px}
+
+/* Páginas (entrenamiento, competiciones, ajustes): desplazamiento interno si no entra */
+.tf-main.is-immersive .sc-page{overflow-y:auto;overscroll-behavior:contain;padding-right:52px}
+
+/* Partido: el estadio usa toda la altura restante */
+.tf-main.is-immersive .tf-play{display:flex;flex-direction:column;gap:8px}
+.tf-main.is-immersive .tf-scoreboard,.tf-main.is-immersive .tf-cards{flex:none;margin:0}
+.tf-main.is-immersive .tf-stage{flex:1 1 auto;min-height:0;height:auto;max-height:none;aspect-ratio:auto;border-radius:14px}
+
+@media (max-width:900px){
+  .tf-main.is-immersive .sc-home-grid{display:flex;flex-direction:column;gap:10px}
+  .tf-main.is-immersive .sc-preview{flex:1 1 auto;aspect-ratio:auto;min-height:110px}
+  .tf-main.is-immersive .sc-side{flex:none;overflow:visible}
+  .tf-main.is-immersive .sc-btn{min-height:clamp(42px,6.4vh,60px)}
+  .tf-main.is-immersive .sc-footnote{display:none}
+  .tf-main.is-immersive .sc-page{padding-right:0;padding-top:48px}
+}
+@media (max-width:900px) and (orientation:landscape){
+  .tf-main.is-immersive .sc-home-grid{display:grid;grid-template-columns:minmax(240px,40%) minmax(0,1fr)}
+  .tf-main.is-immersive .sc-side{overflow:hidden}
+  .tf-main.is-immersive .sc-nav{grid-template-columns:1fr 1fr}
+  .tf-main.is-immersive .sc-nav .sc-btn:first-child{grid-column:1/-1}
+}
+.tf-main.is-immersive .sc-btn{font-size:clamp(1rem,min(1.7vw,2.5vh),1.5rem)}
+.tf-main.is-immersive .sc-btn-icon{width:clamp(38px,6vh,56px);height:clamp(38px,6vh,56px)}
+.tf-main.is-immersive .sc-btn-icon svg{width:clamp(22px,3.4vh,32px);height:clamp(22px,3.4vh,32px)}
+.tf-main.is-immersive .sc-btn-label small{font-size:clamp(.66rem,1.3vh,.85rem)}
+@media (max-height:520px){
+  .tf-main.is-immersive .tf-cards{display:none}
+  .tf-main.is-immersive .tf-scoreboard{padding:4px 10px}
+  .tf-main.is-immersive .tf-play{gap:6px}
+}

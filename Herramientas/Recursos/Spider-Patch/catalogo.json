@@ -1,0 +1,908 @@
+{
+  "schema_version": 1,
+  "_info": "Datos editoriales de Spider Patch que no forman parte de contenido.json: regiones por versión, avisos por edición, Face Packs y soundtracks. Textos en es, en, pt, it y ar. silent_tracks: pistas silenciosas de relleno que el CPK agrega después de tracks (no son canciones). spotify vacío: sin botón. Estado: published (público) o private (solo vista previa privada). Lo generan Herramientas/Generadores/spider_patch_site.py y spider_patch.py. Un Face Pack con «players» tiene página propia aunque todavía no tenga descarga: files = [{\"url\",\"size\"}], gallery = [{\"src\",\"alt\":{idiomas}}] (WebP 16:9 de 1280×720 en assets/images/spider-patch), requirements e install = {idioma: [pasos]}. Vacíos: la página avisa que están en preparación, sin enlaces.",
+  "versions": {
+    "laqp-sp-2026-v4": {
+      "tagline": {
+        "es": "Plantillas, uniformes y competiciones para PES 2018.",
+        "en": "Squads, kits and competitions for PES 2018.",
+        "pt": "Elencos, uniformes e competições para PES 2018.",
+        "it": "Rose, divise e competizioni per PES 2018.",
+        "ar": "تشكيلات وأطقم ومسابقات لـ PES 2018."
+      },
+      "regions": [
+        {
+          "id": "europa",
+          "label": {
+            "es": "Europa",
+            "en": "Europe",
+            "pt": "Europa",
+            "it": "Europa",
+            "ar": "أوروبا"
+          },
+          "lines": {
+            "es": [
+              "España · Inglaterra · Italia",
+              "Alemania · Francia"
+            ],
+            "en": [
+              "Spain · England · Italy",
+              "Germany · France"
+            ],
+            "pt": [
+              "Espanha · Inglaterra · Itália",
+              "Alemanha · França"
+            ],
+            "it": [
+              "Spagna · Inghilterra · Italia",
+              "Germania · Francia"
+            ],
+            "ar": [
+              "إسبانيا · إنجلترا · إيطاليا",
+              "ألمانيا · فرنسا"
+            ]
+          }
+        },
+        {
+          "id": "sudamerica",
+          "label": {
+            "es": "Sudamérica",
+            "en": "South America",
+            "pt": "América do Sul",
+            "it": "Sudamerica",
+            "ar": "أمريكا الجنوبية"
+          },
+          "lines": {
+            "es": [
+              "Argentina · Brasileirão",
+              "17 equipos chilenos · Libertadores"
+            ],
+            "en": [
+              "Argentina · Brasileirão",
+              "17 Chilean clubs · Libertadores"
+            ],
+            "pt": [
+              "Argentina · Brasileirão",
+              "17 clubes chilenos · Libertadores"
+            ],
+            "it": [
+              "Argentina · Brasileirão",
+              "17 club cileni · Libertadores"
+            ],
+            "ar": [
+              "الأرجنتين · Brasileirão",
+              "17 ناديًا تشيليًا · ليبرتادوريس"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "notices": {
+    "laqp-sp-2026-v4-pc": [
+      {
+        "id": "correccion-libertadores",
+        "datetime": "2026-11-11T19:42-03:00",
+        "time_label": "11/11/2026, 19:42 (UTC−3)",
+        "url": "https://www.mediafire.com/file/bebndsrclx0va62/Parche_V4.cpk/file",
+        "file": "Parche_V4.cpk",
+        "title": {
+          "es": "¿Se bloquea la Libertadores?",
+          "en": "Is Libertadores freezing?",
+          "pt": "A Libertadores está travando?",
+          "it": "La Libertadores si blocca?",
+          "ar": "هل تتوقف ليبرتادوريس؟"
+        },
+        "text": {
+          "es": "Las tres partes actuales ya incluyen la corrección. Si descargaste la edición anterior, en especial antes del {time}, y PES 2018 se queda cargando al entrar a un partido de Copa Libertadores, descargá este CPK.",
+          "en": "The three current parts already include the fix. If you downloaded the previous release, particularly before {time}, and PES 2018 gets stuck loading a Copa Libertadores match, download this CPK.",
+          "pt": "As três partes atuais já incluem a correção. Se você baixou a versão anterior, especialmente antes de {time}, e o PES 2018 trava no carregamento de uma partida da Copa Libertadores, baixe este CPK.",
+          "it": "Le tre parti attuali includono già la correzione. Se hai scaricato la versione precedente, soprattutto prima del {time}, e PES 2018 si blocca caricando una partita di Copa Libertadores, scarica questo CPK.",
+          "ar": "تتضمن الأجزاء الثلاثة الحالية الإصلاح. إذا نزّلت الإصدار السابق، خصوصًا قبل {time}، وتوقفت PES 2018 عند تحميل مباراة في كوبا ليبرتادوريس، فنزّل ملف CPK هذا."
+        },
+        "action": {
+          "es": "Descargar corrección (Parche_V4.cpk)",
+          "en": "Download fix (Parche_V4.cpk)",
+          "pt": "Baixar correção (Parche_V4.cpk)",
+          "it": "Scarica la correzione (Parche_V4.cpk)",
+          "ar": "تنزيل الإصلاح (Parche_V4.cpk)"
+        }
+      }
+    ]
+  },
+  "face_packs": [
+    {
+      "id": "face-pack-v1",
+      "slug": "v1",
+      "status": "published",
+      "title": "Face Pack V1",
+      "download_id": "laqp-sp-2026-v4-pc-facepack-v1",
+      "base_edition": "laqp-sp-2026-v4-pc",
+      "parts_note": {
+        "es": "Descarga independiente en tres partes",
+        "en": "Separate download in three parts",
+        "pt": "Download independente em três partes",
+        "it": "Download separato in tre parti",
+        "ar": "تنزيل مستقل في ثلاثة أجزاء"
+      }
+    },
+    {
+      "id": "face-pack-v2",
+      "slug": "v2",
+      "status": "published",
+      "title": "Face Pack V2",
+      "players": "/database/facepacks/facepack-v2.csv",
+      "players_txt": "/database/facepacks/facepack-v2.txt",
+      "count": 1382,
+      "parts_note": {
+        "es": "1.382 caras · Lista completa de jugadores",
+        "en": "1,382 faces · Full player list",
+        "pt": "1.382 faces · Lista completa de jogadores",
+        "it": "1.382 volti · Elenco completo dei giocatori",
+        "ar": "1382 وجهًا · القائمة الكاملة للاعبين"
+      },
+      "files": [
+        {
+          "id": "facepack-v2-parte-1",
+          "name": "Parte 1 — Spider_Patch_Facepack_V2.part1.rar",
+          "url": "https://sharemods.com/oiog914ykn0b/Spider_Patch_Facepack_V2.part1.rar.html"
+        },
+        {
+          "id": "facepack-v2-parte-2",
+          "name": "Parte 2 — Spider_Patch_Facepack_V2.part2.rar",
+          "url": "https://sharemods.com/gdlxof4djvep/Spider_Patch_Facepack_V2.part2.rar.html"
+        },
+        {
+          "id": "facepack-v2-parte-3",
+          "name": "Parte 3 — Spider_Patch_Facepack_V2.part3.rar",
+          "url": "https://sharemods.com/j9d1q0f49v65/Spider_Patch_Facepack_V2.part3.rar.html"
+        },
+        {
+          "id": "facepack-v2-parte-4",
+          "name": "Parte 4 — Spider_Patch_Facepack_V2.part4.rar",
+          "url": "https://sharemods.com/n2smzdsbh7wy/Spider_Patch_Facepack_V2.part4.rar.html"
+        }
+      ],
+      "gallery": [],
+      "requirements": {
+        "es": [
+          "Algunas caras sólo se ven con el ejecutable modificado de PES 2018.",
+          "En Spider Patch V4, unos pocos IDs pertenecen a otros jugadores: esas caras pueden no coincidir."
+        ],
+        "en": [
+          "Some faces only show up with the modified PES 2018 executable.",
+          "In Spider Patch V4, a few IDs belong to other players, so those faces may not match."
+        ],
+        "pt": [
+          "Algumas faces só aparecem com o executável modificado do PES 2018.",
+          "No Spider Patch V4, alguns IDs pertencem a outros jogadores: essas faces podem não corresponder."
+        ],
+        "it": [
+          "Alcuni volti si vedono solo con l’eseguibile modificato di PES 2018.",
+          "In Spider Patch V4 alcuni ID appartengono ad altri giocatori: quei volti potrebbero non corrispondere."
+        ],
+        "ar": [
+          "بعض الوجوه لا تظهر إلا مع ملف التشغيل المعدّل للعبة PES 2018.",
+          "في Spider Patch V4 تعود بعض المعرّفات القليلة إلى لاعبين آخرين، لذلك قد لا تتطابق وجوههم."
+        ]
+      },
+      "install": {
+        "es": [
+          "Descargá las cuatro partes y guardalas en la misma carpeta, sin cambiarles el nombre.",
+          "Extraé sólo la parte 1 con la contraseña: las demás se unen solas."
+        ],
+        "en": [
+          "Download all four parts and keep them in the same folder without renaming them.",
+          "Extract part 1 only, using the password: the others are joined automatically."
+        ],
+        "pt": [
+          "Baixe as quatro partes e guarde-as na mesma pasta, sem mudar os nomes.",
+          "Extraia só a parte 1 com a senha: as outras são unidas automaticamente."
+        ],
+        "it": [
+          "Scarica le quattro parti e tienile nella stessa cartella, senza rinominarle.",
+          "Estrai solo la parte 1 con la password: le altre vengono unite automaticamente."
+        ],
+        "ar": [
+          "نزّل الأجزاء الأربعة واحفظها في المجلد نفسه دون تغيير أسمائها.",
+          "استخرج الجزء الأول فقط باستخدام كلمة المرور، وستُضم بقية الأجزاء تلقائيًا."
+        ]
+      },
+      "password": "LAqP"
+    }
+  ],
+  "soundtracks": [
+    {
+      "id": "rock-nacional",
+      "slug": "rock-nacional",
+      "status": "published",
+      "family": "tematicos",
+      "title": "Rock Nacional",
+      "platform": "PC",
+      "format": "CPK",
+      "cover": "/assets/images/soundtracks/rock-nacional-argentino.webp",
+      "cover_width": 1672,
+      "cover_height": 941,
+      "comments_id": "",
+      "download": {
+        "url": "https://sharemods.com/dl90ccwqdwgq/Rock_Nacional_Spider_Patch.cpk.html",
+        "file": "Rock_Nacional_Spider_Patch.cpk"
+      },
+      "spotify": "https://open.spotify.com/playlist/40vhIk1Xz2dUlOIBayAIEm",
+      "theme": {
+        "es": "Rock argentino",
+        "en": "Argentine rock",
+        "pt": "Rock argentino",
+        "it": "Rock argentino",
+        "ar": "روك أرجنتيني"
+      },
+      "teaser": {
+        "es": "Soda Stereo, Charly García, Los Piojos y más.",
+        "en": "Soda Stereo, Charly García, Los Piojos and more.",
+        "pt": "Soda Stereo, Charly García, Los Piojos e mais.",
+        "it": "Soda Stereo, Charly García, Los Piojos e altri.",
+        "ar": "Soda Stereo وCharly García وLos Piojos وغيرهم."
+      },
+      "cover_alt": {
+        "es": "Portada de Rock Nacional para PES 2018",
+        "en": "Rock Nacional cover for PES 2018",
+        "pt": "Capa de Rock Nacional para PES 2018",
+        "it": "Copertina di Rock Nacional per PES 2018",
+        "ar": "غلاف Rock Nacional لـ PES 2018"
+      },
+      "install": {
+        "es": [
+          "Copiá Rock_Nacional_Spider_Patch.cpk a la carpeta download de PES 2018.",
+          "Agregalo al DpFileList.bin con DpFileList Generator.",
+          "Si ya tenés otro CPK de música, dale prioridad al soundtrack nuevo."
+        ],
+        "en": [
+          "Copy Rock_Nacional_Spider_Patch.cpk to the PES 2018 download folder.",
+          "Add it to DpFileList.bin with DpFileList Generator.",
+          "If you already have another music CPK, give the new soundtrack priority."
+        ],
+        "pt": [
+          "Copie Rock_Nacional_Spider_Patch.cpk para a pasta download do PES 2018.",
+          "Adicione-o ao DpFileList.bin com o DpFileList Generator.",
+          "Se você já tem outro CPK de música, dê prioridade à nova trilha sonora."
+        ],
+        "it": [
+          "Copia Rock_Nacional_Spider_Patch.cpk nella cartella download di PES 2018.",
+          "Aggiungilo al DpFileList.bin con DpFileList Generator.",
+          "Se hai già un altro CPK musicale, dai la priorità alla nuova colonna sonora."
+        ],
+        "ar": [
+          "انسخ Rock_Nacional_Spider_Patch.cpk إلى مجلد download الخاص بـ PES 2018.",
+          "أضفه إلى DpFileList.bin باستخدام DpFileList Generator.",
+          "إذا كان لديك ملف CPK آخر للموسيقى، فامنح الأولوية للموسيقى الجديدة."
+        ]
+      },
+      "tracks": [
+        [
+          "De música ligera",
+          "Soda Stereo"
+        ],
+        [
+          "Demoliendo hoteles",
+          "Charly García"
+        ],
+        [
+          "El farolito",
+          "Los Piojos"
+        ],
+        [
+          "Flaca",
+          "Andrés Calamaro"
+        ],
+        [
+          "Fuego",
+          "Intoxicados"
+        ],
+        [
+          "I Do",
+          "Boom Boom Kid"
+        ],
+        [
+          "Imágenes paganas",
+          "Virus"
+        ],
+        [
+          "Irresponsables",
+          "Babasónicos"
+        ],
+        [
+          "Tanto amor",
+          "Massacre"
+        ],
+        [
+          "La muralla verde",
+          "Los Enanitos Verdes"
+        ],
+        [
+          "La rubia tarada",
+          "Sumo"
+        ],
+        [
+          "Mariposa Tecknicolor",
+          "Fito Páez"
+        ],
+        [
+          "Matador",
+          "Los Fabulosos Cadillacs"
+        ],
+        [
+          "Me gustas mucho",
+          "Viejas Locas"
+        ],
+        [
+          "Mil horas",
+          "Los Abuelos de la Nada"
+        ],
+        [
+          "No me arrepiento de este amor",
+          "Attaque 77"
+        ],
+        [
+          "Nos siguen pegando abajo",
+          "Charly García"
+        ],
+        [
+          "Panic Show",
+          "La Renga"
+        ],
+        [
+          "Pasos al costado",
+          "Turf"
+        ],
+        [
+          "Persiana americana",
+          "Soda Stereo"
+        ],
+        [
+          "Qué ves",
+          "Divididos"
+        ],
+        [
+          "Rock del gato",
+          "Ratones Paranoicos"
+        ],
+        [
+          "Se viene",
+          "Bersuit Vergarabat"
+        ],
+        [
+          "Se Vos",
+          "Almafuerte"
+        ],
+        [
+          "Seguir viviendo sin tu amor",
+          "Luis Alberto Spinetta"
+        ],
+        [
+          "Silencio Roto",
+          "Saneadores"
+        ],
+        [
+          "Sucio y desprolijo",
+          "Pappo's Blues"
+        ],
+        [
+          "La bestia pop",
+          "Patricio Rey y sus Redonditos de Ricota"
+        ],
+        [
+          "Trenes, camiones y tractores",
+          "Árbol"
+        ],
+        [
+          "Una nueva noche fría",
+          "Callejeros"
+        ],
+        [
+          "Y lo que quiero es que pises sin el suelo",
+          "Catupecu Machu"
+        ],
+        [
+          "Ya no sos igual",
+          "2 Minutos"
+        ]
+      ]
+    },
+    {
+      "id": "spider-patch-v3",
+      "slug": "soundtrack-v3",
+      "status": "published",
+      "family": "spider-patch",
+      "title": "Soundtrack V3",
+      "origin": "Spider Patch V3",
+      "theme": {
+        "es": "Selección Spider Patch",
+        "en": "Spider Patch selection",
+        "pt": "Seleção Spider Patch",
+        "it": "Selezione Spider Patch",
+        "ar": "مختارات Spider Patch"
+      },
+      "platform": "PC",
+      "format": "CPK",
+      "cover": "/assets/images/soundtracks/soundtrack-v3.webp",
+      "cover_width": 1672,
+      "cover_height": 941,
+      "comments_id": "",
+      "download": {
+        "url": "https://sharemods.com/nxlpj8c7dxed/Soundtrack_V3.cpk.html",
+        "file": "Soundtrack_V3.cpk"
+      },
+      "spotify": "https://open.spotify.com/playlist/1LN8PZ4xxAfz5Juf29IPLS",
+      "teaser": {
+        "es": "Billie Eilish, Dua Lipa, Radiohead, Babasónicos y más.",
+        "en": "Billie Eilish, Dua Lipa, Radiohead, Babasónicos and more.",
+        "pt": "Billie Eilish, Dua Lipa, Radiohead, Babasónicos e mais.",
+        "it": "Billie Eilish, Dua Lipa, Radiohead, Babasónicos e altri.",
+        "ar": "Billie Eilish وDua Lipa وRadiohead وBabasónicos وغيرهم."
+      },
+      "cover_alt": {
+        "es": "Portada de Soundtrack V3 para PES 2018",
+        "en": "Soundtrack V3 cover for PES 2018",
+        "pt": "Capa de Soundtrack V3 para PES 2018",
+        "it": "Copertina di Soundtrack V3 per PES 2018",
+        "ar": "غلاف Soundtrack V3 لـ PES 2018"
+      },
+      "install": {
+        "es": [
+          "Copiá Soundtrack_V3.cpk a la carpeta download de PES 2018.",
+          "Agregalo al DpFileList.bin con DpFileList Generator.",
+          "Si ya tenés otro CPK de música, dale prioridad al soundtrack nuevo."
+        ],
+        "en": [
+          "Copy Soundtrack_V3.cpk to the PES 2018 download folder.",
+          "Add it to DpFileList.bin with DpFileList Generator.",
+          "If you already have another music CPK, give the new soundtrack priority."
+        ],
+        "pt": [
+          "Copie Soundtrack_V3.cpk para a pasta download do PES 2018.",
+          "Adicione-o ao DpFileList.bin com o DpFileList Generator.",
+          "Se você já tem outro CPK de música, dê prioridade à nova trilha sonora."
+        ],
+        "it": [
+          "Copia Soundtrack_V3.cpk nella cartella download di PES 2018.",
+          "Aggiungilo al DpFileList.bin con DpFileList Generator.",
+          "Se hai già un altro CPK musicale, dai la priorità alla nuova colonna sonora."
+        ],
+        "ar": [
+          "انسخ Soundtrack_V3.cpk إلى مجلد download الخاص بـ PES 2018.",
+          "أضفه إلى DpFileList.bin باستخدام DpFileList Generator.",
+          "إذا كان لديك ملف CPK آخر للموسيقى، فامنح الأولوية للموسيقى الجديدة."
+        ]
+      },
+      "tracks": [
+        [
+          "CHIHIRO",
+          "Billie Eilish"
+        ],
+        [
+          "Punto y Aparte",
+          "Tego Calderón"
+        ],
+        [
+          "LA PRIMERA",
+          "DILLOM"
+        ],
+        [
+          "End Of Beginning",
+          "Djo"
+        ],
+        [
+          "Love Again",
+          "Dua Lipa"
+        ],
+        [
+          "Un rodeooo",
+          "Rels B"
+        ],
+        [
+          "Habits (Stay High)",
+          "Tove Lo"
+        ],
+        [
+          "Nothing's Gonna Hurt You Baby",
+          "Cigarettes After Sex"
+        ],
+        [
+          "Tongue Tied",
+          "Grouplove"
+        ],
+        [
+          "Power",
+          "Kanye West"
+        ],
+        [
+          "this is what falling in love feels like",
+          "JVKE"
+        ],
+        [
+          "Creep",
+          "Radiohead"
+        ],
+        [
+          "Heathens",
+          "Twenty One Pilots"
+        ],
+        [
+          "About Damn Time",
+          "Lizzo"
+        ],
+        [
+          "Escapism.",
+          "Raye"
+        ],
+        [
+          "Y qué",
+          "Babasónicos"
+        ],
+        [
+          "Triple Lavada",
+          "Esau Ortiz"
+        ],
+        [
+          "Poker Face",
+          "Lady Gaga"
+        ],
+        [
+          "Die With A Smile",
+          "Lady Gaga, Bruno Mars"
+        ],
+        [
+          "No New Friends",
+          "LSD"
+        ],
+        [
+          "Tiroteo",
+          "Marc Seguí, Pol Granch"
+        ],
+        [
+          "La La La",
+          "Shakira"
+        ],
+        [
+          "Pasos Al Costado",
+          "Milo J & Turf"
+        ],
+        [
+          "FE!N",
+          "Travis Scott"
+        ],
+        [
+          "DANCE CRIP",
+          "Trueno"
+        ],
+        [
+          "Vidrado Em Você",
+          "Dj Guuga, Mc Livinho"
+        ],
+        [
+          "Feel It",
+          "d4vd"
+        ],
+        [
+          "Pepas",
+          "Farruko"
+        ],
+        [
+          "Mi Gente",
+          "J. Balvin, Willy William"
+        ],
+        [
+          "Again (feat.XXXTENTACION)",
+          "Noah Cyrus"
+        ],
+        [
+          "Todo de Ti",
+          "Rauw Alejandro"
+        ],
+        [
+          "Can I Call You Tonight",
+          "Dayglow"
+        ]
+      ]
+    },
+    {
+      "id": "fifa-21",
+      "slug": "fifa-21",
+      "status": "published",
+      "family": "clasicos",
+      "title": "FIFA 21",
+      "origin": "FIFA 21",
+      "theme": {
+        "es": "Clásicos de videojuegos",
+        "en": "Video game classics",
+        "pt": "Clássicos de videogames",
+        "it": "Classici dei videogiochi",
+        "ar": "كلاسيكيات ألعاب الفيديو"
+      },
+      "platform": "PC",
+      "format": "CPK",
+      "cover": "/assets/images/soundtracks/FIFA-21.webp",
+      "cover_width": 1672,
+      "cover_height": 941,
+      "comments_id": "",
+      "download": {
+        "url": "https://sharemods.com/90coibl0mwwt/FIFA_21_Soundtrack.cpk.html",
+        "file": "FIFA_21_Soundtrack.cpk"
+      },
+      "spotify": "https://open.spotify.com/playlist/098JCBRrQsT12ZoqF7nTvR",
+      "teaser": {
+        "es": "Glass Animals, Tame Impala, Dua Lipa, Royal Blood y más.",
+        "en": "Glass Animals, Tame Impala, Dua Lipa, Royal Blood and more.",
+        "pt": "Glass Animals, Tame Impala, Dua Lipa, Royal Blood e mais.",
+        "it": "Glass Animals, Tame Impala, Dua Lipa, Royal Blood e altri.",
+        "ar": "Glass Animals وTame Impala وDua Lipa وRoyal Blood وغيرهم."
+      },
+      "cover_alt": {
+        "es": "Portada de FIFA 21 para PES 2018",
+        "en": "FIFA 21 cover for PES 2018",
+        "pt": "Capa de FIFA 21 para PES 2018",
+        "it": "Copertina di FIFA 21 per PES 2018",
+        "ar": "غلاف FIFA 21 لـ PES 2018"
+      },
+      "install": {
+        "es": [
+          "Copiá FIFA_21_Soundtrack.cpk a la carpeta download de PES 2018.",
+          "Agregalo al DpFileList.bin con DpFileList Generator.",
+          "Si ya tenés otro CPK de música, dale prioridad al soundtrack nuevo."
+        ],
+        "en": [
+          "Copy FIFA_21_Soundtrack.cpk to the PES 2018 download folder.",
+          "Add it to DpFileList.bin with DpFileList Generator.",
+          "If you already have another music CPK, give the new soundtrack priority."
+        ],
+        "pt": [
+          "Copie FIFA_21_Soundtrack.cpk para a pasta download do PES 2018.",
+          "Adicione-o ao DpFileList.bin com o DpFileList Generator.",
+          "Se você já tem outro CPK de música, dê prioridade à nova trilha sonora."
+        ],
+        "it": [
+          "Copia FIFA_21_Soundtrack.cpk nella cartella download di PES 2018.",
+          "Aggiungilo al DpFileList.bin con DpFileList Generator.",
+          "Se hai già un altro CPK musicale, dai la priorità alla nuova colonna sonora."
+        ],
+        "ar": [
+          "انسخ FIFA_21_Soundtrack.cpk إلى مجلد download الخاص بـ PES 2018.",
+          "أضفه إلى DpFileList.bin باستخدام DpFileList Generator.",
+          "إذا كان لديك ملف CPK آخر للموسيقى، فامنح الأولوية للموسيقى الجديدة."
+        ]
+      },
+      "tracks": [
+        [
+          "01:32 AM / WALK ALONE",
+          "Everything Is Recorded"
+        ],
+        [
+          "Aloha",
+          "Carles Sadness & Bomba Estéreo"
+        ],
+        [
+          "Apple Juice",
+          "Oscar Lang"
+        ],
+        [
+          "Beginning",
+          "LA Priest"
+        ],
+        [
+          "Big Love",
+          "Louis The Child, EARTHGANG & MNDR"
+        ],
+        [
+          "BUYA",
+          "Domino Saints"
+        ],
+        [
+          "Does It Make You Feel Good?",
+          "Joesef"
+        ],
+        [
+          "Don't Let the Light In",
+          "Low Island"
+        ],
+        [
+          "Don't Turn Around",
+          "Biig Piig"
+        ],
+        [
+          "Good Energy",
+          "Mike Sabath"
+        ],
+        [
+          "Good Love 2.0",
+          "Priya Ragu"
+        ],
+        [
+          "Heat Waves",
+          "Glass Animals"
+        ],
+        [
+          "Is It True",
+          "Tame Impala"
+        ],
+        [
+          "Like This",
+          "Park Hye Jin"
+        ],
+        [
+          "Love Is Religion (The Blessed Madonna Remix)",
+          "Dua Lipa"
+        ],
+        [
+          "Manos Arriba",
+          "La Vida Bohème"
+        ],
+        [
+          "Me Gusta",
+          "Anitta, Cardi B & Myke Towers"
+        ],
+        [
+          "MIGHT DELETE LATER",
+          "LARRY PINK THE HUMAN"
+        ],
+        [
+          "Morrow",
+          "070 Shake"
+        ],
+        [
+          "no14",
+          "tha Supreme ft. Dani Faiv"
+        ],
+        [
+          "Scatter",
+          "Fireboy DML"
+        ],
+        [
+          "SHADE",
+          "Zaia"
+        ],
+        [
+          "Stop This Flame",
+          "Celeste"
+        ],
+        [
+          "That's All It Is",
+          "The Snuts"
+        ],
+        [
+          "Ticket to Ride",
+          "KAWALA"
+        ],
+        [
+          "Trouble's Coming",
+          "Royal Blood"
+        ],
+        [
+          "Unity",
+          "Buju Banton"
+        ],
+        [
+          "Vipers",
+          "Dylan Fraser"
+        ],
+        [
+          "Water",
+          "Naïka"
+        ],
+        [
+          "Who Asked You",
+          "Nia Wyn"
+        ],
+        [
+          "Window",
+          "Still Woozy"
+        ],
+        [
+          "Wish I Was Younger",
+          "Alfie Templeman"
+        ]
+      ]
+    },
+    {
+      "id": "pes-2013",
+      "slug": "pes-2013",
+      "status": "published",
+      "family": "clasicos",
+      "title": "PES 2013",
+      "origin": "PES 2013",
+      "theme": {
+        "es": "Clásicos de videojuegos",
+        "en": "Video game classics",
+        "pt": "Clássicos de videogames",
+        "it": "Classici dei videogiochi",
+        "ar": "كلاسيكيات ألعاب الفيديو"
+      },
+      "platform": "PC",
+      "format": "CPK",
+      "cover": "/assets/images/soundtracks/PES-2013.webp",
+      "cover_width": 1672,
+      "cover_height": 941,
+      "comments_id": "",
+      "download": {
+        "url": "https://sharemods.com/r14mir1127pf/PES2013_Soundtrack.cpk.html",
+        "file": "PES2013_Soundtrack.cpk"
+      },
+      "spotify": "https://open.spotify.com/playlist/2Qg22VyU1Hpj99M84TETis",
+      "teaser": {
+        "es": "Imagine Dragons, Michel Teló, Oberhofer y más.",
+        "en": "Imagine Dragons, Michel Teló, Oberhofer and more.",
+        "pt": "Imagine Dragons, Michel Teló, Oberhofer e mais.",
+        "it": "Imagine Dragons, Michel Teló, Oberhofer e altri.",
+        "ar": "Imagine Dragons وMichel Teló وOberhofer وغيرهم."
+      },
+      "cover_alt": {
+        "es": "Portada de PES 2013 para PES 2018",
+        "en": "PES 2013 cover for PES 2018",
+        "pt": "Capa de PES 2013 para PES 2018",
+        "it": "Copertina di PES 2013 per PES 2018",
+        "ar": "غلاف PES 2013 لـ PES 2018"
+      },
+      "install": {
+        "es": [
+          "Copiá PES2013_Soundtrack.cpk a la carpeta download de PES 2018.",
+          "Agregalo al DpFileList.bin con DpFileList Generator.",
+          "Si ya tenés otro CPK de música, dale prioridad al soundtrack nuevo."
+        ],
+        "en": [
+          "Copy PES2013_Soundtrack.cpk to the PES 2018 download folder.",
+          "Add it to DpFileList.bin with DpFileList Generator.",
+          "If you already have another music CPK, give the new soundtrack priority."
+        ],
+        "pt": [
+          "Copie PES2013_Soundtrack.cpk para a pasta download do PES 2018.",
+          "Adicione-o ao DpFileList.bin com o DpFileList Generator.",
+          "Se você já tem outro CPK de música, dê prioridade à nova trilha sonora."
+        ],
+        "it": [
+          "Copia PES2013_Soundtrack.cpk nella cartella download di PES 2018.",
+          "Aggiungilo al DpFileList.bin con DpFileList Generator.",
+          "Se hai già un altro CPK musicale, dai la priorità alla nuova colonna sonora."
+        ],
+        "ar": [
+          "انسخ PES2013_Soundtrack.cpk إلى مجلد download الخاص بـ PES 2018.",
+          "أضفه إلى DpFileList.bin باستخدام DpFileList Generator.",
+          "إذا كان لديك ملف CPK آخر للموسيقى، فامنح الأولوية للموسيقى الجديدة."
+        ]
+      },
+      "tracks": [
+        [
+          "Gold",
+          "Oberhofer"
+        ],
+        [
+          "On Top of the World",
+          "Imagine Dragons"
+        ],
+        [
+          "Ai Se Eu Te Pego",
+          "Michel Teló"
+        ],
+        [
+          "Plomo Plomo (Suéname el Timbal)",
+          "El Negro 5 Estrellas"
+        ],
+        [
+          "Dreamers",
+          "Savoir Adore"
+        ],
+        [
+          "See Spaces",
+          "T E E T H"
+        ],
+        [
+          "They Call Me (Radio Mix)",
+          "Rednek"
+        ],
+        [
+          "Tu Pai",
+          "Vakeró"
+        ]
+      ],
+      "silent_tracks": 4
+    }
+  ]
+}

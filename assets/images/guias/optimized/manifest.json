@@ -1,14 +1,14 @@
 {
-  "assets/images/guias/configurar-kits.png": {
+  "assets/images/guias/configurar-kits.webp": {
     "original": [
-      1448,
-      1086
+      960,
+      720
     ],
     "width": 960,
     "height": 720,
     "src": "/assets/images/guias/optimized/configurar-kits.webp"
   },
-  "assets/images/guias/configurar-kits/comparacion-dorsales-mismo-club.png": {
+  "assets/images/guias/configurar-kits/comparacion-dorsales-mismo-club.webp": {
     "original": [
       987,
       738
@@ -17,7 +17,7 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/comparacion-dorsales-mismo-club.webp"
   },
-  "assets/images/guias/configurar-kits/comparacion-kits-configurado-y-no-conigurado.png": {
+  "assets/images/guias/configurar-kits/comparacion-kits-configurado-y-no-conigurado.webp": {
     "original": [
       987,
       738
@@ -26,7 +26,7 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/comparacion-kits-configurado-y-no-conigurado.webp"
   },
-  "assets/images/guias/configurar-kits/comparacion-numeros.png": {
+  "assets/images/guias/configurar-kits/comparacion-numeros.webp": {
     "original": [
       987,
       738
@@ -35,7 +35,7 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/comparacion-numeros.webp"
   },
-  "assets/images/guias/configurar-kits/cuentagotas-paint.png": {
+  "assets/images/guias/configurar-kits/cuentagotas-paint.webp": {
     "original": [
       987,
       738
@@ -44,7 +44,16 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/cuentagotas-paint.webp"
   },
-  "assets/images/guias/configurar-kits/muestra-colores-en-kit.png": {
+  "assets/images/guias/configurar-kits/kit-color-studio-en-uso.webp": {
+    "original": [
+      1919,
+      1079
+    ],
+    "width": 960,
+    "height": 540,
+    "src": "/assets/images/guias/optimized/kit-color-studio-en-uso.webp"
+  },
+  "assets/images/guias/configurar-kits/muestra-colores-en-kit.webp": {
     "original": [
       987,
       738
@@ -53,7 +62,7 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/muestra-colores-en-kit.webp"
   },
-  "assets/images/guias/configurar-kits/muestra-cuello-correcto.png": {
+  "assets/images/guias/configurar-kits/muestra-cuello-correcto.webp": {
     "original": [
       987,
       738
@@ -62,7 +71,7 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/muestra-cuello-correcto.webp"
   },
-  "assets/images/guias/configurar-kits/muestra-importar-kits.png": {
+  "assets/images/guias/configurar-kits/muestra-importar-kits.webp": {
     "original": [
       987,
       738
@@ -71,7 +80,7 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/muestra-importar-kits.webp"
   },
-  "assets/images/guias/configurar-kits/muestra-kit-antes-de-ser-pegado.png": {
+  "assets/images/guias/configurar-kits/muestra-kit-antes-de-ser-pegado.webp": {
     "original": [
       987,
       738
@@ -80,7 +89,7 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/muestra-kit-antes-de-ser-pegado.webp"
   },
-  "assets/images/guias/configurar-kits/muestra-kit-final.png": {
+  "assets/images/guias/configurar-kits/muestra-kit-final.webp": {
     "original": [
       987,
       738
@@ -89,7 +98,7 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/muestra-kit-final.webp"
   },
-  "assets/images/guias/configurar-kits/muestra-tipo-71.png": {
+  "assets/images/guias/configurar-kits/muestra-tipo-71.webp": {
     "original": [
       987,
       738
@@ -98,43 +107,115 @@
     "height": 718,
     "src": "/assets/images/guias/optimized/muestra-tipo-71.webp"
   },
-  "assets/images/guias/consejos-caras.png": {
+  "assets/images/guias/consejos-caras.webp": {
     "original": [
-      1536,
-      1024
+      960,
+      720
     ],
     "width": 960,
-    "height": 640,
+    "height": 720,
     "src": "/assets/images/guias/optimized/consejos-caras.webp"
   },
-  "assets/images/guias/consejos-caras/color-piel.webp": {
+  "assets/images/guias/cpk-vs-sider.webp": {
     "original": [
-      660,
-      360
-    ],
-    "width": 660,
-    "height": 360,
-    "src": "/assets/images/guias/optimized/color-piel.webp"
-  },
-  "assets/images/guias/consejos-caras/imagen-referencia.webp": {
-    "original": [
-      220,
-      120
-    ],
-    "width": 220,
-    "height": 120,
-    "src": "/assets/images/guias/optimized/imagen-referencia.webp"
-  },
-  "assets/images/guias/cpk-vs-sider.png": {
-    "original": [
-      1536,
-      1024
+      960,
+      720
     ],
     "width": 960,
-    "height": 640,
+    "height": 720,
     "src": "/assets/images/guias/optimized/cpk-vs-sider.webp"
   },
-  "assets/images/guias/instalar-of.png": {
+  "assets/images/guias/instalar-minifaces/insertar-cpk-de-minifaces.webp": {
+    "original": [
+      1919,
+      1079
+    ],
+    "width": 960,
+    "height": 540,
+    "src": "/assets/images/guias/optimized/insertar-cpk-de-minifaces.webp"
+  },
+  "assets/images/guias/instalar-minifaces/portada-guia-hacer-minifaces.webp": {
+    "original": [
+      960,
+      720
+    ],
+    "width": 960,
+    "height": 720,
+    "src": "/assets/images/guias/optimized/portada-guia-hacer-minifaces.webp"
+  },
+  "assets/images/guias/instalar-minifaces/vista-minifaces-studio-edit-con-equipo.webp": {
+    "original": [
+      1919,
+      1079
+    ],
+    "width": 960,
+    "height": 540,
+    "src": "/assets/images/guias/optimized/vista-minifaces-studio-edit-con-equipo.webp"
+  },
+  "assets/images/guias/instalar-minifaces/vista-minifaces-studio-en-equipo.webp": {
+    "original": [
+      1919,
+      1079
+    ],
+    "width": 960,
+    "height": 540,
+    "src": "/assets/images/guias/optimized/vista-minifaces-studio-en-equipo.webp"
+  },
+  "assets/images/guias/instalar-minifaces/vista-minifaces-studio-equipo-a-la-mitad.webp": {
+    "original": [
+      1919,
+      1079
+    ],
+    "width": 960,
+    "height": 540,
+    "src": "/assets/images/guias/optimized/vista-minifaces-studio-equipo-a-la-mitad.webp"
+  },
+  "assets/images/guias/instalar-minifaces/vista-minifaces-studio-exportar-cpk.webp": {
+    "original": [
+      1919,
+      1079
+    ],
+    "width": 960,
+    "height": 540,
+    "src": "/assets/images/guias/optimized/vista-minifaces-studio-exportar-cpk.webp"
+  },
+  "assets/images/guias/instalar-minifaces/vista-minifaces-studio-jugador-recien-pegado.webp": {
+    "original": [
+      1919,
+      1079
+    ],
+    "width": 960,
+    "height": 540,
+    "src": "/assets/images/guias/optimized/vista-minifaces-studio-jugador-recien-pegado.webp"
+  },
+  "assets/images/guias/instalar-minifaces/vista-minifaces-studio-jugador-recortado-y-encuadrado.webp": {
+    "original": [
+      1920,
+      1071
+    ],
+    "width": 960,
+    "height": 536,
+    "src": "/assets/images/guias/optimized/vista-minifaces-studio-jugador-recortado-y-encuadrado.webp"
+  },
+  "assets/images/guias/instalar-minifaces/vista-minifaces-studio-proyectos.webp": {
+    "original": [
+      1919,
+      1079
+    ],
+    "width": 960,
+    "height": 540,
+    "src": "/assets/images/guias/optimized/vista-minifaces-studio-proyectos.webp"
+  },
+  "assets/images/guias/instalar-minifaces/vista-minifaces-studio.webp": {
+    "original": [
+      1919,
+      1078
+    ],
+    "width": 960,
+    "height": 539,
+    "src": "/assets/images/guias/optimized/vista-minifaces-studio.webp"
+  },
+  "assets/images/guias/instalar-of.webp": {
     "original": [
       1536,
       1024
@@ -143,19 +224,19 @@
     "height": 640,
     "src": "/assets/images/guias/optimized/instalar-of.webp"
   },
-  "assets/images/guias/parches-vs-option-files.png": {
+  "assets/images/guias/parches-vs-option-files.webp": {
     "original": [
-      1536,
-      1024
+      960,
+      720
     ],
     "width": 960,
-    "height": 640,
+    "height": 720,
     "src": "/assets/images/guias/optimized/parches-vs-option-files.webp"
   },
-  "assets/images/guias/sistema-medias.png": {
+  "assets/images/guias/sistema-medias.webp": {
     "original": [
-      1448,
-      1086
+      960,
+      720
     ],
     "width": 960,
     "height": 720,

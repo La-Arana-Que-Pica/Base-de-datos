@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import html
 import json
+import os
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -54,10 +55,6 @@ def position_label(value: object) -> str:
         if 0 <= index < len(PES_POSITIONS):
             raw = PES_POSITIONS[index]
     return POSITION_LABELS.get(raw, raw or "-")
-
-
-def format_count(value: int) -> str:
-    return f"{value:,}".replace(",", ".")
 
 
 def read_csv(path: Path, issues, *, optional: bool = False) -> list[dict[str, str]]:
@@ -172,7 +169,7 @@ class Manager:
 
     @property
     def url(self) -> str:
-        return f"/database/DTs/{quote(self.directory, safe='')}/"
+        return f"/managers/{quote(self.directory.replace(' ', '-'), safe='')}/"
 
 
 @dataclass
@@ -324,7 +321,7 @@ def render_face_editor(face: dict[str, str], only_section: int | None = None) ->
                 if image_key and raw and raw != "0":
                     value_html = (
                         '<span class="dts-editor-value dts-editor-value-image">'
-                        f'<img src="img/appearance/{esc(image_key)}/{quote(raw, safe="")}.webp" alt="{esc(image_key)}" loading="lazy" '
+                        f'<img src="img/appearance/{esc(image_key)}/{quote(raw, safe="")}.webp" alt="{esc(label)}" loading="lazy" '
                         "onerror=\"this.onerror=null;this.src='img/appearance/placeholder.webp'\">"
                         f"<strong>{esc(value)}</strong></span>"
                     )
@@ -354,7 +351,7 @@ def manager_crest(team: str) -> str:
     # todas las fichas, listados y etapas de carrera.
     if normalize(label).startswith("sin equipo"):
         label = "Sin equipo"
-    return f"/database/DTs/escudos/{quote(label, safe='')}.png"
+    return f"/database/DTs/escudos/{quote(label, safe='')}.webp"
 
 
 def manager_team_crest(manager: Manager) -> str:
@@ -372,14 +369,14 @@ def manager_url(manager: Manager) -> str:
 def manager_image(manager: Manager, kind: str = "portrait") -> str:
     cfg = manager.config
     if kind == "ingame":
-        image = cfg.get("ingame_img") or "ingame.png"
+        image = cfg.get("ingame_img") or "ingame.webp"
     else:
         image = (
             cfg.get("foto_override")
             or cfg.get("real_img")
             or manager.external.get("cached_image")
             or cfg.get("ingame_img")
-            or "ingame.png"
+            or "ingame.webp"
         )
     return manager_url(manager) + quote(str(image), safe="")
 
@@ -517,7 +514,7 @@ def render_manager_related(manager: Manager, reason: str, country_names: dict[st
       <div class="dts-related-body"><span class="dts-related-reason">{esc(reason)}</span><a class="dts-related-title" href="{esc(url)}">{esc(name)}</a>
         <div class="dts-related-team"><img src="{esc(manager_team_crest(manager))}" alt="" aria-hidden="true" onerror="this.remove()"><span>{esc(team)}</span></div>
         <div class="dts-related-origin">{manager_origin(manager, country_names)}</div>
-        <span class="dts-related-count">{len(manager.tactics)} tactica(s)</span>
+        <span class="dts-related-count">{len(manager.tactics)} {"táctica" if len(manager.tactics) == 1 else "tácticas"}</span>
         <a class="dts-related-button" href="{esc(url)}" data-i18n="dts.viewCoach">Ver DT</a></div>
     </article>'''
 
@@ -534,7 +531,7 @@ def render_manager_tactic_card(tactic: dict[str, str]) -> str:
       <img src="{esc(badge)}" alt="{esc(team)}" loading="lazy" onerror="this.onerror=null;this.src='img/teams/default.webp'">
       <div><span>{esc(tactic.get('temporada') or '-')}</span><h3>{esc(team)}</h3><strong>{esc(tactic_formation(tactic) or '-')}</strong>
       <div class="dts-tactic-tags">{"".join(f'<small>{esc(tag)}</small>' for tag in tags[:3])}</div></div>
-      <a href="{esc(tactic_url(tactic))}" data-i18n="dts.viewTactic">Ver tactica</a>
+      <a href="{esc(tactic_url(tactic))}" data-i18n="dts.viewTactic">Ver táctica</a>
     </article>'''
 
 
@@ -578,24 +575,24 @@ def render_manager_main(
     birth_label = f'{esc(birth_date)}{f" · {age} años" if age is not None else ""}' if birth_date else "-"
     external_club = str(manager.external.get("current_club") or "")
     return f'''<main id="dts-page" class="dts-shell dts-detail-shell" data-laqp-manager-id="{esc(cfg.get('id') or manager.directory)}">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><a href="database.html">Base de datos</a><a href="database/DTs/">Directores Técnicos</a><span>{esc(name)}</span></nav>
+    <a class="laqp-back"></a>
     <section class="dts-manager-hero">
       <figure class="dts-manager-photo"><img src="{esc(manager_image(manager))}" alt="{esc(name)}" onerror="this.onerror=null;this.src='img/logo.webp'"></figure>
-      <div class="dts-manager-copy"><span class="dts-kicker" data-i18n="dts.coach">Director Tecnico</span><h1>{esc(name)}</h1>
+      <div class="dts-manager-copy"><span class="dts-kicker" data-i18n="dts.coach">Director Técnico</span><h1>{esc(name)}</h1>
         <div class="dts-manager-teamline"><img src="{esc(_manager_team_entry(team, team_catalog).get('crest') or manager_crest(team))}" alt="{esc(team)}" onerror="this.remove()"><strong>{team_label}</strong><span>{esc(cfg.get('anio') or '-')}</span></div>
         <div class="dts-manager-identity"><span><img class="dts-flag" src="img/flags/{esc(country)}.webp" alt="" aria-hidden="true" onerror="this.src='img/flags/default.webp'">{esc(nationality)}</span>{f'<span>{age} <span data-i18n="dts.years">años</span></span>' if age is not None else ''}<span>{len(manager.tactics)} <span data-i18n="dts.tacticsCount">tácticas</span></span></div>
-        <div class="dts-manager-actions"><a href="#tacticas" data-dts-open="tacticas" data-i18n="dts.viewTactics">Ver tacticas</a><a href="#cara" data-dts-open="cara" data-i18n="dts.face">Cara PES</a><a href="#peinado" data-dts-open="peinado" data-i18n="dts.hair">Peinado</a>{f'<a href="{esc(transfer_url)}" target="_blank" rel="noopener noreferrer">Transfermarkt <span aria-hidden="true">↗</span></a>' if transfer_url else ''}</div>
+        <div class="dts-manager-actions"><a href="#tacticas" data-dts-open="tacticas" data-i18n="dts.viewTactics">Ver tácticas</a><a href="#cara" data-dts-open="cara" data-i18n="dts.face">Cara PES</a><a href="#peinado" data-dts-open="peinado" data-i18n="dts.hair">Peinado</a>{f'<a href="{esc(transfer_url)}" target="_blank" rel="noopener noreferrer">Transfermarkt <span aria-hidden="true">↗</span></a>' if transfer_url else ''}</div>
       </div>
     </section>
-    <nav class="dts-profile-nav" aria-label="Secciones del DT" data-dts-tabs><a href="#resumen" data-dts-tab="resumen" aria-selected="true" data-i18n="dts.summary">Resumen</a><a href="#tacticas" data-dts-tab="tacticas" data-i18n="dts.tactics">Tacticas</a><a href="#cara" data-dts-tab="cara" data-i18n="dts.face">Cara</a><a href="#peinado" data-dts-tab="peinado" data-i18n="dts.hair">Peinado</a><a href="#carrera" data-dts-tab="carrera" data-i18n="dts.career">Carrera</a></nav>
+    <nav class="dts-profile-nav" aria-label="Secciones del DT" data-dts-tabs><a href="#resumen" data-dts-tab="resumen" aria-selected="true" data-i18n="dts.summary">Resumen</a><a href="#tacticas" data-dts-tab="tacticas" data-i18n="dts.tactics">Tácticas</a><a href="#cara" data-dts-tab="cara" data-i18n="dts.face">Cara</a><a href="#peinado" data-dts-tab="peinado" data-i18n="dts.hair">Peinado</a><a href="#carrera" data-dts-tab="carrera" data-i18n="dts.career">Carrera</a></nav>
     <div class="dts-profile-panels">
       <section id="resumen" class="dts-profile-panel" data-dts-panel="resumen"><div class="dts-summary-grid">
         <article class="dts-summary-lead"><span class="dts-section-kicker" data-i18n="dts.context">Contexto LAQP</span><h2>{esc(team)} · {esc(cfg.get('anio') or '-')}</h2><p>{esc(cfg.get('descripcion') or f'{name}, director tecnico para PES 2018.')}</p></article>
-        <dl class="dts-summary-facts"><div><dt data-i18n="common.nationality">Nacionalidad</dt><dd>{esc(nationality)}</dd></div><div><dt data-i18n="dts.birth">Nacimiento</dt><dd>{birth_label}</dd></div><div><dt data-i18n="dts.realStatus">Situacion actual</dt><dd>{esc(external_club or ('Sin equipo' if manager.external.get('status') == 'without_club' else '-'))}</dd></div><div><dt data-i18n="dts.preferredFormation">Formacion habitual</dt><dd>{esc(manager.external.get('preferred_formation') or '-')}</dd></div><div><dt data-i18n="dts.faceAvailable">Cara PES</dt><dd data-i18n="{'dts.available' if has_face else 'dts.noData'}">{'Disponible' if has_face else 'Sin datos'}</dd></div><div><dt data-i18n="dts.hairAvailable">Peinado</dt><dd data-i18n="{'dts.available' if has_hair else 'dts.noData'}">{'Disponible' if has_hair else 'Sin datos'}</dd></div></dl>
+        <dl class="dts-summary-facts"><div><dt data-i18n="common.nationality">Nacionalidad</dt><dd>{esc(nationality)}</dd></div><div><dt data-i18n="dts.birth">Nacimiento</dt><dd>{birth_label}</dd></div><div><dt data-i18n="dts.realStatus">Situación actual</dt><dd>{esc(external_club or ('Sin equipo' if manager.external.get('status') == 'without_club' else '-'))}</dd></div><div><dt data-i18n="dts.preferredFormation">Formación habitual</dt><dd>{esc(manager.external.get('preferred_formation') or '-')}</dd></div><div><dt data-i18n="dts.faceAvailable">Cara PES</dt><dd data-i18n="{'dts.available' if has_face else 'dts.noData'}">{'Disponible' if has_face else 'Sin datos'}</dd></div><div><dt data-i18n="dts.hairAvailable">Peinado</dt><dd data-i18n="{'dts.available' if has_hair else 'dts.noData'}">{'Disponible' if has_hair else 'Sin datos'}</dd></div></dl>
         <article class="dts-summary-recent"><h2 data-i18n="dts.recentCareer">Trayectoria reciente</h2><ol>{recent_html or '<li>Sin datos</li>'}</ol><a href="#carrera" data-dts-open="carrera" data-i18n="dts.fullCareer">Ver carrera completa</a></article>
         <article class="dts-manager-honors"><h2 data-i18n="dts.honors">Palmares</h2><ul>{honors_html or '<li><span>Sin datos</span></li>'}</ul></article>
       </div>{f'<section class="dts-related"><header><h2 data-i18n="dts.related">DTs relacionados</h2></header><div class="dts-related-grid">{related_html}</div></section>' if related_html else ''}</section>
-      <section id="tacticas" class="dts-profile-panel" data-dts-panel="tacticas"><header class="dts-panel-head"><span>{len(manager.tactics)}</span><div><h2 data-i18n="dts.tactics">Tacticas</h2><p data-i18n="dts.tacticsIntro">Contextos historicos y actuales creados por LAQP.</p></div></header><div class="dts-tactics-grid">{tactics_html or '<p class="dts-empty-panel">No hay tacticas asociadas a este DT.</p>'}</div></section>
+      <section id="tacticas" class="dts-profile-panel" data-dts-panel="tacticas"><header class="dts-panel-head"><span>{len(manager.tactics)}</span><div><h2 data-i18n="dts.tactics">Tácticas</h2><p data-i18n="dts.tacticsIntro">Contextos históricos y actuales creados por LAQP.</p></div></header><div class="dts-tactics-grid">{tactics_html or '<p class="dts-empty-panel">No hay tácticas asociadas a este DT.</p>'}</div></section>
       <section id="cara" class="dts-profile-panel" data-dts-panel="cara"><header class="dts-panel-head"><div><h2 data-i18n="dts.facePes">Cara PES 2018</h2><p data-i18n="dts.faceIntro">Preview y valores agrupados para copiar al editor.</p></div></header>{f'<div class="dts-editor-layout"><figure><img src="{esc(manager_image(manager, "ingame"))}" alt="{esc(name)} en PES 2018"></figure>{render_face_editor(manager.face, 0)}</div>' if has_face else '<p class="dts-empty-panel">Este DT no tiene valores de cara cargados.</p>'}</section>
       <section id="peinado" class="dts-profile-panel" data-dts-panel="peinado"><header class="dts-panel-head"><div><h2 data-i18n="dts.hairPes">Peinado PES 2018</h2><p data-i18n="dts.hairIntro">Solo los valores correspondientes al pelo y accesorios.</p></div></header>{render_face_editor(manager.face, 1) if has_hair else '<p class="dts-empty-panel">Este DT no tiene valores de peinado cargados.</p>'}</section>
       <section id="carrera" class="dts-profile-panel" data-dts-panel="carrera"><header class="dts-panel-head"><span>{len(career)}</span><div><h2 data-i18n="dts.career">Carrera</h2><p data-i18n="dts.careerIntro">Etapas como entrenador y otros cargos registrados.</p></div></header><ol class="dts-career-list">{career_html}</ol></section>
@@ -613,10 +610,10 @@ def render_manager_card(manager: Manager, country_names: dict[str, str], card_ty
     career = " ".join(club for _years, club, _role in parse_career(cfg.get("trayectoria", "")))
     origin = manager_origin(manager, country_names)
     if card_type == "popular":
-        return f'''<article class="dts-popular-card"><a class="dts-popular-media" href="{esc(url)}" aria-label="Ver cara de {esc(name)}"><img src="{esc(url + (cfg.get('real_img') or 'real.png'))}" alt="{esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='img/logo.webp'"></a><div class="dts-popular-summary"><h2>{esc(name)}</h2><span class="dts-popular-team"><img src="{esc(crest)}" alt="" aria-hidden="true" onerror="this.remove()">{esc(team)}</span><strong>{esc(cfg.get('anio') or '-')}</strong><div class="dts-popular-meta">{origin}</div><a class="history-primary-button" href="{esc(url)}">Ver cara</a></div></article>'''
+        return f'''<article class="dts-popular-card"><a class="dts-popular-media" href="{esc(url)}" aria-label="Ver cara de {esc(name)}"><img src="{esc(url + (cfg.get('real_img') or 'real.webp'))}" alt="{esc(name)}" loading="lazy" onerror="this.onerror=null;this.src='img/logo.webp'"></a><div class="dts-popular-summary"><h2>{esc(name)}</h2><span class="dts-popular-team"><img src="{esc(crest)}" alt="" aria-hidden="true" onerror="this.remove()">{esc(team)}</span><strong>{esc(cfg.get('anio') or '-')}</strong><div class="dts-popular-meta">{origin}</div><a class="history-primary-button" href="{esc(url)}">Ver cara</a></div></article>'''
     search = normalize(" ".join((name, team, cfg.get("nacionalidad", ""), cfg.get("continente", ""), cfg.get("anio", ""), career)))
     return f'''<article class="dts-card" data-search="{esc(search)}" data-career="{esc(normalize(career))}" data-equipo="{esc(team)}" data-nacionalidad="{esc(cfg.get('nacionalidad') or '-')}" data-continente="{esc(cfg.get('continente') or '-')}" data-anio="{esc(cfg.get('anio') or '-')}" data-nombre="{esc(name)}" data-recent="{int(manager.modified * 1000)}" data-popularity="{esc(cfg.get('visitas') or '0')}">
-      <a class="dts-card-media" href="{esc(url)}" aria-label="Ver cara de {esc(name)}"><img class="dts-card-portrait" src="{esc(url + (cfg.get('real_img') or 'real.png'))}" alt="{esc(name)} - cara PES 2018" loading="lazy" onerror="this.onerror=null;this.src='img/logo.webp'"><img class="dts-team-crest" src="{esc(crest)}" alt="{esc(team)}" loading="lazy" onerror="this.remove()"></a>
+      <a class="dts-card-media" href="{esc(url)}" aria-label="Ver cara de {esc(name)}"><img class="dts-card-portrait" src="{esc(url + (cfg.get('real_img') or 'real.webp'))}" alt="{esc(name)} - cara PES 2018" loading="lazy" onerror="this.onerror=null;this.src='img/logo.webp'"><img class="dts-team-crest" src="{esc(crest)}" alt="{esc(team)}" loading="lazy" onerror="this.remove()"></a>
       <div class="dts-card-body"><a class="dts-card-title" href="{esc(url)}">{esc(name)}</a><div class="dts-card-meta dts-card-team"><img src="{esc(crest)}" alt="" aria-hidden="true" onerror="this.remove()"><span>{esc(team)}</span></div><div class="dts-card-meta dts-card-year">{esc(cfg.get('anio') or '-')}</div><div class="dts-card-meta dts-card-origin">{origin}</div><div class="dts-card-actions"><a class="dts-link-button" href="{esc(url)}">Ver cara</a></div></div>
     </article>'''
 
@@ -632,11 +629,10 @@ def render_managers_main(managers: list[Manager], country_names: dict[str, str])
     teams = [item.config.get("equipo", "") or "Sin equipo" for item in managers]
     years = [item.config.get("anio", "") for item in managers]
     career = [club for item in managers for _dates, club, _role in parse_career(item.config.get("trayectoria", ""))]
-    script = r'''<script>(function(){const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const grid=document.getElementById('dts-grid');const cards=Array.from(grid.querySelectorAll('.dts-card'));const search=document.getElementById('dts-search');const team=document.getElementById('dts-team-filter');const career=document.getElementById('dts-career-filter');const nationality=document.getElementById('dts-nationality-filter');const continent=document.getElementById('dts-continent-filter');const year=document.getElementById('dts-year-filter');const sort=document.getElementById('dts-sort');const count=document.getElementById('dts-count');const empty=document.getElementById('dts-empty');function matches(card){const query=normalize(search.value);return(!query||card.dataset.search.includes(query))&&(!team.value||card.dataset.equipo===team.value)&&(!career.value||card.dataset.career.includes(normalize(career.value)))&&(!nationality.value||card.dataset.nacionalidad===nationality.value)&&(!continent.value||card.dataset.continente===continent.value)&&(!year.value||card.dataset.anio===year.value)}function applyFilters(){const sorted=cards.slice().sort((a,b)=>sort.value==='az'?a.dataset.nombre.localeCompare(b.dataset.nombre,'es'):sort.value==='year'?(Number(b.dataset.anio)||0)-(Number(a.dataset.anio)||0):(Number(b.dataset.recent)||0)-(Number(a.dataset.recent)||0));let visible=0;sorted.forEach(card=>{const show=matches(card);card.hidden=!show;if(show)visible+=1;grid.appendChild(card)});count.textContent=visible+' resultado(s)';empty.hidden=visible>0}[search,team,career,nationality,continent,year,sort].forEach(control=>control.addEventListener(control===search?'input':'change',applyFilters));document.getElementById('dts-clear').addEventListener('click',()=>{search.value='';team.value='';career.value='';nationality.value='';continent.value='';year.value='';sort.value='recent';applyFilters()});applyFilters()})();</script>'''
+    script = r'''<script>(function(){const normalize=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const grid=document.getElementById('dts-grid');const cards=Array.from(grid.querySelectorAll('.dts-card'));const search=document.getElementById('dts-search');const team=document.getElementById('dts-team-filter');const career=document.getElementById('dts-career-filter');const nationality=document.getElementById('dts-nationality-filter');const continent=document.getElementById('dts-continent-filter');const year=document.getElementById('dts-year-filter');const sort=document.getElementById('dts-sort');const count=document.getElementById('dts-count');const empty=document.getElementById('dts-empty');function matches(card){const query=normalize(search.value);return(!query||(card.dataset.search+' '+normalize(card.textContent)).includes(query))&&(!team.value||card.dataset.equipo===team.value)&&(!career.value||card.dataset.career.includes(normalize(career.value)))&&(!nationality.value||card.dataset.nacionalidad===nationality.value)&&(!continent.value||card.dataset.continente===continent.value)&&(!year.value||card.dataset.anio===year.value)}function applyFilters(){const sorted=cards.slice().sort((a,b)=>sort.value==='az'?a.dataset.nombre.localeCompare(b.dataset.nombre,'es'):sort.value==='year'?(Number(b.dataset.anio)||0)-(Number(a.dataset.anio)||0):(Number(b.dataset.recent)||0)-(Number(a.dataset.recent)||0));let visible=0;sorted.forEach(card=>{const show=matches(card);card.hidden=!show;if(show)visible+=1;grid.appendChild(card)});count.textContent=count.textContent.replace(/\d+/,visible);empty.hidden=visible>0}[search,team,career,nationality,continent,year,sort].forEach(control=>control.addEventListener(control===search?'input':'change',applyFilters));document.getElementById('dts-clear').addEventListener('click',()=>{search.value='';team.value='';career.value='';nationality.value='';continent.value='';year.value='';sort.value='recent';applyFilters()});applyFilters()})();</script>'''
     return f'''<main id="dts-page" class="dts-shell" data-laqp-manager-index="true">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><a href="database.html">Base de datos</a><span>Directores Técnicos</span></nav>
     <section class="dts-hero"><div class="dts-hero-copy"><span class="dts-kicker">Tácticas históricas</span><h1><span>Directores</span><span>Técnicos</span></h1><p>Explorá directores técnicos recreados para PES 2018 con una ficha pensada para preparar tu trayectoria o llevar su cara al editor de Liga Máster.</p><div class="dts-hero-stats" aria-label="Resumen de directores técnicos"><article><span aria-hidden="true">♙</span><strong>{len(managers)}</strong><small>Directores técnicos</small></article><article><span aria-hidden="true">▦</span><strong>{len(set(teams))}</strong><small>Equipos principales</small></article><article><span aria-hidden="true">◎</span><strong>{len(set(continents))}</strong><small>Continentes</small></article></div></div><figure class="dts-hero-visual" aria-hidden="true"><div class="dts-hero-board"><span></span><span></span><span></span><span></span><span></span></div></figure></section>
-    <section class="dts-filters" aria-label="Filtros de directores tecnicos"><label class="dts-filter-search"><span><i aria-hidden="true">⌕</i><b>Buscar entrenador</b></span><input id="dts-search" type="search" placeholder="Buscar entrenador..." autocomplete="off"></label><label><span><i aria-hidden="true">⚑</i><b>Nacionalidad</b></span><select id="dts-nationality-filter">{_options(nationalities, 'Todas')}</select></label><label><span><i aria-hidden="true">◎</i><b>Continente</b></span><select id="dts-continent-filter">{_options(continents, 'Todos')}</select></label><label><span><i aria-hidden="true">▰</i><b>Equipo</b></span><select id="dts-team-filter">{_options(teams, 'Todos')}</select></label><label><span><i aria-hidden="true">↳</i><b>Estuvo en</b></span><select id="dts-career-filter">{_options(career, 'Todos')}</select></label><label><span><i aria-hidden="true">▣</i><b>Año</b></span><select id="dts-year-filter">{_options(years, 'Todos')}</select></label><button type="button" id="dts-clear"><span aria-hidden="true">↻</span> Limpiar filtros</button></section>
+    <section class="dts-filters" aria-label="Filtros de directores técnicos"><label class="dts-filter-search"><span><i aria-hidden="true">⌕</i><b>Buscar entrenador</b></span><input id="dts-search" type="search" placeholder="Buscar entrenador..." autocomplete="off"></label><label><span><i aria-hidden="true">⚑</i><b>Nacionalidad</b></span><select id="dts-nationality-filter">{_options(nationalities, 'Todas')}</select></label><label><span><i aria-hidden="true">◎</i><b>Continente</b></span><select id="dts-continent-filter">{_options(continents, 'Todos')}</select></label><label><span><i aria-hidden="true">▰</i><b>Equipo</b></span><select id="dts-team-filter">{_options(teams, 'Todos')}</select></label><label><span><i aria-hidden="true">↳</i><b>Estuvo en</b></span><select id="dts-career-filter">{_options(career, 'Todos')}</select></label><label><span><i aria-hidden="true">▣</i><b>Año</b></span><select id="dts-year-filter">{_options(years, 'Todos')}</select></label><button type="button" id="dts-clear"><span aria-hidden="true">↻</span> Limpiar filtros</button></section>
     <div class="history-list-heading dts-popular-heading"><div><span class="history-kicker">☆ Destacados</span><h2>Destacados</h2><p>Algunos de los entrenadores más buscados por la comunidad.</p></div></div><section class="dts-popular-list" aria-label="DTs populares">{"".join(render_manager_card(item, country_names, 'popular') for item in popular)}</section>
     <section class="dts-list-head"><div><span class="history-kicker">▣ Todos los entrenadores</span><h2>Todos los entrenadores</h2><p>Explorá toda la colección de directores técnicos disponibles.</p></div><div class="dts-list-controls"><span id="dts-count">{len(managers)} resultado(s)</span><label><span>Ordenar por</span><select id="dts-sort"><option value="recent">Más recientes</option><option value="az">Nombre (A - Z)</option><option value="year">Año</option></select></label></div></section>
     <section class="dts-grid" id="dts-grid">{"".join(render_manager_card(item, country_names) for item in managers)}</section><p class="dts-empty" id="dts-empty" hidden>No hay DTs que coincidan con esos filtros.</p>{script}
@@ -705,7 +701,7 @@ def load_managers(project_root: Path, issues) -> list[Manager]:
         faces = read_csv(source_directory / face_name, issues)
         face = {str(key).strip(): value for key, value in (faces[0] if faces else {}).items()}
         for image_key in ("real_img", "ingame_img"):
-            image_name = config.get(image_key) or ("real.png" if image_key == "real_img" else "ingame.png")
+            image_name = config.get(image_key) or ("real.webp" if image_key == "real_img" else "ingame.webp")
             if not (directory / image_name).is_file():
                 issues.warning(f"DT {config_id}: imagen inexistente {image_name}.")
         # El CSV esta ordenado del mas reciente al mas antiguo. El pequeno
@@ -764,8 +760,8 @@ def generate_managers(
         return result
     tactics = tactics if tactics is not None else load_tactic_summaries(project_root, issues)
     attach_manager_tactics(managers, tactics, issues)
-    index_source = (project_root / "database" / "DTs" / "index.html").read_text(encoding="utf-8-sig")
-    detail_source_path = next((project_root / "database" / "DTs" / item.directory / "index.html" for item in managers if (project_root / "database" / "DTs" / item.directory / "index.html").is_file()), None)
+    index_source = (project_root / "managers" / "index.html").read_text(encoding="utf-8-sig")
+    detail_source_path = next((project_root / "managers" / item.directory.replace(" ", "-") / "index.html" for item in managers if (project_root / "managers" / item.directory.replace(" ", "-") / "index.html").is_file()), None)
     if detail_source_path is None:
         issues.error("No existe una pagina de DT actual que pueda usarse como template.")
         return result
@@ -789,14 +785,14 @@ def generate_managers(
         page = re.sub(r'js/manager\.js(?:\?[^"\s]*)?"', 'js/manager.js?v=20261001dt3"', page)
         if "js/manager.js" not in page:
             page = page.replace("</body>", '<script src="js/manager.js?v=20261001dt2"></script>\n</body>')
-        target = safe_target(output_root, Path("database") / "DTs" / manager.directory / "index.html")
+        target = safe_target(output_root, Path("managers") / manager.directory.replace(" ", "-") / "index.html")
         if write(target, page.rstrip() + "\n"):
             result.managers += 1
             result.generated_files.append(target)
     index_page = database_design(replace_main(index_source, render_managers_main(managers, country_names)))
     index_page = re.sub(r'css/style\.css(?:\?[^"\s]*)?"', 'css/style.css?v=20261001dt3"', index_page)
     index_page = re.sub(r'js/i18n\.js(?:\?[^"\s]*)?"', 'js/i18n.js?v=20261001dt3"', index_page)
-    index_target = safe_target(output_root, Path("database") / "DTs" / "index.html")
+    index_target = safe_target(output_root, Path("managers") / "index.html")
     if write(index_target, index_page.rstrip() + "\n"):
         result.other_html += 1
         result.generated_files.append(index_target)
@@ -813,6 +809,13 @@ def tactic_formation(tactic: dict[str, str], key: str = "formacion") -> str:
     return f"{int(match.group(1))}-{int(match.group(2))}-{int(match.group(3))}" if match else label
 
 
+def tactic_support(value: str) -> str:
+    """Excel convirtió los rangos «2-3» en fechas («2-mar»); js/tactics.js hace la misma corrección."""
+    match = re.fullmatch(r"(\d{1,2})-(ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)", value.strip().lower())
+    months = ("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+    return f"{int(match.group(1))}-{months.index(match.group(2)) + 1}" if match else value
+
+
 def tactic_season(tactic: dict[str, str]) -> int:
     match = re.search(r"\d{4}", tactic.get("temporada", ""))
     return int(match.group()) if match else 0
@@ -820,7 +823,7 @@ def tactic_season(tactic: dict[str, str]) -> int:
 
 def render_tactic_settings(tactic: dict[str, str], compact: bool = False) -> str:
     fields = (("Ataque", "estilo_ataque"), ("Construcción", "construccion"), ("Zona de ataque", "zona_ataque"), ("Posicionamiento", "posicionamiento"), ("Apoyo", "rango_apoyo"), ("Defensa", "estilo_defensivo"), ("Contención", "zona_contencion"), ("Presión", "presion"), ("Línea defensiva", "linea_defensiva"), ("Compacidad", "compacidad"))
-    rows = [(label, tactic.get(key, "")) for label, key in fields if tactic.get(key)]
+    rows = [(label, tactic_support(tactic.get(key, "")) if key == "rango_apoyo" else tactic.get(key, "")) for label, key in fields if tactic.get(key)]
     if compact:
         rows = rows[:6]
     return f'<dl class="history-tactic-settings{" is-compact" if compact else ""}">' + "".join(f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>' for label, value in rows) + "</dl>"
@@ -865,10 +868,10 @@ def tactic_image(value: str, fallback: str) -> str:
 
 def render_tactic_card(tactic: dict[str, str], popular: bool = False) -> str:
     team = tactic.get("equipo") or "Equipo"
-    cover = tactic_image(tactic.get("portada", ""), "assets/images/home-banner-main-2.png")
+    cover = tactic_image(tactic.get("portada", ""), "assets/images/home-banner-main-2.webp")
     badge = tactic_image(tactic.get("escudo", ""), "img/teams/default.webp")
     summary = f'''<div class="history-tactic-summary"><span class="history-tactic-season">{esc(tactic.get('temporada'))}</span><h2>{esc(team)}</h2><strong>{esc(tactic.get('apodo'))}</strong><p>{esc(tactic.get('descripcion'))}</p><a class="{'history-primary-button' if popular else 'history-secondary-button'}" href="{esc(tactic_url(tactic))}">{'Ver táctica' if popular else 'Leer más'}</a></div>'''
-    cover_html = f'''<div class="history-tactic-cover"><img class="history-tactic-cover-image" src="{esc(cover)}" alt="{esc(team)} {esc(tactic.get('temporada'))}" loading="lazy" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.png'"><div class="history-tactic-cover-shade"></div><img class="history-tactic-badge" src="{esc(badge)}" alt="{esc(team)}" loading="lazy" onerror="this.onerror=null;this.src='img/teams/default.webp'"></div>'''
+    cover_html = f'''<div class="history-tactic-cover"><img class="history-tactic-cover-image" src="{esc(cover)}" alt="{esc(team)} {esc(tactic.get('temporada'))}" loading="lazy" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.webp'"><div class="history-tactic-cover-shade"></div><img class="history-tactic-badge" src="{esc(badge)}" alt="{esc(team)}" loading="lazy" onerror="this.onerror=null;this.src='img/teams/default.webp'"></div>'''
     if popular:
         return f'<article class="history-popular-card">{cover_html}{summary}</article>'
     return f'''<article class="history-tactic-card">{cover_html}{summary}<div class="history-tactic-formation"><span>{esc(tactic_formation(tactic))}</span>{render_tactic_pitch(tactic, True)}</div><div class="history-tactic-actions"><span class="history-tactic-section-label">Ajustes clave en PES 2018</span>{render_tactic_settings(tactic, True)}<a class="history-primary-button" href="{esc(tactic_url(tactic))}">Ver táctica completa</a></div></article>'''
@@ -876,12 +879,12 @@ def render_tactic_card(tactic: dict[str, str], popular: bool = False) -> str:
 
 def render_tactics_index(tactics: list[dict[str, str]]) -> str:
     popular = tactics[:4]
-    return f'''<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><span>Tácticas</span></nav><section class="history-tactics-hero"><div class="history-tactics-hero-copy"><span class="history-kicker">Fútbol histórico en PES 2018</span><h1>Tácticas</h1><p>Reviví equipos que marcaron una época con esquemas y ajustes listos para recrear.</p></div></section>{render_tactics_search_placeholder()}<div class="history-list-heading"><div><span class="history-kicker">Más vistas</span><h2>Tácticas populares</h2></div></div><section id="history-popular-tactics-list" class="history-tactics-list history-popular-tactics-list" aria-label="Tácticas populares">{"".join(render_tactic_card(item, True) for item in popular)}</section><div class="history-list-heading"><div><span class="history-kicker">Catálogo completo</span><h2>Todas las tácticas</h2></div><strong>{len(tactics)} tácticas</strong></div><section id="history-tactics-list" class="history-tactics-list" aria-label="Listado de tácticas">{"".join(render_tactic_card(item) for item in tactics)}</section>'''
+    return f'''<section class="history-tactics-hero"><div class="history-tactics-hero-copy"><span class="history-kicker">Fútbol histórico en PES 2018</span><h1>Tácticas</h1><p>Reviví equipos que marcaron una época con esquemas y ajustes listos para recrear.</p></div></section>{render_tactics_search_placeholder()}<div class="history-list-heading"><div><span class="history-kicker">Más vistas</span><h2>Tácticas populares</h2></div></div><section id="history-popular-tactics-list" class="history-tactics-list history-popular-tactics-list" aria-label="Tácticas populares">{"".join(render_tactic_card(item, True) for item in popular)}</section><div class="history-list-heading"><div><span class="history-kicker">Catálogo completo</span><h2>Todas las tácticas</h2></div><strong>{len(tactics)} tácticas</strong></div><section id="history-tactics-list" class="history-tactics-list" aria-label="Listado de tácticas">{"".join(render_tactic_card(item) for item in tactics)}</section>'''
 
 
 def render_tactic_detail(tactic: dict[str, str], tactics: list[dict[str, str]]) -> str:
     team = tactic.get("equipo") or "Equipo"
-    cover = tactic_image(tactic.get("portada", ""), "assets/images/home-banner-main-2.png")
+    cover = tactic_image(tactic.get("portada", ""), "assets/images/home-banner-main-2.webp")
     badge = tactic_image(tactic.get("escudo", ""), "img/teams/default.webp")
     keys = [item.strip() for item in tactic.get("claves", "").split("|") if item.strip()]
     related = [item for item in tactics if item.get("id") != tactic.get("id")][:3]
@@ -890,7 +893,7 @@ def render_tactic_detail(tactic: dict[str, str], tactics: list[dict[str, str]]) 
         manager = f' · <a class="history-manager-link" href="{esc(tactic.get("_manager_url"))}">{esc(tactic.get("entrenador"))}</a>'
     else:
         manager = f" · {esc(tactic.get('entrenador'))}" if tactic.get("entrenador") else ""
-    return f'''<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><a href="tactics.html">Tácticas</a><span>{esc(team)}</span></nav><section class="history-detail-hero"><img class="history-detail-cover" src="{esc(cover)}" alt="{esc(team)} {esc(tactic.get('temporada'))}" loading="eager" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.png'"><div class="history-detail-shade"></div><div class="history-detail-copy"><img class="history-detail-badge" src="{esc(badge)}" alt="{esc(team)}" loading="eager" onerror="this.onerror=null;this.src='img/teams/default.webp'"><div><span class="history-kicker">{esc(tactic.get('temporada'))} · {esc(tactic.get('pais') or tactic.get('region'))}{manager}</span><h1>{esc(team)}</h1><strong>{esc(tactic.get('apodo'))}</strong><p>{esc(tactic.get('descripcion'))}</p></div></div></section><section class="history-detail-grid"><article class="history-detail-panel history-detail-formation"><div class="history-detail-panel-head"><span class="history-kicker">Formación</span><h2>{esc(tactic_formation(tactic))}</h2></div>{render_tactic_pitch(tactic)}</article><div class="history-detail-side"><article class="history-detail-panel"><div class="history-detail-panel-head"><span class="history-kicker">Configuración</span><h2>Ajustes en PES 2018</h2></div>{render_tactic_settings(tactic)}{f'<div class="history-key-list">{"".join(f"<span>{esc(key)}</span>" for key in keys)}</div>' if keys else ''}{render_tactic_advanced(tactic)}</article><section class="history-related"><div class="history-list-heading"><div><span class="history-kicker">Seguí explorando</span><h2>Otras tácticas</h2></div><a href="tactics.html">Ver todas</a></div><div class="history-related-grid">{related_html}</div></section></div></section><section data-laqp-comments data-page-type="tactic" data-page-id="{esc(tactic.get('id'))}"></section>'''
+    return f'''<a class="laqp-back"></a><section class="history-detail-hero"><img class="history-detail-cover" src="{esc(cover)}" alt="{esc(team)} {esc(tactic.get('temporada'))}" loading="eager" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.webp'"><div class="history-detail-shade"></div><div class="history-detail-copy"><img class="history-detail-badge" src="{esc(badge)}" alt="{esc(team)}" loading="eager" onerror="this.onerror=null;this.src='img/teams/default.webp'"><div><span class="history-kicker">{esc(tactic.get('temporada'))} · {esc(tactic.get('pais') or tactic.get('region'))}{manager}</span><h1>{esc(team)}</h1><strong>{esc(tactic.get('apodo'))}</strong><p>{esc(tactic.get('descripcion'))}</p></div></div></section><section class="history-detail-grid"><article class="history-detail-panel history-detail-formation"><div class="history-detail-panel-head"><span class="history-kicker">Formación</span><h2>{esc(tactic_formation(tactic))}</h2></div>{render_tactic_pitch(tactic)}</article><div class="history-detail-side"><article class="history-detail-panel"><div class="history-detail-panel-head"><span class="history-kicker">Configuración</span><h2>Ajustes en PES 2018</h2></div>{render_tactic_settings(tactic)}{f'<div class="history-key-list">{"".join(f"<span>{esc(key)}</span>" for key in keys)}</div>' if keys else ''}{render_tactic_advanced(tactic)}</article><section class="history-related"><div class="history-list-heading"><div><span class="history-kicker">Seguí explorando</span><h2>Otras tácticas</h2></div><a href="/tactics/">Ver todas</a></div><div class="history-related-grid">{related_html}</div></section></div></section><section data-laqp-comments data-page-type="tactic" data-page-id="{esc(tactic.get('id'))}"></section>'''
 
 
 def generate_tactics(project_root: Path, output_root: Path, issues, notify, write, managers: list[Manager] | None = None) -> tuple[ExtraResult, list[dict[str, str]]]:
@@ -935,15 +938,15 @@ def generate_tactics(project_root: Path, output_root: Path, issues, notify, writ
     tactics = sorted(valid, key=lambda item: (-tactic_season(item), normalize(item.get("equipo"))))
     if not tactics:
         return result, tactics
-    shell_path = project_root / "tactics.html"
+    shell_path = project_root / "tactics/index.html"
     if not shell_path.is_file():
-        issues.error("No existe tactics.html para usar como template.")
+        issues.error("No existe tactics/index.html para usar como template.")
         return result, tactics
     shell = database_design(shell_path.read_text(encoding="utf-8-sig"))
     index = re.sub(r'<div id="tactics-loading"[^>]*>', '<div id="tactics-loading" class="tactics-loading" style="display:none">', shell, count=1)
     index = replace_between(index, '<div id="tactics-content"', "\n  </main>", f'<div id="tactics-content" class="js-prerender-fallback">{render_tactics_index(tactics)}</div>')
     index = re.sub(r'js/tactics\.js(?:\?[^"\s]*)?"', 'js/tactics.js?v=20261008a"', index)
-    target = safe_target(output_root, Path("tactics.html"))
+    target = safe_target(output_root, Path("tactics/index.html"))
     if write(target, index.rstrip() + "\n"):
         result.other_html += 1
         result.generated_files.append(target)
@@ -982,14 +985,19 @@ def _hydration_gate() -> str:
 
 def _directory_shell(view: str, title: str, description: str, body: str) -> str:
     active = "teams-grid-view" if view == "teams" else f"{view}-view"
-    canonical = f"database/{view}/"
+    canonical = {"players": "spider-patch-db/players/", "teams": "spider-patch-db/teams/", "leagues": "spider-patch-db/competitions/"}[view]
     views = []
     for identifier in ("home-view", "league-teams-view", "players-view", "player-view", "search-view", "leagues-view", "teams-grid-view", "favorites-view"):
         views.append(f'<div id="{identifier}"{" class=\"active\"" if identifier == active else ""}>{f"<div class=\"js-prerender-fallback\">{body}</div>" if identifier == active else ""}</div>')
-    return f'''<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><base href="/">{_hydration_gate()}{ANALYTICS_TAG}<script src="js/minifaces.js"></script><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="laqp-database-view" content="{esc(view)}"><title>{esc(title)}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{SITE_URL}/{canonical}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{SITE_URL}/{canonical}"><meta property="og:type" content="website"><meta property="og:image" content="{SITE_URL}/assets/images/home-banner-main-2.png"><link rel="stylesheet" href="css/style.css"><link rel="icon" href="img/logo.webp" type="image/webp"></head><body><header id="header"><a href="/index.html" class="header-logo-link"><img class="logo" width="64" height="64" src="img/logo.webp" alt="Logo LAqP"></a><div class="header-title">PES 2018 Actualizado <span>Base de datos</span></div><nav class="header-nav" aria-label="Menú principal"><a class="header-nav-link" href="/downloads.html">Spider Patch</a><a class="header-nav-link" href="/database.html">Base de datos</a><a class="header-nav-link" href="/alineaciones.html">Creador de alineaciones</a><a class="header-nav-link" href="/miniface-studio.html">Miniface Studio</a><a class="header-nav-link" href="/guias.html">Guías</a></nav></header><div id="layout"><nav id="sidebar"></nav><main id="main"><div id="loading-overlay" class="js-hydration-loader" style="display:none"><div class="spinner"></div><span class="loading-message">Cargando base de datos...</span></div>{''.join(views)}</main></div><script src="js/pes2018-translations.js?v=20261003a"></script><script src="js/i18n.js?v=20261003a"></script><script src="js/site.js"></script><script src="js/favorites.js"></script><script src="js/country-filter.js?v=20260925g"></script><script src="js/pes2018-overall.js?v=20261003a"></script><script src="js/app.js?v=20261113-ga4"></script></body></html>\n'''
+    return f'''<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><base href="/">{_hydration_gate()}{ANALYTICS_TAG}<script src="js/minifaces.js"></script><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="laqp-database-view" content="{esc(view)}"><title>{esc(title)}</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{SITE_URL}/{canonical}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{SITE_URL}/{canonical}"><meta property="og:type" content="website"><meta property="og:image" content="{SITE_URL}/assets/images/home-banner-main-2.webp"><link rel="stylesheet" href="css/style.css"><link rel="icon" href="img/logo.webp" type="image/webp"></head><body><header id="header" class="site-header-v2"></header><div id="layout"><main id="main"><div id="loading-overlay" class="js-hydration-loader" style="display:none"><div class="spinner"></div><span class="loading-message">Cargando base de datos...</span></div>{''.join(views)}</main></div><script src="js/pes2018-translations.js?v=20261003a"></script><script src="js/i18n.js?v=20261003a"></script><script src="js/site.js"></script><script src="js/favorites.js"></script><script src="js/country-filter.js?v=20260925g"></script><script src="js/pes2018-overall.js?v=20261003a"></script><script src="js/app.js?v=20261113-ga4"></script></body></html>\n'''
 
 
-def generate_directories(project_root: Path, output_root: Path, data, player_paths, team_paths, league_paths, issues, notify, write) -> ExtraResult:
+# Filas prerenderizadas del listado de jugadores: el resto se carga y busca con JS
+# (cada jugador tiene además su ficha enlazada desde su equipo y en el sitemap).
+DIRECTORY_PLAYER_ROWS = 250
+
+
+def generate_directories(project_root: Path, output_root: Path, data, player_paths, team_paths, league_paths, issues, notify, write, spdb=None) -> ExtraResult:
     result = ExtraResult()
     notify("other", 1, 4, "Generando directorios generales... 1 / 4")
     published_teams = [data.team_by_id[team_id] for team_id in data.rosters if team_id in team_paths]
@@ -1007,18 +1015,33 @@ def generate_directories(project_root: Path, output_root: Path, data, player_pat
             seen.add(pid)
             players.append((entry.player, team))
     players.sort(key=lambda item: -int(item[0].get("OverallStats") or 0))
+    total_players = len(players)
+    if spdb is not None:
+        players = players[:DIRECTORY_PLAYER_ROWS]
     player_rows = "".join(f'''<tr><td><img class="player-row-photo" src="{esc(miniface_src(project_root, player.get('Id')))}" alt="{esc(player.get('Name'))}" loading="lazy" onerror="this.onerror=null;this.src='img/players/default.webp'"></td><td><a href="{esc(player_paths.get((team.get('Id',''), player.get('Id','')), '#'))}"><strong>{esc(player.get('Name'))}</strong></a></td><td><a href="{esc(team_paths.get(team.get('Id',''), '#'))}">{esc(team.get('Name'))}</a></td><td><span class="position-badge">{esc(position_label(player.get('POS')))}</span></td><td><span class="overall-badge" style="background:{stat_color(player.get('OverallStats'))}">{esc(player.get('OverallStats') or '-')}</span></td><td>{esc(player.get('Age') or '-')}</td></tr>''' for player, team in players)
-    player_body = f'<div class="breadcrumb-row"><nav class="breadcrumbs"><a href="index.html" data-i18n="common.home">Inicio</a><a href="database.html" data-i18n="common.database">Base de datos</a><span data-i18n="common.players">Jugadores</span></nav></div><div class="view-header"><div><h1 class="view-title" data-i18n="common.players">Jugadores</h1><div class="view-subtitle" data-i18n="db.updatedPlayers" data-i18n-params=\'{{"count":{len(players)}}}\'>{len(players)} jugadores actualizados con stats, medias, equipos y referencias de edición</div></div></div><div class="table-responsive"><table class="players-table players-table--directory"><thead><tr><th scope="col" aria-label="Miniface"></th><th scope="col" data-i18n="common.player">Jugador</th><th scope="col" data-i18n="common.team">Equipo</th><th scope="col" data-i18n="common.positionShort">Pos</th><th scope="col" data-i18n="common.overall">Media</th><th scope="col" data-i18n="common.age">Edad</th></tr></thead><tbody>{player_rows}</tbody></table></div>'
+    player_body = f'<div class="view-header"><div><h1 class="view-title" data-i18n="common.players">Jugadores</h1><div class="view-subtitle" data-i18n="db.updatedPlayers" data-i18n-params=\'{{"count":{total_players}}}\'>{total_players} jugadores actualizados con stats, medias, equipos y referencias de edición</div></div></div><div class="table-responsive"><table class="players-table players-table--directory"><thead><tr><th scope="col" aria-label="Miniface"></th><th scope="col" data-i18n="common.player">Jugador</th><th scope="col" data-i18n="common.team">Equipo</th><th scope="col" data-i18n="common.positionShort">Pos</th><th scope="col" data-i18n="common.overall">Media</th><th scope="col" data-i18n="common.age">Edad</th></tr></thead><tbody>{player_rows}</tbody></table></div>'
     pages = [("players", "Jugadores PES 2018 Actualizado - Stats, Caras y Medias", "Listado de jugadores para PES 2018 actualizado con stats, medias, equipos, posiciones y edad.", player_body)]
     team_cards = "".join(f'''<a class="grid-card db-index-card db-team-card" href="{esc(team_paths.get(team.get('Id',''), '#'))}"><img class="grid-card-img" src="img/teams/{esc(team.get('Id'))}.webp" alt="{esc(team.get('Name'))}" loading="lazy" onerror="this.onerror=null;this.src='img/teams/default.webp'"><span class="grid-card-kicker" data-i18n="db.teamKicker">Equipo</span><span class="grid-card-name">{esc(team.get('Name'))}</span><span class="grid-card-sub" data-i18n="db.playerCount" data-i18n-params='{{"count":{len(data.rosters.get(team.get('Id',''), []))}}}'>{len(data.rosters.get(team.get('Id',''), []))} jugadores</span><span class="grid-card-action" data-i18n="db.viewSquad">Ver plantel</span></a>''' for team in published_teams)
-    team_body = f'<div class="breadcrumb-row"><nav class="breadcrumbs"><a href="index.html" data-i18n="common.home">Inicio</a><a href="database.html" data-i18n="common.database">Base de datos</a><span data-i18n="common.teams">Equipos</span></nav></div><div class="view-header"><div><h1 class="view-title" data-i18n="common.teams">Equipos</h1><div class="view-subtitle" data-i18n="db.modernSquads" data-i18n-params=\'{{"count":{len(published_teams)}}}\'>{len(published_teams)} equipos con plantillas modernas</div></div></div><div class="grid-cards" id="teams-grid-cards">{team_cards}</div>'
+    team_body = f'<div class="view-header"><div><h1 class="view-title" data-i18n="common.teams">Equipos</h1><div class="view-subtitle" data-i18n="db.modernSquads" data-i18n-params=\'{{"count":{len(published_teams)}}}\'>{len(published_teams)} equipos con plantillas modernas</div></div></div><div class="grid-cards" id="teams-grid-cards">{team_cards}</div>'
     pages.append(("teams", "Equipos PES 2018 Actualizado - Plantillas y Stats", "Equipos y plantillas actualizadas para PES 2018 con enlaces a jugadores y datos de edición.", team_body))
-    league_cards = "".join(f'''<a class="grid-card db-index-card db-league-card" href="{esc(league_paths.get((league.get('league_id',''), league.get('league_name','')), '#'))}"><img class="grid-card-img" src="img/leagues/{esc(league.get('league_id'))}.webp" alt="{esc(league.get('league_name'))}" loading="lazy" onerror="this.onerror=null;this.src='img/leagues/default.webp'"><span class="grid-card-kicker" data-i18n="db.leagueKicker">Liga</span><span class="grid-card-name">{esc(league.get('league_name'))}</span><span class="grid-card-sub" data-i18n="db.teamCount" data-i18n-params='{{"count":{len([x for x in league.get('team_ids','').split(',') if x.strip()])}}}'>{len([x for x in league.get('team_ids','').split(',') if x.strip()])} equipos</span><span class="grid-card-action" data-i18n="db.viewTeams">Ver equipos</span></a>''' for league in data.leagues)
-    league_body = f'<div class="breadcrumb-row"><nav class="breadcrumbs"><a href="index.html" data-i18n="common.home">Inicio</a><a href="database.html" data-i18n="common.database">Base de datos</a><span data-i18n="common.leagues">Ligas</span></nav></div><div class="view-header"><div><h1 class="view-title" data-i18n="common.leagues">Ligas</h1><div class="view-subtitle" data-i18n="db.leaguesCompetitions" data-i18n-params=\'{{"count":{len(data.leagues)}}}\'>{len(data.leagues)} ligas y competiciones</div></div></div><div class="grid-cards" id="leagues-grid-cards">{league_cards}</div>'
+    league_cards = "".join(f'''<a class="grid-card db-index-card db-league-card" href="{esc(league_paths.get((league.get('league_id',''), league.get('league_name','')), '#'))}"><img class="grid-card-img" src="img/leagues/{esc(league.get('league_id'))}.webp" alt="{esc(league.get('league_name'))}" loading="lazy" onerror="this.onerror=null;this.src='img/leagues/default.webp'"><span class="grid-card-kicker" data-i18n="db.leagueKicker">Competición</span><span class="grid-card-name">{esc(league.get('league_name'))}</span><span class="grid-card-sub" data-i18n="db.teamCount" data-i18n-params='{{"count":{len([x for x in league.get('team_ids','').split(',') if x.strip()])}}}'>{len([x for x in league.get('team_ids','').split(',') if x.strip()])} equipos</span><span class="grid-card-action" data-i18n="db.viewTeams">Ver equipos</span></a>''' for league in data.leagues)
+    league_body = f'<div class="view-header"><div><h1 class="view-title" data-i18n="common.competitions">Competiciones</h1><div class="view-subtitle" data-i18n="db.leaguesCompetitions" data-i18n-params=\'{{"count":{len(data.leagues)}}}\'>{len(data.leagues)} ligas y competiciones</div></div></div><div class="grid-cards" id="leagues-grid-cards">{league_cards}</div>'
     pages.append(("leagues", "Ligas PES 2018 Actualizado - Equipos y Plantillas", "Ligas y competiciones actualizadas para PES 2018 con equipos y plantillas.", league_body))
+    seo = {
+        "players": {"title": "spdb.seo.playersTitle", "description": "spdb.seo.playersDesc", "params": {"count": total_players}},
+        "teams": {"title": "spdb.seo.teamsTitle", "description": "spdb.seo.teamsDesc", "params": {"count": len(published_teams)}},
+        "leagues": {"title": "spdb.seo.competitionsTitle", "description": "spdb.seo.competitionsDesc", "params": {"count": len(data.leagues)}},
+    }
     for number, (view, title, description, body) in enumerate(pages, 1):
-        target = safe_target(output_root, Path("database") / view / "index.html")
-        if write(target, database_design(_directory_shell(view, title, description, body))):
+        content = database_design(_directory_shell(view, title, description, body))
+        if spdb is not None:
+            from spider_patch_db import view_path
+            written = spdb.write(view_path(view), content, seo[view])
+            target = spdb.target(view_path(view), "es")
+        else:
+            target = safe_target(output_root, Path("database") / view / "index.html")
+            written = write(target, content)
+        if written:
             result.other_html += 1
             result.generated_files.append(target)
         notify("other", number + 1, 4, f"Generando directorios generales... {number + 1} / 4")
@@ -1032,34 +1055,6 @@ def replace_marked(source: str, marker: str, content: str) -> str:
     if not pattern.search(source):
         raise ValueError(f"No se encontro el marcador {marker}.")
     return pattern.sub(start + "\n" + content + "\n                  " + end, source, count=1)
-
-
-def set_text_by_id(source: str, identifier: str, value: object) -> str:
-    pattern = re.compile(
-        rf'(<(?P<tag>[a-z][a-z0-9:-]*)\b[^>]*\bid=["\']{re.escape(identifier)}["\'][^>]*>)[\s\S]*?(</(?P=tag)>)',
-        re.IGNORECASE,
-    )
-    return pattern.sub(lambda match: f"{match.group(1)}{esc(value)}{match.group(3)}", source, count=1)
-
-
-def format_date(value: object) -> str:
-    raw = str(value or "").strip()
-    for pattern in ("%d/%m/%Y", "%Y-%m-%d"):
-        try:
-            return datetime.strptime(raw, pattern).strftime("%d/%m/%Y")
-        except ValueError:
-            pass
-    return raw
-
-
-def iso_date(value: object) -> str:
-    raw = str(value or "").strip()
-    for pattern in ("%d/%m/%Y", "%Y-%m-%d"):
-        try:
-            return datetime.strptime(raw, pattern).strftime("%Y-%m-%d")
-        except ValueError:
-            pass
-    return ""
 
 
 def option_value(item: dict, *keys: str, default=""):
@@ -1098,30 +1093,8 @@ def option_platform_label(item: dict) -> str:
     return " / ".join(option_platforms(item))
 
 
-def option_image(item: dict) -> str:
-    return str(option_value(item, "cover", "miniatura", "thumbnail", "image", default="img/logo.webp")).lstrip("/")
-
-
 def option_file_url(item: dict) -> str:
     return f"/option-files/{quote(option_slug(item), safe='')}/"
-
-
-def legacy_download_url(item: dict) -> str:
-    return f"/download/{quote(str(option_value(item, 'id', 'ID')), safe='')}/"
-
-
-def option_download_url(item: dict) -> str:
-    return f"{option_file_url(item)}descargar/"
-
-
-def prepare_download_shell(shell: str) -> str:
-    source = shell if '<base href="/">' in shell else shell.replace("<head>", '<head>\n  <base href="/">', 1)
-    return re.sub(
-        r'\s*<!-- Loading overlay -->\s*<div id="loading-overlay"[^>]*>\s*<div class="spinner"></div>\s*<span[^>]*>[\s\S]*?</span>\s*</div>',
-        "",
-        source,
-        count=1,
-    )
 
 
 def download_parts(item: dict) -> list[dict[str, str]]:
@@ -1157,177 +1130,6 @@ def download_parts(item: dict) -> list[dict[str, str]]:
     return parts
 
 
-def render_download_cta(item: dict, css: str = "download-btn") -> str:
-    parts = download_parts(item)
-    if not parts:
-        return f'<span class="{css} download-btn-unavailable">Próximamente</span>'
-    if len(parts) == 1:
-        return f'<a class="{css}" href="{esc(parts[0]["url"])}" target="_blank" rel="noopener noreferrer">Descargar</a>'
-    return f'<a class="{css}" href="{esc(option_download_url(item))}">Ver descargas</a>'
-
-
-def render_home_download(item: dict) -> str:
-    title = option_title(item)
-    platform = option_platform_label(item)
-    description = option_value(item, "description", "descripcion", default="Descarga para mantener PES 2018 actualizado.")
-    return f'''<article class="featured-of-card"><div class="featured-of-media"><img src="{esc(option_image(item))}" alt="{esc(title)}" loading="lazy" onerror="this.onerror=null;this.src='img/logo.webp'"></div><div class="featured-of-card-header"><span class="featured-of-game">{esc(title)}</span>{f'<span class="download-version-badge">{esc(item.get("version"))}</span>' if item.get('version') else ''}</div>{f'<div class="featured-of-game-sub">{esc(option_value(item, "game", "juego"))}</div>' if option_value(item, 'game', 'juego') else ''}{f'<div class="featured-of-platform"><span class="download-platform-badge">{esc(platform)}</span></div>' if platform else ''}<p class="featured-of-desc">{esc(description)}</p><div class="featured-of-actions"><a class="featured-of-btn featured-of-btn-details" href="{esc(option_file_url(item))}">Ver detalles</a>{render_download_cta(item, "featured-of-btn featured-of-btn-download")}</div></article>'''
-
-
-def render_download_card(item: dict) -> str:
-    title = option_title(item)
-    platform = option_platform_label(item)
-    description = option_value(item, "description", "descripcion")
-    date_value = option_value(item, "date", "fecha")
-    category = option_value(item, "category", "categoria")
-    return f'''<article class="download-card" id="{esc(option_value(item, 'id', 'ID'))}"><a class="download-card-media" href="{esc(option_file_url(item))}"><img src="{esc(option_image(item))}" alt="{esc(title)} para {esc(platform or 'PES 2018')}" loading="lazy" width="640" height="360" onerror="this.onerror=null;this.src='img/logo.webp'"></a><div class="download-card-header">{f'<span class="download-platform-badge">{esc(platform)}</span>' if platform else ''}{f'<span class="download-version-badge">{esc(item.get("version"))}</span>' if item.get('version') else ''}</div><div class="download-card-body"><div class="download-card-meta">{f'<time datetime="{esc(iso_date(date_value))}">{format_date(date_value)}</time>' if date_value else ''}{f'<span>{esc(category)}</span>' if category else ''}</div><h3 class="download-card-title"><a href="{esc(option_file_url(item))}">{esc(title)}</a></h3><p class="download-card-platform">{esc(platform)}</p><p class="download-description">{esc(description)}</p></div><div class="download-card-footer"><a class="download-btn download-btn-secondary" href="{esc(option_file_url(item))}">Ver detalles</a>{render_download_cta(item)}</div></article>'''
-
-
-def render_downloads_content(downloads: list[dict[str, str]]) -> str:
-    groups: dict[str, list[dict[str, str]]] = {}
-    for item in downloads:
-        groups.setdefault(str(option_value(item, "game", "juego", default="Option Files")), []).append(item)
-    sections = "".join(f'<section class="download-group"><h2 class="download-group-title">{esc(game)}</h2><div class="download-cards-grid">{"".join(render_download_card(item) for item in items)}</div></section>' for game, items in groups.items())
-    return f'''<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><span>Option Files</span></nav><section class="content-hub-hero of-hero"><div class="guides-hero-icon" aria-hidden="true">OF</div><div class="guides-hero-copy"><div class="content-hub-kicker">PES 2018</div><h1>Option Files</h1><p>Descargas para mantener PES 2018 actualizado en PS4, PS5 y PC: plantillas, ligas, kits y contenido editable.</p></div></section><section class="guides-library-panel of-library-panel"><div class="guides-panel-head"><div><span class="guides-panel-kicker">Descargas</span><h2>Option Files publicados</h2></div><span class="guides-count-pill">{len(downloads)} archivos</span></div><div class="downloads-how-to"><strong>Antes de instalar</strong><span>Revisá el tutorial correspondiente, descargá la plataforma correcta y conservá una copia de seguridad.</span></div>{sections}</section><noscript><section class="guides-library-panel"><h2>Descargas sin JavaScript</h2><p>Las tarjetas y enlaces principales están disponibles directamente desde esta página.</p></section></noscript>'''
-
-
-def render_list_section(identifier: str, title: str, values: object, css: str = "of-check-list") -> str:
-    if not isinstance(values, list) or not values:
-        return ""
-    items = "".join(f"<li>{esc(value)}</li>" for value in values)
-    return f'<section class="of-article-section" id="{identifier}"><h2>{esc(title)}</h2><ul class="{css}">{items}</ul></section>'
-
-
-def render_download_section(item: dict) -> str:
-    parts = download_parts(item)
-    count = len(parts)
-    total_size = str(item.get("total_size") or "").strip()
-    if not count:
-        summary = "Esta descarga todavía no está disponible."
-    elif count == 1:
-        summary = total_size or parts[0].get("size") or "Un archivo"
-    else:
-        summary = f"{count} partes" + (f" · {total_size}" if total_size else "")
-    return f'''<section class="of-article-section of-download-section" id="descarga"><span class="of-section-kicker">Descarga oficial</span><h2>Descargar Option File</h2><p class="of-download-summary">{esc(summary)}</p>{render_download_cta(item, "download-btn of-download-primary")}<p class="of-external-note">El botón abre la descarga configurada por LAqP.</p></section>'''
-
-
-def render_related(item: dict, downloads: list[dict]) -> str:
-    ids = item.get("related_downloads")
-    if not isinstance(ids, list) or not ids:
-        return ""
-    by_id = {str(option_value(candidate, "id", "ID")): candidate for candidate in downloads}
-    related = [by_id.get(str(identifier)) for identifier in ids]
-    cards = "".join(
-        f'''<a class="of-related-card" href="{esc(option_file_url(candidate))}"><img src="{esc(option_image(candidate))}" alt="Portada de {esc(option_title(candidate))} para {esc(option_platform_label(candidate))}" loading="lazy"><span><small>{esc(option_value(candidate, "game", "juego", default="PES 2018"))} · {esc(option_platform_label(candidate))}</small><strong>{esc(option_title(candidate))}</strong><em>Ver versión</em></span></a>'''
-        for candidate in related if candidate
-    )
-    return f'<section class="of-related" aria-labelledby="related-title"><div class="of-section-heading"><span>Seguir explorando</span><h2 id="related-title">Otras versiones y descargas relacionadas</h2></div><div class="of-related-grid">{cards}</div></section>' if cards else ""
-
-
-def render_download_detail(shell: str, item: dict, downloads: list[dict]) -> str:
-    title = option_title(item)
-    platform = option_platform_label(item)
-    page_title = f"{title} — {platform}" if platform else title
-    description = str(option_value(item, "description", "descripcion", default=f"Descargá {page_title} y revisá sus novedades, compatibilidad e instalación."))
-    subtitle = str(option_value(item, "subtitle", default=description))
-    game = str(option_value(item, "game", "juego", default="PES 2018"))
-    date_value = option_value(item, "date", "fecha")
-    tutorial = str(item.get("tutorial") or "/tutorials.html")
-    parts = download_parts(item)
-    source = prepare_download_shell(shell)
-    meta_description = f"{description} Disponible para {platform}." if platform else description
-    source = set_meta(source, title=f"{page_title} | LAqP", description=meta_description, canonical=f"{SITE_URL}{option_file_url(item)}", image=f"{SITE_URL}/{quote(option_image(item), safe='/')}")
-
-    available_sections: list[tuple[str, str]] = []
-    intro = str(option_value(item, "intro", default=description))
-    if intro:
-        available_sections.append(("introduccion", "Introducción"))
-    if item.get("features"):
-        available_sections.append(("contenido", "Contenido"))
-    if item.get("changes"):
-        available_sections.append(("novedades", "Novedades"))
-    if item.get("leagues") or item.get("teams"):
-        available_sections.append(("ligas", "Ligas y equipos"))
-    if item.get("gallery"):
-        available_sections.append(("galeria", "Galería"))
-    if item.get("compatibility"):
-        available_sections.append(("compatibilidad", "Compatibilidad"))
-    if item.get("installation_notes"):
-        available_sections.append(("instalacion", "Instalación"))
-    available_sections.append(("descarga", "Descarga"))
-    if item.get("common_issues"):
-        available_sections.append(("problemas", "Problemas comunes"))
-    if item.get("faq"):
-        available_sections.append(("faq", "Preguntas frecuentes"))
-    toc = "".join(f'<a href="#{identifier}">{esc(label)}</a>' for identifier, label in available_sections)
-
-    highlights = item.get("highlights") if isinstance(item.get("highlights"), list) else []
-    highlights_html = ""
-    if highlights:
-        stats = "".join(f'<div><strong>{esc(stat.get("value"))}</strong><span>{esc(stat.get("label"))}</span></div>' for stat in highlights if isinstance(stat, dict))
-        highlights_html = f'<section class="of-highlights" aria-label="Datos destacados">{stats}</section>'
-
-    league_team_html = ""
-    if item.get("leagues") or item.get("teams"):
-        leagues = "".join(f"<li>{esc(value)}</li>" for value in item.get("leagues", []))
-        teams = "".join(f"<li>{esc(value)}</li>" for value in item.get("teams", []))
-        league_team_html = f'''<section class="of-article-section" id="ligas"><h2>Ligas y equipos incluidos</h2><div class="of-chip-columns">{f'<div><h3>Ligas</h3><ul class="of-chip-list">{leagues}</ul></div>' if leagues else ''}{f'<div><h3>Equipos</h3><ul class="of-chip-list">{teams}</ul></div>' if teams else ''}</div></section>'''
-
-    gallery_html = ""
-    gallery = item.get("gallery") if isinstance(item.get("gallery"), list) else []
-    if gallery:
-        images = []
-        for number, entry in enumerate(gallery, 1):
-            data = entry if isinstance(entry, dict) else {"src": entry}
-            src = str(data.get("src") or data.get("url") or "").lstrip("/")
-            if src:
-                alt = str(data.get("alt") or f"Captura {number} de {title}")
-                images.append(f'<button class="of-gallery-item" type="button" data-gallery-src="{esc(src)}" data-gallery-alt="{esc(alt)}"><img src="{esc(src)}" alt="{esc(alt)}" loading="lazy"></button>')
-        gallery_html = f'<section class="of-article-section" id="galeria"><h2>Galería</h2><div class="of-gallery of-gallery-{min(len(images), 3)}">{"".join(images)}</div></section>' if images else ""
-
-    issues_html = ""
-    issues = item.get("common_issues") if isinstance(item.get("common_issues"), list) else []
-    if issues:
-        rows = "".join(f'<article><h3>{esc(issue.get("title"))}</h3><p>{esc(issue.get("text"))}</p></article>' for issue in issues if isinstance(issue, dict))
-        issues_html = f'<section class="of-article-section" id="problemas"><h2>Problemas comunes</h2><div class="of-issue-list">{rows}</div></section>'
-
-    faq_html = ""
-    faq = item.get("faq") if isinstance(item.get("faq"), list) else []
-    if faq:
-        questions = "".join(f'<details><summary>{esc(entry.get("question"))}</summary><p>{esc(entry.get("answer"))}</p></details>' for entry in faq if isinstance(entry, dict))
-        faq_html = f'<section class="of-article-section" id="faq"><h2>Preguntas frecuentes</h2><div class="of-faq-list">{questions}</div></section>'
-
-    meta = " · ".join(value for value in (format_date(date_value), str(item.get("version") or ""), platform) if value)
-    size = str(item.get("total_size") or (parts[0].get("size") if len(parts) == 1 else "") or "")
-    size_row = f'<div><dt>Tamaño</dt><dd>{esc(size)}</dd></div>' if size else ""
-    sidebar_cta = render_download_cta(item, "download-btn of-sidebar-download")
-    content = f'''<nav class="breadcrumbs of-breadcrumbs" aria-label="Breadcrumb"><a href="/index.html">Inicio</a><a href="/downloads.html">Option Files</a><span>{esc(title)}</span></nav><article class="of-article"><header class="of-article-header"><p class="of-article-kicker">Option File <span>/</span> {esc(game)}</p><h1>{esc(title)}</h1><p class="of-article-deck">{esc(subtitle)}</p><div class="of-article-meta">{esc(meta)}</div><div class="of-article-actions">{render_download_cta(item, "download-btn of-primary-cta")}<a class="download-btn download-btn-secondary" href="{esc(tutorial)}">Tutorial de instalación</a></div></header><figure class="of-cover"><img src="{esc(option_image(item))}" alt="Portada de {esc(page_title)}" width="1440" height="810" loading="eager" onerror="this.onerror=null;this.src='img/logo.webp'"></figure><div class="of-article-layout"><div class="of-article-body"><nav class="of-toc" aria-label="Índice del artículo"><strong>En este artículo</strong><div>{toc}</div></nav>{f'<section class="of-article-section of-intro" id="introduccion"><p>{esc(intro)}</p></section>' if intro else ''}{highlights_html}{render_list_section('contenido', 'Qué incluye esta versión', item.get('features'))}{render_list_section('novedades', 'Novedades de la versión', item.get('changes'))}{league_team_html}{gallery_html}{f'<section class="of-article-section" id="compatibilidad"><span class="of-section-kicker">Antes de instalar</span><h2>Compatibilidad</h2><p>{esc(item.get("compatibility"))}</p></section>' if item.get('compatibility') else ''}{render_list_section('instalacion', 'Instalación', item.get('installation_notes'), 'of-number-list')}{render_download_section(item)}{issues_html}{faq_html}</div><aside class="of-info-card"><span class="of-section-kicker">Información</span><dl><div><dt>Versión</dt><dd>{esc(item.get('version') or '—')}</dd></div><div><dt>Fecha</dt><dd>{esc(format_date(date_value) or '—')}</dd></div><div><dt>Plataformas</dt><dd>{esc(platform or '—')}</dd></div><div><dt>Temporada</dt><dd>{esc(item.get('season') or '—')}</dd></div>{size_row}<div><dt>Partes</dt><dd>{len(parts) if parts else '—'}</dd></div></dl>{sidebar_cta}<a class="of-sidebar-link" href="{esc(tutorial)}">Ver tutorial de instalación</a></aside></div></article>{render_related(item, downloads)}<section data-laqp-comments data-page-type="download" data-page-id="{esc(option_slug(item))}"></section><dialog class="of-lightbox" id="of-lightbox"><button type="button" aria-label="Cerrar galería">×</button><img src="" alt="Vista ampliada de la galería del Option File"></dialog>'''
-    return replace_marked(source, "DOWNLOADS", content)
-
-
-def render_download_parts_page(shell: str, item: dict) -> str:
-    title = option_title(item)
-    platform = option_platform_label(item)
-    parts = download_parts(item)
-    total_size = str(item.get("total_size") or "").strip()
-    summary = f"{platform} · {len(parts)} partes" + (f" · {total_size}" if total_size else "")
-    rows = "".join(f'''<li><div><span>Archivo {number:02d}</span><strong>{esc(part.get('name') or f'Parte {number}')}</strong>{f'<small>{esc(part.get("size"))}</small>' if part.get('size') else ''}</div><a class="download-btn" href="{esc(part.get('url'))}" target="_blank" rel="noopener noreferrer">Descargar</a></li>''' for number, part in enumerate(parts, 1))
-    tutorial = str(item.get("tutorial") or "/tutorials.html")
-    source = prepare_download_shell(shell)
-    source = set_meta(source, title=f"Descargar {title} — {platform} | LAqP", description=f"Descargá las {len(parts)} partes de {title} para {platform}. Todos los archivos son necesarios.", canonical=f"{SITE_URL}{option_download_url(item)}", image=f"{SITE_URL}/{quote(option_image(item), safe='/')}")
-    content = f'''<nav class="breadcrumbs of-breadcrumbs" aria-label="Breadcrumb"><a href="/index.html">Inicio</a><a href="/downloads.html">Option Files</a><a href="{esc(option_file_url(item))}">{esc(title)}</a><span>Descargar</span></nav><section class="of-parts-page"><header><span class="of-section-kicker">Descargar</span><h1>{esc(title)}</h1><p>{esc(summary)}</p></header><div class="of-parts-layout"><section class="of-parts-panel" aria-labelledby="parts-title"><div class="of-parts-warning"><strong>Descargá todas las partes</strong><p>Guardalas juntas y no cambies sus nombres. Cuando estén completas, iniciá la extracción desde la Parte 1.</p></div><div class="of-parts-heading"><div><span>Archivos</span><h2 id="parts-title">{len(parts)} partes de descarga</h2></div>{f'<strong>{esc(total_size)} en total</strong>' if total_size else ''}</div><ol class="of-parts-list">{rows}</ol></section><aside class="of-parts-help"><span class="of-section-kicker">¿Primera vez?</span><h2>Instalación paso a paso</h2><p>Revisá el tutorial antes de reemplazar archivos o datos editados.</p><a class="download-btn" href="{esc(tutorial)}">Abrir tutorial</a><a class="download-btn download-btn-secondary" href="{esc(option_file_url(item))}">Volver al artículo</a></aside></div></section>'''
-    return replace_marked(source, "DOWNLOADS", content)
-
-
-def render_legacy_download_redirect(shell: str, item: dict) -> str:
-    target = option_file_url(item)
-    source = prepare_download_shell(shell)
-    platform = option_platform_label(item)
-    source = set_meta(source, title=f"Redirección: {option_title(item)} — {platform} | LAqP", description=f"La dirección anterior de {option_title(item)} para {platform} ahora lleva a su artículo actualizado.", canonical=f"{SITE_URL}{target}")
-    source = source.replace("</head>", f'<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url={esc(target)}"><script>location.replace({json.dumps(target)});</script></head>', 1)
-    content = f'<section class="of-legacy-redirect"><h1>{esc(option_title(item))}</h1><p>Esta página cambió de dirección.</p><a class="download-btn" href="{esc(target)}">Abrir el artículo actualizado</a></section>'
-    return replace_marked(source, "DOWNLOADS", content)
-
-
 def render_news_content(downloads: list[dict[str, str]], tutorials: list[dict[str, str]], news: list[dict[str, str]]) -> str:
     items = []
     for row in sorted(news, key=lambda item: item.get("date") or item.get("fecha") or "", reverse=True):
@@ -1337,7 +1139,7 @@ def render_news_content(downloads: list[dict[str, str]], tutorials: list[dict[st
     for row in sorted(tutorials, key=lambda item: item.get("fecha", ""), reverse=True)[:2]:
         items.append(("Tutorial", row.get("titulo") or "Nuevo tutorial", row.get("descripcion") or "Contenido nuevo.", row.get("fecha") or "", "tutorials.html", "Ver tutorial"))
     cards = "".join(f'<article class="news-card"><div class="news-card-kicker">{esc(kind)}</div><h2 class="news-card-title">{esc(title)}</h2><p class="news-card-desc">{esc(description)}</p>{f"<div class=\"news-card-meta\">{esc(meta)}</div>" if meta else ""}{f"<a class=\"news-card-link\" href=\"{esc(href)}\">{esc(cta)}</a>" if href else ""}</article>' for kind, title, description, meta, href, cta in items)
-    return f'<div id="news-content"><nav class="breadcrumbs"><a href="index.html">Inicio</a><span>Novedades</span></nav><div class="page-section-header"><h1 class="page-section-title">Novedades</h1><p class="page-section-subtitle">Actualizaciones de PES 2018: descargas, tutoriales, plantillas, stats y cambios importantes.</p></div><div class="news-grid">{cards}</div></div>'
+    return f'<div id="news-content"><div class="page-section-header"><h1 class="page-section-title">Novedades</h1><p class="page-section-subtitle">Actualizaciones de PES 2018: descargas, tutoriales, plantillas, stats y cambios importantes.</p></div><div class="news-grid">{cards}</div></div>'
 
 
 def _write_other(result: ExtraResult, output_root: Path, relative: Path, content: str, write) -> None:
@@ -1347,40 +1149,42 @@ def _write_other(result: ExtraResult, output_root: Path, relative: Path, content
         result.generated_files.append(target)
 
 
-def render_option_file_sitemap(source: str, downloads: list[dict]) -> str:
-    source = re.sub(
-        r"\s*<url><loc>https://laqp\.website/option-files/[^<]+</loc><lastmod>[^<]+</lastmod></url>",
-        "",
-        source,
-    )
-    today = date.today().isoformat()
-    urls = []
-    for item in downloads:
-        urls.append(option_file_url(item))
-        if len(download_parts(item)) > 1:
-            urls.append(option_download_url(item))
-    entries = "\n".join(f"  <url><loc>{SITE_URL}{esc(url)}</loc><lastmod>{today}</lastmod></url>" for url in urls)
-    return source.replace("</urlset>", f"{entries}\n</urlset>", 1)
+SPDB_HUB_TEMPLATE = Path(__file__).resolve().parent / "templates" / "spider-patch-db" / "hub.html"
 
 
-def generate_database_hub(result, project_root: Path, output_root: Path, data, player_paths, team_paths, league_paths, write) -> None:
-    """Portada de la Base de Datos: destacados, textos estaticos y totales de database.html."""
-    source = (project_root / "database.html").read_text(encoding="utf-8-sig")
+def generate_database_hub(result, project_root: Path, output_root: Path, data, player_paths, team_paths, league_paths, write, spdb=None) -> None:
+    """Portada de Spider Patch DB: destacados, textos estaticos y totales."""
+    source = SPDB_HUB_TEMPLATE.read_text(encoding="utf-8-sig")
     memberships = [(team_id, entry) for team_id in data.rosters for entry in data.rosters.get(team_id, []) if team_id in team_paths]
-    top_players = sorted(memberships, key=lambda item: -int(data.corrected_by_player_id.get(item[1].player.get("Id", "")) or item[1].player.get("OverallStats") or 0))[:8]
-    players_html = "".join(f'<a class="db-feature-row" href="{esc(player_paths.get((team_id, entry.player.get("Id","")), "#"))}"><img src="{esc(miniface_src(project_root, entry.player.get("Id")))}" alt="Miniface de {esc(entry.player.get("Name"))}" loading="lazy" width="42" height="42" onerror="this.onerror=null;this.src=\'img/players/default.webp\'"><span><strong>{esc(entry.player.get("Name"))}</strong><small>{esc(data.team_by_id[team_id].get("Name"))} · {esc(position_label(entry.player.get("POS")))} · {esc(entry.player.get("Age") or "-")} años</small></span><b>{esc(data.corrected_by_player_id.get(entry.player.get("Id","")) or entry.player.get("OverallStats") or "-")}</b></a>' for team_id, entry in top_players)
+    # Un jugador aparece una sola vez entre los destacados aunque juegue en club y selección.
+    seen_players: set[str] = set()
+    unique_memberships = []
+    for item in sorted(memberships, key=lambda item: (data.team_by_id.get(item[0], {}).get("Type") == "2")):
+        pid = item[1].player.get("Id", "")
+        if pid and pid not in seen_players:
+            seen_players.add(pid)
+            unique_memberships.append(item)
+    top_players = sorted(unique_memberships, key=lambda item: -int(data.corrected_by_player_id.get(item[1].player.get("Id", "")) or item[1].player.get("OverallStats") or 0))[:8]
+    players_html = "".join(f'<a class="db-feature-row" href="{esc(player_paths.get((team_id, entry.player.get("Id","")), "#"))}"><img src="{esc(miniface_src(project_root, entry.player.get("Id")))}" alt="Miniface de {esc(entry.player.get("Name"))}" loading="lazy" width="42" height="42" onerror="this.onerror=null;this.src=\'img/players/default.webp\'"><span><strong>{esc(entry.player.get("Name"))}</strong><small>{esc(data.team_by_id[team_id].get("Name"))} · {esc(position_label(entry.player.get("POS")))} · {esc(entry.player.get("Age") or "-")} <span data-i18n="common.years">años</span></small></span><b>{esc(data.corrected_by_player_id.get(entry.player.get("Id","")) or entry.player.get("OverallStats") or "-")}</b></a>' for team_id, entry in top_players)
     teams = [data.team_by_id[team_id] for team_id in data.rosters if team_id in team_paths]
     teams_html = "".join(f'<a class="team-mini-card" href="{esc(team_paths[team.get("Id")])}"><img src="img/teams/{esc(team.get("Id"))}.webp" alt="Escudo de {esc(team.get("Name"))}" loading="lazy" width="44" height="44" onerror="this.onerror=null;this.src=\'img/teams/default.webp\'"><span>{esc(team.get("Name"))}</span></a>' for team in teams[:8])
-    leagues_html = "".join(f'<a class="league-mini-row" href="{esc(league_paths[(league.get("league_id",""), league.get("league_name",""))])}"><span>{esc(league.get("league_name"))}</span><small>{len([x for x in league.get("team_ids","").split(",") if x.strip()])} equipos</small></a>' for league in data.leagues[:8])
+    leagues_html = "".join(f'<a class="league-mini-row" href="{esc(league_paths[(league.get("league_id",""), league.get("league_name",""))])}"><span>{esc(league.get("league_name"))}</span><small data-i18n="db.teamCount" data-i18n-params=\'{{"count":{len([x for x in league.get("team_ids","").split(",") if x.strip()])}}}\'>{len([x for x in league.get("team_ids","").split(",") if x.strip()])} equipos</small></a>' for league in data.leagues[:8])
     source = replace_marked(source, "PLAYERS", players_html)
     source = replace_marked(source, "TEAMS", teams_html)
     source = replace_marked(source, "LEAGUES", leagues_html)
-    source = replace_marked(source, "DATABASE_INTRO", f'<p data-i18n="db.heroDesc">Jugadores, equipos, ligas, stats, medias, plantillas, caras/minifaces y referencias de edición para mantener PES 2018 actualizado con datos modernos.</p><p class="db-static-note" data-i18n="db.staticCount" data-i18n-params=\'{{"memberships":{len(memberships)},"teams":{len(teams)},"leagues":{len(data.leagues)}}}\'>Incluye {len(memberships)} relaciones jugador-equipo, {len(teams)} equipos y {len(data.leagues)} ligas.</p>')
-    source = replace_marked(source, "NOSCRIPT_LINKS", '<noscript><p>JavaScript está desactivado. Podés entrar a los listados:</p><ul><li><a href="database/players/">Jugadores</a></li><li><a href="database/teams/">Equipos</a></li><li><a href="database/leagues/">Ligas</a></li></ul></noscript>')
+    source = replace_marked(source, "DATABASE_INTRO", f'<p data-i18n="db.heroDesc">Explora las plantillas de Spider Patch para PES 2018. Descubre jugadores, equipos y competiciones, consulta sus atributos y visualiza su apariencia dentro del juego.</p><p class="db-static-note" data-i18n="db.staticCount" data-i18n-params=\'{{"memberships":{len(memberships)},"teams":{len(teams)},"leagues":{len(data.leagues)}}}\'>Incluye {len(memberships)} relaciones jugador-equipo, {len(teams)} equipos y {len(data.leagues)} ligas.</p>')
+    source = replace_marked(source, "NOSCRIPT_LINKS", '<noscript><ul><li><a href="spider-patch-db/players/" data-i18n="common.players">Jugadores</a></li><li><a href="spider-patch-db/teams/" data-i18n="common.teams">Equipos</a></li><li><a href="spider-patch-db/competitions/" data-i18n="common.competitions">Competiciones</a></li></ul></noscript>')
     from database_statistics import calculate_statistics, render_statistics
     source = render_statistics(source, calculate_statistics(data))
     source = re.sub(r'<div id="loading-overlay"[^>]*>', '<div id="loading-overlay" style="display:none">', source, count=1)
-    _write_other(result, output_root, Path("database.html"), source, write)
+    if spdb is None:
+        _write_other(result, output_root, Path("spider-patch-db") / "index.html", source, write)
+        return
+    from spider_patch_db import hub_path
+    seo = {"title": "spdb.seo.hubTitle", "description": "spdb.seo.hubDesc", "params": {}}
+    if spdb.write(hub_path(), source.rstrip() + "\n", seo):
+        result.other_html += 1
+        result.generated_files.append(spdb.target(hub_path(), "es"))
 
 
 def generate_content_hubs(project_root: Path, output_root: Path, data, player_paths, team_paths, league_paths, issues, notify, write) -> ExtraResult:
@@ -1416,29 +1220,10 @@ def generate_content_hubs(project_root: Path, output_root: Path, data, player_pa
     result.generated_files.extend(output_root / name for name in generated_guides)
 
     status("novedades")
-    source = (project_root / "news.html").read_text(encoding="utf-8-sig")
+    source = (project_root / "news/index.html").read_text(encoding="utf-8-sig")
     source = re.sub(r'<div id="loading-overlay"[^>]*>', '<div id="loading-overlay" style="display:none">', source, count=1)
     source = replace_between(source, '<div id="news-content"', "\n  </main>", render_news_content(downloads, tutorials, news))
-    _write_other(result, output_root, Path("news.html"), source, write)
-
-    status("rankings")
-    source = (project_root / "rankings.html").read_text(encoding="utf-8-sig")
-    ranked = []
-    seen = set()
-    for team_id, entry in memberships:
-        pid = entry.player.get("Id", "")
-        if pid in seen:
-            continue
-        seen.add(pid)
-        ranked.append((entry.player, data.team_by_id[team_id], team_id))
-    ranked.sort(key=lambda item: -int(data.corrected_by_player_id.get(item[0].get("Id", "")) or item[0].get("OverallStats") or 0))
-    ranking_rows = "".join(f'<tr><td>{number}</td><td><a href="{esc(player_paths.get((team_id, player.get("Id","")), "#"))}">{esc(player.get("Name"))}</a></td><td><a href="{esc(team_paths.get(team_id, "#"))}">{esc(team.get("Name"))}</a></td><td>{esc(position_label(player.get("POS")))}</td><td>{esc(data.corrected_by_player_id.get(player.get("Id","")) or player.get("OverallStats") or "-")}</td></tr>' for number, (player, team, team_id) in enumerate(ranked[:100], 1))
-    fallback = f'<div id="rankings-content"><div class="js-prerender-fallback"><section class="guides-library-panel"><h2>Top 100 jugadores por media</h2><p>Vista inicial pre-renderizada. Los filtros y rankings avanzados se activan con JavaScript.</p><div class="table-responsive"><table class="static-stats-table"><thead><tr><th>#</th><th>Jugador</th><th>Equipo</th><th>Pos</th><th>Media</th></tr></thead><tbody>{ranking_rows}</tbody></table></div></section></div></div>'
-    source = re.sub(r'<div id="rankings-loading"[^>]*>', '<div id="rankings-loading" class="loading-inline" style="display:none">', source, count=1)
-    source = re.sub(r'<div id="rankings-content"[^>]*>[\s\S]*?</div>\s*(?=<div class="rankings-bottom-actions")', fallback + "\n", source, count=1)
-    if '<div id="rankings-content"></div>' in source:
-        source = source.replace('<div id="rankings-content"></div>', fallback, 1)
-    _write_other(result, output_root, Path("rankings.html"), source, write)
+    _write_other(result, output_root, Path("news/index.html"), source, write)
 
     status("generación compartida de Spider Patch")
     spider_files = generate_spider_patch(project_root, output_root, writer=write)
@@ -1450,6 +1235,12 @@ def generate_content_hubs(project_root: Path, output_root: Path, data, player_pa
 def validate_internal_links(project_root: Path, output_root: Path, files: list[Path], issues, notify, link_records: list[tuple[Path, str]] | None = None) -> None:
     href_re = re.compile(r'''href=["']([^"']+)["']''', re.IGNORECASE)
     broken: set[tuple[Path, str]] = set()
+    output_resolved = output_root.resolve()
+
+    def absolute(base: Path, path: str) -> Path:
+        """Como resolve(), sin consultar el disco: con más de un millón de enlaces cada consulta cuenta."""
+        return Path(os.path.normpath(os.path.join(os.path.abspath(base), path.lstrip("/"))))
+
     # El inventario de HTML generados evita miles de llamadas is_file(). Los
     # pocos destinos externos al lote (CSS, paginas fijas) se cachean aparte.
     output_inventory = {
@@ -1460,7 +1251,7 @@ def validate_internal_links(project_root: Path, output_root: Path, files: list[P
     link_verdict_cache: dict[tuple[str, str], bool] = {}
 
     def path_exists(path: str, is_directory_url: bool, base: Path) -> bool:
-        candidate = (base / path.lstrip("/")).resolve()
+        candidate = absolute(base, path)
         inventory_root = output_root if base == output_root or output_root in candidate.parents else project_root
         try:
             relative = candidate.relative_to(inventory_root).as_posix().casefold().rstrip("/")
@@ -1516,9 +1307,9 @@ def validate_internal_links(project_root: Path, output_root: Path, files: list[P
                 if not link_verdict_cache[verdict_key]:
                     broken.add((file_path, url))
                 continue
-            candidate = (base / path.lstrip("/")).resolve()
+            candidate = absolute(base, path)
             try:
-                candidate.relative_to(output_root.resolve())
+                candidate.relative_to(output_resolved)
             except ValueError:
                 continue
             if not path_exists(path, path.endswith("/"), base):

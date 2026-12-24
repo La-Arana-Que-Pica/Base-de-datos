@@ -1,0 +1,20 @@
+{
+  "name": "laqp-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build estatico para LAqP.website en GitHub Pages.",
+  "scripts": {
+    "build": "node Mantenimiento/build-site.js",
+    "build:builder-index": "python Generadores/generar_web.py --cli --builder-index-only",
+    "test": "python -m unittest discover -s Pruebas -v && node --test Pruebas/*.test.js",
+    "test:builder": "node --test Pruebas/squad-builder.test.js",
+    "test:scouting": "node --test Pruebas/scouting.test.js",
+    "validate-site": "node Mantenimiento/validate-site.js",
+    "build:guides": "node Mantenimiento/build-site.js --guides-only",
+    "test:guides": "node Pruebas/guides-library.browser.cjs",
+    "preview:guide-components": "python Pruebas/test_guide_components.py --preview",
+    "test:guide-components": "python Pruebas/test_guide_components.py -v && node --test Pruebas/guide-components.test.js",
+    "test:guide-components:browser": "python Pruebas/test_guide_components.py --preview && node Pruebas/guide-components.browser.cjs",
+    "test:media-calculator": "node --test Pruebas/media-calculator.test.js && node Pruebas/media-calculator.browser.cjs && python \"Pruebas/formula-medias/test_pes2018_overall.py\""
+  }
+}

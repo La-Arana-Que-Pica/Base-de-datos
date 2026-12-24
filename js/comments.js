@@ -1,555 +1,520 @@
 'use strict';
 
+/* Comentarios de jugadores, equipos, tácticas, DTs y descargas.
+ * Una consulta trae la página completa (autores, likes, menciones y primeras respuestas); después de cada
+ * acción se actualiza sólo el hilo afectado. Las reglas las aplica la base: supabase/comunidad/. */
 (function () {
-  if (window.LAQPComments) {
-    window.LAQPComments.mount();
-    return;
-  }
-  const PAGE_SIZE = 20;
+  if (window.LAQPComments) return window.LAQPComments.mount();
+  const C = window.LAQPCommunity;
+  const { el, button } = C;
   const MAX_LENGTH = 1000;
-  const state = {
-    host: null,
-    pageType: '',
-    pageId: '',
-    rows: [],
-    offset: 0,
-    hasMore: false,
-    visibleCount: 0,
-    busy: false,
-    replyTo: null,
-    editId: null,
-    hashTargetId: '',
-    hashTargetLoaded: false,
-    mountRevision: 0,
-  };
+  const TYPES = ['player', 'team', 'tactic', 'download', 'manager'];
+  const SORTS = [['recent', 'Más recientes'], ['oldest', 'Más antiguos'], ['likes', 'Con más likes']];
+  const state = { host: null, type: '', id: '', sort: 'recent', rows: [], total: 0, more: false, revision: 0, owner: undefined, staff: '' };
 
-  const client = () => window.LAQP_SUPABASE || null;
-  const currentUser = () => window.LAQPAuth?.user || null;
-  const currentProfile = () => window.LAQPAuth?.profile || null;
-
-  function node(tag, className, text) {
-    const item = document.createElement(tag);
-    if (className) item.className = className;
-    if (text !== undefined) item.textContent = text;
-    return item;
-  }
-
-  function button(text, className, handler) {
-    const item = node('button', className, text);
-    item.type = 'button';
-    item.addEventListener('click', handler);
-    return item;
-  }
-
-  function profileFor(row) {
-    if (Array.isArray(row.profile)) return row.profile[0] || {};
-    return row.profile || {};
-  }
-
-  function authorName(row) {
-    const author = profileFor(row);
-    return author.display_name || author.username || 'Usuario de LAqP';
-  }
-
-  function avatarUrl(row) {
-    const raw = String(profileFor(row).avatar_url || '');
-    if (/^\/assets\/avatars\/avatar-[1-4]\.svg$/.test(raw)) return raw;
-    if (/^https:\/\/lh3\.googleusercontent\.com\//i.test(raw)) return raw;
-    const projectUrl = window.LAQP_SUPABASE_CONFIG?.url || 'https://npyvbqzgcdoujfxefsdr.supabase.co';
-    if (raw.startsWith(`${projectUrl}/storage/v1/object/public/avatars/`)) return raw + '?v=' + Date.now();
-    return '/assets/avatars/avatar-1.svg';
-  }
-
-  function publicProfileUrl(userId) {
-    return `/perfil/?id=${encodeURIComponent(String(userId || ''))}`;
-  }
-
-  function formattedDate(value) {
-    try {
-      return new Intl.DateTimeFormat('es-AR', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
-    } catch {
-      return '';
-    }
-  }
-
-  function wasEdited(row) {
-    return row.updated_at && row.created_at && (new Date(row.updated_at).getTime() - new Date(row.created_at).getTime() > 1000);
-  }
-
-  function errorMessage(error, fallback) {
-    if (error) console.warn('[LAqP Comentarios]', error);
+  function errorText(error, fallback) {
     const message = String(error?.message || '').toLowerCase();
-    const code = String(error?.code || '');
-    if (code === '23505') return 'Ya reportaste este comentario.';
-    if (message.includes('demasiado rápido') || message.includes('too quickly')) return 'Esperá unos segundos antes de volver a publicar.';
-    if (message.includes('1000') || message.includes('too long')) return 'El comentario supera el límite de 1000 caracteres.';
-    if (message.includes('parent') || message.includes('respuesta')) return 'No se pudo responder a ese comentario.';
-    if (message.includes('fetch') || message.includes('network')) return 'Supabase no está disponible temporalmente. Probá de nuevo más tarde.';
-    return fallback;
+    if (String(error?.code) === '23505') return 'Ya reportaste este comentario.';
+    if (message.includes('demasiado rápido')) return 'Esperá unos segundos antes de volver a publicar.';
+    if (message.includes('comentario principal')) return 'No se pudo responder a ese comentario.';
+    return C.errorText(error, fallback);
   }
 
-  function commentSelect() {
-    return 'id,user_id,page_type,page_id,parent_id,content,status,created_at,updated_at,profile:profiles!comments_user_id_fkey(username,display_name,avatar_url)';
-  }
+  const hashTarget = () => location.hash.match(/^#comment-([0-9a-f-]{36})$/i)?.[1] || '';
+  const findRow = id => state.rows.find(row => row.id === id || row.replies.some(reply => reply.id === id));
 
-  function targetIdFromHash() {
-    const match = window.location.hash.match(/^#comment-([0-9a-f-]{36})$/i);
-    return match ? match[1] : '';
-  }
-
-  function focusHashTarget() {
-    if (!state.hashTargetId) return;
-    const target = document.getElementById(`comment-${state.hashTargetId}`);
-    if (!target) return;
-    target.classList.remove('is-highlighted');
-    void target.offsetWidth;
-    target.classList.add('is-highlighted');
-    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    window.setTimeout(() => target.classList.remove('is-highlighted'), 3600);
-  }
-
-  async function loadHashTarget() {
-    const revision = state.mountRevision;
-    const targetId = targetIdFromHash();
-    if (!targetId || !client()) return;
-    state.hashTargetId = targetId;
-    if (findComment(targetId)) {
-      state.hashTargetLoaded = true;
-      window.setTimeout(focusHashTarget, 40);
-      return;
+  // ── Texto con menciones: siempre texto plano, el vínculo sale del ID guardado ──
+  function paintContent(node, row) {
+    const byHandle = new Map((row.mentions || []).map(item => [item.handle.toLowerCase(), item]));
+    let rest = row.content;
+    const pattern = /@([A-Za-z0-9._]{3,24})/g;
+    let from = 0;
+    for (let match = pattern.exec(rest); match; match = pattern.exec(rest)) {
+      let handle = match[1].toLowerCase();
+      if (!byHandle.has(handle)) handle = handle.replace(/\.+$/, '');
+      const person = byHandle.get(handle);
+      if (!person) continue;
+      node.append(rest.slice(from, match.index));
+      const link = el('a', 'laqp-mention', `@${person.username}`);
+      link.href = C.profileUrl(person);
+      link.dir = 'ltr';
+      node.append(link);
+      from = match.index + 1 + handle.length;
     }
-    if (state.hashTargetLoaded) return;
-    state.hashTargetLoaded = true;
-    try {
-      const targetResult = await client()
-        .from('comments')
-        .select(commentSelect())
-        .eq('id', targetId)
-        .eq('page_type', state.pageType)
-        .eq('page_id', state.pageId)
-        .eq('status', 'visible')
-        .maybeSingle();
-      if (targetResult.error) throw targetResult.error;
-      if (revision !== state.mountRevision) return;
-      const target = targetResult.data;
-      if (!target) return;
-      const parentId = target.parent_id || target.id;
-      let parent = target.parent_id ? null : target;
-      if (!parent) {
-        const parentResult = await client()
-          .from('comments')
-          .select(commentSelect())
-          .eq('id', parentId)
-          .maybeSingle();
-        if (parentResult.error) throw parentResult.error;
-        if (revision !== state.mountRevision) return;
-        parent = parentResult.data;
-      }
-      if (!parent) return;
-      const repliesResult = await client()
-        .from('comments')
-        .select(commentSelect())
-        .eq('parent_id', parentId)
-        .order('created_at', { ascending: true });
-      if (repliesResult.error) throw repliesResult.error;
-      if (revision !== state.mountRevision) return;
-      const thread = { ...parent, replies: repliesResult.data || [] };
-      const existing = state.rows.findIndex(row => row.id === parentId);
-      if (existing >= 0) state.rows[existing] = thread;
-      else state.rows.unshift(thread);
-      render();
-      window.setTimeout(focusHashTarget, 40);
-    } catch (error) {
-      console.warn('[LAqP Comentarios] No se pudo cargar el comentario enlazado.', error);
-    }
+    node.append(rest.slice(from));
+    return node;
   }
 
-  async function fetchPage(reset = false) {
-    if (state.busy || !client()) return;
-    const revision = state.mountRevision;
-    state.busy = true;
-    if (reset) {
-      state.offset = 0;
-      state.rows = [];
-    }
-    renderLoading(reset ? 'Cargando comentarios…' : 'Cargando más…');
-    try {
-      const from = state.offset;
-      const to = from + PAGE_SIZE - 1;
-      const [mainResult, countResult] = await Promise.all([
-        client()
-          .from('comments')
-          .select(commentSelect())
-          .eq('page_type', state.pageType)
-          .eq('page_id', state.pageId)
-          .is('parent_id', null)
-          .order('created_at', { ascending: false })
-          .range(from, to),
-        client()
-          .from('comments')
-          .select('id', { count: 'exact', head: true })
-          .eq('page_type', state.pageType)
-          .eq('page_id', state.pageId)
-          .eq('status', 'visible'),
-      ]);
-      if (mainResult.error) throw mainResult.error;
-      if (countResult.error) throw countResult.error;
-      if (revision !== state.mountRevision) return;
-      const mains = mainResult.data || [];
-      const ids = mains.map(item => item.id);
-      let replies = [];
-      if (ids.length) {
-        const replyResult = await client()
-          .from('comments')
-          .select(commentSelect())
-          .in('parent_id', ids)
-          .order('created_at', { ascending: true });
-        if (replyResult.error) throw replyResult.error;
-        if (revision !== state.mountRevision) return;
-        replies = replyResult.data || [];
-      }
-      const byParent = new Map();
-      replies.forEach(reply => {
-        const values = byParent.get(reply.parent_id) || [];
-        values.push(reply);
-        byParent.set(reply.parent_id, values);
-      });
-      const combined = mains.map(item => ({ ...item, replies: byParent.get(item.id) || [] }));
-      if (reset) state.rows = combined;
-      else {
-        const loadedIds = new Set(state.rows.map(item => item.id));
-        state.rows = [...state.rows, ...combined.filter(item => !loadedIds.has(item.id))];
-      }
-      state.offset += mains.length;
-      state.hasMore = mains.length === PAGE_SIZE;
-      state.visibleCount = countResult.count || 0;
-      render();
-    } catch (error) {
-      if (revision === state.mountRevision) renderFailure(errorMessage(error, 'No pudimos cargar los comentarios.'));
-    } finally {
-      if (revision === state.mountRevision) {
-        state.busy = false;
-        if (targetIdFromHash()) void loadHashTarget();
-      }
-    }
-  }
-
-  function renderLoading(message) {
-    const list = state.host?.querySelector('[data-comments-list]');
-    if (!list) return;
-    if (!state.rows.length) list.replaceChildren(node('p', 'laqp-comments-state', message));
-    const more = state.host.querySelector('[data-comments-more]');
-    if (more) more.disabled = true;
-  }
-
-  function renderFailure(message) {
-    const list = state.host?.querySelector('[data-comments-list]');
-    if (!list) return;
-    const box = node('div', 'laqp-comments-state is-error');
-    box.append(node('p', '', message), button('Reintentar', 'laqp-secondary-button', () => fetchPage(true)));
-    list.replaceChildren(box);
-  }
-
-  function buildComposer() {
-    const wrapper = node('div', 'laqp-comment-composer');
-    if (!currentUser()) {
-      const prompt = node('div', 'laqp-comments-login');
-      prompt.append(node('p', '', 'Iniciá sesión para comentar'), button('Iniciar sesión', 'laqp-primary-button', () => window.LAQPAuth?.open('login')));
-      wrapper.appendChild(prompt);
-      return wrapper;
-    }
-    const author = node('div', 'laqp-composer-author');
-    const image = node('img');
-    image.src = avatarUrl({ profile: currentProfile() });
-    image.alt = '';
-    image.referrerPolicy = 'no-referrer';
-    image.addEventListener('error', () => { image.src = '/assets/avatars/avatar-1.svg'; }, { once: true });
-    author.append(image, node('strong', '', currentProfile()?.display_name || currentProfile()?.username || 'Tu comentario'));
-
-    const form = node('form', 'laqp-comment-form');
-    const context = node('div', 'laqp-composer-context');
-    context.hidden = true;
-    const contextText = node('span');
-    const cancel = button('Cancelar', '', () => {
-      state.replyTo = null;
-      state.editId = null;
-      render();
+  // ── Selector de personas al escribir @ ──────────────────────────────────
+  const found = new Map();
+  function mentionPicker(textarea, holder) {
+    const list = el('ul', 'laqp-mentions');
+    list.id = `laqp-mentions-${Math.random().toString(36).slice(2)}`;
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('aria-label', 'Mencionar a alguien');
+    list.hidden = true;
+    holder.append(list);
+    textarea.setAttribute('aria-autocomplete', 'list');
+    textarea.setAttribute('aria-controls', list.id);
+    let people = [];
+    let active = 0;
+    let timer;
+    let turn = 0;
+    const query = () => textarea.value.slice(0, textarea.selectionStart).match(/(?:^|[^A-Za-z0-9._@])@([A-Za-z0-9._]{0,24})$/)?.[1];
+    const close = () => { turn += 1; list.hidden = true; people = []; textarea.removeAttribute('aria-activedescendant'); };
+    const mark = index => {
+      active = (index + people.length) % people.length;
+      [...list.children].forEach((item, position) => item.setAttribute('aria-selected', String(position === active)));
+      list.children[active].scrollIntoView({ block: 'nearest' });
+      textarea.setAttribute('aria-activedescendant', list.children[active].id);
+    };
+    const choose = person => {
+      const caret = textarea.selectionStart;
+      const start = caret - query().length;
+      textarea.setRangeText(`${person.username} `, start, caret, 'end');
+      close();
+      textarea.focus();
+      textarea.dispatchEvent(new Event('input'));
+    };
+    const search = async text => {
+      const mine = ++turn;
+      const key = text.toLowerCase();
+      try {
+        if (!found.has(key)) found.set(key, await C.rpc('search_people', { p_query: text, p_mention: true }));
+      } catch (error) { console.warn('[LAqP Comentarios]', error); return; }
+      if (mine !== turn) return;
+      people = found.get(key);
+      if (!people.length) return close();
+      list.replaceChildren(...people.map((person, index) => {
+        const item = el('li');
+        item.id = `${list.id}-${index}`;
+        item.setAttribute('role', 'option');
+        const copy = el('span', 'laqp-person-copy');
+        const name = el('span', 'laqp-person-name');
+        name.append(C.raw('strong', '', C.displayName(person)));
+        const role = C.badge(person.role);
+        if (role) name.append(role);
+        copy.append(name, C.raw('small', '', `@${person.username}`));
+        item.append(C.avatar(person, 32), copy);
+        if (person.friend) item.append(el('span', 'laqp-mentions-friend', 'Amigo'));
+        // pointerdown: el campo no pierde el foco.
+        item.addEventListener('pointerdown', event => { event.preventDefault(); choose(person); });
+        return item;
+      }));
+      list.hidden = false;
+      mark(0);
+    };
+    textarea.addEventListener('input', () => {
+      clearTimeout(timer);
+      const text = query();
+      if (text === undefined) return close();
+      timer = setTimeout(() => search(text), found.has(text.toLowerCase()) ? 0 : 220);
     });
-    context.append(contextText, cancel);
-    const textarea = node('textarea');
+    textarea.addEventListener('blur', close);
+    textarea.addEventListener('keydown', event => {
+      if (list.hidden) return;
+      const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (step) { event.preventDefault(); mark(active + step); }
+      if (event.key === 'Enter' || event.key === 'Tab') { event.preventDefault(); choose(people[active]); }
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); }
+    });
+  }
+
+  // ── Formulario: comentar, responder o editar ────────────────────────────
+  function composer({ label, value = '', submitText, onSubmit, onCancel, focus }) {
+    const form = el('form', 'laqp-composer');
+    const holder = el('div', 'laqp-composer-field');
+    const textarea = el('textarea');
     textarea.name = 'content';
     textarea.maxLength = MAX_LENGTH;
-    textarea.rows = 4;
-    textarea.placeholder = 'Escribí tu comentario…';
-    textarea.required = true;
-    const footer = node('div', 'laqp-comment-form-footer');
-    const counter = node('span', '', `0/${MAX_LENGTH}`);
-    const submit = node('button', 'laqp-primary-button', 'Publicar');
-    submit.type = 'submit';
-    footer.append(counter, submit);
-    const message = node('p', 'laqp-form-message');
-    message.setAttribute('role', 'status');
-    textarea.addEventListener('input', () => { counter.textContent = `${textarea.value.length}/${MAX_LENGTH}`; });
-    form.addEventListener('submit', event => submitComment(event, textarea, submit, message));
-    form.append(context, textarea, footer, message);
-    wrapper.append(author, form);
-
-    if (state.replyTo) {
-      context.hidden = false;
-      contextText.textContent = `Respondiendo a ${authorName(state.replyTo)}`;
-      submit.textContent = 'Responder';
-      setTimeout(() => textarea.focus(), 0);
-    } else if (state.editId) {
-      const editing = findComment(state.editId);
-      context.hidden = false;
-      contextText.textContent = 'Editando tu comentario';
-      textarea.value = editing?.content || '';
-      counter.textContent = `${textarea.value.length}/${MAX_LENGTH}`;
-      submit.textContent = 'Guardar cambios';
-      setTimeout(() => textarea.focus(), 0);
-    }
-    return wrapper;
+    textarea.rows = 1;
+    textarea.dir = 'auto';
+    textarea.placeholder = label;
+    textarea.setAttribute('aria-label', label);
+    textarea.value = value;
+    holder.append(textarea);
+    const foot = el('div', 'laqp-composer-foot');
+    const counter = el('span', 'laqp-composer-count');
+    counter.dataset.noI18n = '';
+    const submit = el('button', 'laqp-primary-button', submitText);
+    const note = el('p', 'laqp-form-message');
+    note.setAttribute('role', 'status');
+    const grow = () => {
+      textarea.style.height = 'auto';
+      textarea.style.height = `${Math.min(textarea.scrollHeight + 2, 320)}px`;
+      counter.textContent = textarea.value.length > MAX_LENGTH * 0.8 ? `${textarea.value.length}/${MAX_LENGTH}` : '';
+      form.classList.toggle('is-active', Boolean(textarea.value) || document.activeElement === textarea);
+    };
+    textarea.addEventListener('input', grow);
+    textarea.addEventListener('focus', grow);
+    foot.append(counter);
+    if (onCancel) foot.append(button('Cancelar', 'laqp-secondary-button', onCancel));
+    foot.append(submit);
+    form.append(C.avatar(window.LAQPAuth.profile, 40), holder, foot, note);
+    mentionPicker(textarea, holder);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const content = textarea.value.trim();
+      const fail = text => { note.textContent = text; note.className = 'laqp-form-message is-error'; };
+      if (!content) return fail('Escribí un comentario antes de publicar.');
+      submit.disabled = true;
+      note.textContent = '';
+      try {
+        await onSubmit(content);
+        if (form.isConnected) { textarea.value = ''; textarea.blur(); grow(); }
+      } catch (error) { fail(errorText(error, 'No pudimos publicar el comentario.')); }
+      finally { submit.disabled = false; }
+    });
+    if (focus) setTimeout(() => { textarea.focus(); textarea.setSelectionRange(value.length, value.length); grow(); }, 0);
+    return form;
   }
 
-  function findComment(id) {
-    for (const row of state.rows) {
-      if (row.id === id) return row;
-      const reply = row.replies?.find(item => item.id === id);
-      if (reply) return reply;
-    }
-    return null;
-  }
-
-  async function submitComment(event, textarea, submit, message) {
-    event.preventDefault();
-    if (state.busy) return;
-    const content = textarea.value.trim();
-    if (!content) {
-      message.textContent = 'Escribí un comentario antes de publicar.';
-      message.className = 'laqp-form-message is-error';
+  function paintComposer() {
+    const slot = state.host.querySelector('[data-comments-composer]');
+    if (C.user() && window.LAQPAuth.profile) {
+      slot.replaceChildren(composer({
+        label: { player: '¿Qué opinás de este jugador?', team: '¿Qué opinás de este equipo?', manager: '¿Qué opinás de este DT?', tactic: '¿Qué te parece esta táctica?' }[state.type] || 'Sumate a la conversación…',
+        submitText: 'Publicar', onSubmit: content => publish(content),
+      }));
       return;
     }
-    if (content.length > MAX_LENGTH) {
-      message.textContent = 'El comentario supera el límite de 1000 caracteres.';
-      message.className = 'laqp-form-message is-error';
-      return;
-    }
-    state.busy = true;
-    submit.disabled = true;
-    message.textContent = state.editId ? 'Guardando…' : 'Publicando…';
-    message.className = 'laqp-form-message';
-    try {
-      let result;
-      if (state.editId) {
-        result = await client().from('comments').update({ content }).eq('id', state.editId);
-      } else {
-        result = await client().from('comments').insert({
-          user_id: currentUser().id,
-          page_type: state.pageType,
-          page_id: state.pageId,
-          parent_id: state.replyTo?.id || null,
-          content,
-        });
-      }
-      if (result.error) throw result.error;
-      state.replyTo = null;
-      state.editId = null;
-      state.busy = false;
-      await fetchPage(true);
-    } catch (error) {
-      message.textContent = errorMessage(error, state.editId ? 'No pudimos guardar los cambios.' : 'No pudimos publicar el comentario.');
-      message.className = 'laqp-form-message is-error';
-      state.busy = false;
-      submit.disabled = false;
-    }
+    const prompt = el('div', 'laqp-comments-login');
+    prompt.append(el('p', '', 'Iniciá sesión para sumarte a la conversación.'), button('Iniciar sesión', 'laqp-primary-button', () => window.LAQPAuth?.open('login')));
+    slot.replaceChildren(prompt);
   }
 
-  function buildComment(row, isReply = false) {
-    const article = node('article', `laqp-comment${isReply ? ' is-reply' : ''}`);
-    article.id = `comment-${row.id}`;
-    article.dataset.commentId = row.id;
-    const header = node('header', 'laqp-comment-header');
-    const avatar = node('img');
-    avatar.src = avatarUrl(row);
-    avatar.alt = '';
-    avatar.loading = 'lazy';
-    avatar.referrerPolicy = 'no-referrer';
-    avatar.addEventListener('error', () => { avatar.src = '/assets/avatars/avatar-1.svg'; }, { once: true });
-    const identity = node('div');
-    const canLinkAuthor = row.status !== 'deleted' && row.user_id && Object.keys(profileFor(row)).length > 0;
-    const author = node('strong', '', authorName(row));
-    if (canLinkAuthor) {
-      const avatarLink = node('a', 'laqp-comment-avatar-link');
-      avatarLink.href = publicProfileUrl(row.user_id);
-      avatarLink.setAttribute('aria-label', `Ver perfil de ${authorName(row)}`);
-      avatarLink.appendChild(avatar);
-      const nameLink = node('a', 'laqp-comment-author-link');
-      nameLink.href = publicProfileUrl(row.user_id);
-      nameLink.appendChild(author);
-      identity.append(nameLink, node('time', '', `${formattedDate(row.created_at)}${wasEdited(row) ? ' · editado' : ''}`));
-      header.append(avatarLink, identity);
+  async function publish(content, thread = null, target = null) {
+    const { data, error } = await C.client().from('comments').insert({
+      user_id: C.user().id, page_type: state.type, page_id: state.id, content,
+      parent_id: thread?.id || null,
+      ...(target && target.id !== thread.id ? { reply_to_id: target.id } : {}),
+    }).select('id').single();
+    if (error) throw error;
+    state.total += 1;
+    await refreshThread(data.id, !thread);
+    highlight(data.id);
+  }
+
+  // Vuelve a pedir un solo hilo y lo repinta en su lugar.
+  async function refreshThread(commentId, prepend = false) {
+    const thread = await C.rpc('get_comment_thread', { p_comment: commentId });
+    if (!thread || thread.page_type !== state.type || thread.page_id !== state.id) return false;
+    const index = state.rows.findIndex(row => row.id === thread.id);
+    const node = threadNode(thread);
+    const old = document.getElementById(`comment-${thread.id}`)?.closest('.laqp-thread');
+    if (index >= 0) state.rows[index] = thread; else state.rows.unshift(thread);
+    if (old) old.replaceWith(node);
+    else if (prepend || index < 0) list().prepend(node);
+    paintHeading();
+    return true;
+  }
+
+  // ── Un comentario ───────────────────────────────────────────────────────
+  function likeButton(row) {
+    const node = button('', 'laqp-like', async () => {
+      if (!C.user()) return window.LAQPAuth?.open('login');
+      node.disabled = true;
+      try { Object.assign(row, await C.rpc('set_comment_like', { p_comment: row.id, p_liked: !row.liked })); }
+      catch (error) { C.toast(errorText(error), true); }
+      node.disabled = false;
+      paint();
+    });
+    const paint = () => {
+      node.classList.toggle('is-liked', row.liked);
+      node.setAttribute('aria-pressed', String(row.liked));
+      node.setAttribute('aria-label', `Me gusta · ${row.like_count}`);
+      node.querySelector('span').textContent = row.like_count || '';
+    };
+    node.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 9 2.4c0 3.200-2 6.700-9 11.700Z"/></svg><span data-no-i18n></span>';
+    paint();
+    return node;
+  }
+
+  function menu(row, thread, article) {
+    const own = C.user()?.id === row.author?.id;
+    const details = el('details', 'laqp-comment-menu');
+    const summary = el('summary');
+    summary.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+    summary.setAttribute('aria-label', 'Más opciones');
+    const panel = el('div');
+    const add = (text, handler, danger) => panel.append(button(text, danger ? 'is-danger' : '', () => { details.open = false; handler(); }));
+    if (own) {
+      add('Editar', () => edit(row, thread, article));
+      add('Eliminar', () => remove(row, thread), true);
     } else {
-      identity.append(author, node('time', '', `${formattedDate(row.created_at)}${wasEdited(row) ? ' · editado' : ''}`));
-      header.append(avatar, identity);
+      add('Reportar', () => report(row));
+      if (row.author?.role !== 'admin') add('Bloquear', () => block(row.author));
+      if (state.staff && row.author?.role !== 'admin') {
+        add('Ocultar (moderación)', () => moderate(row, thread, 'hidden'), true);
+        add('Eliminar (moderación)', () => moderate(row, thread, 'deleted'), true);
+      }
     }
-    const body = node('p', 'laqp-comment-content');
+    details.append(summary, panel);
+    details.addEventListener('keydown', event => { if (event.key === 'Escape' && details.open) { details.open = false; summary.focus(); } });
+    return details;
+  }
+
+  function commentNode(row, thread) {
+    const article = el('article', 'laqp-comment');
+    article.id = `comment-${row.id}`;
+    if (row.author?.role === 'admin') article.classList.add('is-official');
     if (row.status === 'deleted') {
       article.classList.add('is-deleted');
-      body.textContent = 'Comentario eliminado';
-    } else {
-      // Texto plano deliberado: nunca se interpreta HTML del usuario.
-      body.textContent = row.content;
+      article.append(el('p', 'laqp-comment-content', 'Comentario eliminado'));
+      return article;
     }
-    article.append(header, body);
-
-    if (row.status === 'visible') {
-      const actions = node('div', 'laqp-comment-actions');
-      if (!isReply && currentUser()) {
-        actions.appendChild(button('Responder', '', () => { state.replyTo = row; state.editId = null; render(); scrollToComposer(); }));
-      }
-      if (currentUser()?.id === row.user_id) {
-        actions.append(
-          button('Editar', '', () => { state.editId = row.id; state.replyTo = null; render(); scrollToComposer(); }),
-          button('Eliminar', 'is-danger', () => deleteComment(row))
-        );
-      } else if (currentUser()) {
-        actions.appendChild(button('Reportar', '', () => openReport(row)));
-      }
-      article.appendChild(actions);
+    const face = el('a', 'laqp-comment-face');
+    face.href = C.profileUrl(row.author);
+    face.tabIndex = -1;
+    face.setAttribute('aria-hidden', 'true');
+    face.append(C.avatar(row.author, row === thread ? 44 : 34));
+    const body = el('div', 'laqp-comment-body');
+    const head = el('header', 'laqp-comment-head');
+    const name = el('a', 'laqp-comment-author');
+    name.href = C.profileUrl(row.author);
+    name.title = `@${row.author.username}`;
+    name.append(C.raw('strong', '', C.displayName(row.author)));
+    head.append(name);
+    const role = C.badge(row.author.role);
+    if (role) head.append(role);
+    const permalink = el('a', 'laqp-comment-date');
+    permalink.href = `${location.pathname}#comment-${row.id}`;
+    permalink.append(C.timeAgo(row.created_at));
+    head.append(permalink);
+    if (row.edited) head.append(el('small', '', 'editado'));
+    body.append(head, paintContent(C.raw('p', 'laqp-comment-content'), row));
+    if (row.status === 'hidden') body.append(el('span', 'laqp-status-pill is-hidden', 'Oculto por moderación'));
+    else {
+      const actions = el('div', 'laqp-comment-actions');
+      actions.append(likeButton(row), button('Responder', 'laqp-comment-reply', () => reply(row, thread)));
+      if (C.user()) actions.append(menu(row, thread, article));
+      body.append(actions);
     }
-
-    if (!isReply && row.replies?.length) {
-      const replies = node('div', 'laqp-comment-replies');
-      row.replies.forEach(reply => replies.appendChild(buildComment(reply, true)));
-      article.appendChild(replies);
-    }
+    article.append(face, body);
     return article;
   }
 
-  function scrollToComposer() {
-    state.host?.querySelector('.laqp-comment-composer')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  async function deleteComment(row) {
-    if (!window.confirm('¿Querés eliminar este comentario?')) return;
-    try {
-      const { error } = await client().from('comments').update({ status: 'deleted' }).eq('id', row.id);
-      if (error) throw error;
-      if (state.editId === row.id) state.editId = null;
-      await fetchPage(true);
-    } catch (error) {
-      window.alert(errorMessage(error, 'No pudimos eliminar el comentario.'));
+  function threadNode(thread) {
+    const root = el('div', 'laqp-thread');
+    root.dataset.thread = thread.id;
+    root.append(commentNode(thread, thread));
+    const replies = el('div', 'laqp-replies');
+    replies.append(...thread.replies.map(row => commentNode(row, thread)));
+    const missing = thread.reply_count - thread.replies.length;
+    if (missing > 0) {
+      const more = button(missing === 1 ? 'Ver 1 respuesta más' : `Ver ${missing} respuestas más`, 'laqp-quiet-button', async () => {
+        more.disabled = true;
+        try {
+          const rows = await C.rpc('get_replies', { p_parent: thread.id, p_offset: thread.replies.length });
+          thread.replies.push(...rows);
+          if (!rows.length) thread.reply_count = thread.replies.length;
+          root.replaceWith(threadNode(thread));
+        } catch (error) { C.toast(errorText(error), true); more.disabled = false; }
+      });
+      replies.append(more);
     }
+    root.append(replies, el('div', 'laqp-reply-slot'));
+    return root;
   }
 
-  function openReport(row) {
-    let modal = document.querySelector('#laqp-report-modal');
-    if (modal) modal.remove();
-    modal = node('div', 'laqp-report-modal');
-    modal.id = 'laqp-report-modal';
-    modal.innerHTML = `
-      <button class="laqp-auth-backdrop" type="button" aria-label="Cerrar"></button>
-      <form class="laqp-report-dialog" role="dialog" aria-modal="true" aria-labelledby="laqp-report-title">
-        <button class="laqp-auth-close" type="button" aria-label="Cerrar">×</button>
-        <span class="laqp-account-kicker">Moderación</span>
+  // ── Acciones ────────────────────────────────────────────────────────────
+  function reply(row, thread) {
+    if (!C.user()) return window.LAQPAuth?.open('login');
+    document.querySelectorAll('.laqp-reply-slot').forEach(slot => slot.replaceChildren());
+    const slot = list().querySelector(`[data-thread="${thread.id}"] > .laqp-reply-slot`);
+    const mention = row !== thread && row.author.id !== C.user().id ? `@${row.author.username} ` : '';
+    slot.append(composer({
+      label: 'Escribí tu respuesta…', value: mention, submitText: 'Responder', focus: true,
+      onCancel: () => slot.replaceChildren(), onSubmit: content => publish(content, thread, row),
+    }));
+  }
+
+  function edit(row, thread, article) {
+    const body = article.querySelector('.laqp-comment-body');
+    const restore = () => article.replaceWith(commentNode(row, thread));
+    body.replaceChildren(composer({
+      label: 'Editá tu comentario', value: row.content, submitText: 'Guardar cambios', focus: true, onCancel: restore,
+      onSubmit: async content => {
+        const { error } = await C.client().from('comments').update({ content }).eq('id', row.id);
+        if (error) throw error;
+        await refreshThread(row.id);
+      },
+    }));
+  }
+
+  function forget(row, thread) {
+    state.total = Math.max(0, state.total - 1);
+    row.status = 'deleted';
+    row.content = '';
+    if (row === thread && !thread.reply_count) {
+      state.rows = state.rows.filter(item => item !== thread);
+      list().querySelector(`[data-thread="${thread.id}"]`)?.remove();
+      if (!state.rows.length) paintList();
+    } else document.getElementById(`comment-${row.id}`)?.replaceWith(commentNode(row, thread));
+    paintHeading();
+  }
+
+  async function remove(row, thread) {
+    if (!window.confirm('¿Querés eliminar este comentario?')) return;
+    const { error } = await C.client().from('comments').update({ status: 'deleted' }).eq('id', row.id);
+    if (error) return C.toast(errorText(error, 'No pudimos eliminar el comentario.'), true);
+    forget(row, thread);
+  }
+
+  async function moderate(row, thread, status) {
+    if (!window.confirm(status === 'hidden' ? '¿Ocultar este comentario?' : '¿Eliminar este comentario? No se puede deshacer.')) return;
+    try { await C.rpc('mod_set_comment', { p_comment: row.id, p_status: status }); forget(row, thread); }
+    catch (error) { C.toast(errorText(error), true); }
+  }
+
+  async function block(person) {
+    if (!window.confirm('¿Querés bloquear a esta persona? Dejarán de ser amigos y no podrá responderte ni mencionarte.')) return;
+    try { await C.friendAction(person, 'block'); C.toast('Persona bloqueada.'); found.clear(); await load(); }
+    catch (error) { C.toast(errorText(error), true); }
+  }
+
+  function report(row) {
+    const dialog = el('dialog', 'laqp-report-dialog');
+    dialog.setAttribute('aria-labelledby', 'laqp-report-title');
+    dialog.innerHTML = `
+      <form>
         <h2 id="laqp-report-title">Reportar comentario</h2>
         <p>Elegí el motivo. El autor no verá quién realizó el reporte.</p>
         <label>Motivo<select name="reason" required><option value="spam">Spam</option><option value="harassment">Insultos/acoso</option><option value="inappropriate">Contenido inapropiado</option><option value="other">Otro</option></select></label>
-        <button class="laqp-primary-button" type="submit">Enviar reporte</button>
+        <div class="laqp-inline-actions"><button class="laqp-primary-button" type="submit">Enviar reporte</button><button class="laqp-secondary-button" type="button" data-close>Cancelar</button></div>
         <p class="laqp-form-message" role="status"></p>
       </form>`;
-    const close = () => modal.remove();
-    modal.querySelector('.laqp-auth-backdrop').addEventListener('click', close);
-    modal.querySelector('.laqp-auth-close').addEventListener('click', close);
-    modal.querySelector('form').addEventListener('submit', async event => {
+    dialog.addEventListener('close', () => dialog.remove());
+    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+    dialog.querySelector('form').addEventListener('submit', async event => {
       event.preventDefault();
-      const submit = event.currentTarget.querySelector('[type="submit"]');
-      const message = event.currentTarget.querySelector('.laqp-form-message');
+      const form = event.currentTarget;
+      const submit = form.querySelector('[type="submit"]');
       submit.disabled = true;
-      message.textContent = 'Enviando…';
-      try {
-        const { error } = await client().from('comment_reports').insert({
-          comment_id: row.id,
-          reporter_id: currentUser().id,
-          reason: event.currentTarget.reason.value,
-        });
-        if (error) throw error;
-        message.textContent = 'Reporte enviado. Gracias por avisar.';
-        message.className = 'laqp-form-message is-success';
-        setTimeout(close, 900);
-      } catch (error) {
-        message.textContent = errorMessage(error, 'No pudimos enviar el reporte.');
-        message.className = 'laqp-form-message is-error';
-        submit.disabled = false;
-      }
+      const { error } = await C.client().from('comment_reports').insert({ comment_id: row.id, reporter_id: C.user().id, reason: form.reason.value });
+      if (!error) { dialog.close(); C.toast('Reporte enviado. Gracias por avisar.'); return; }
+      const note = form.querySelector('.laqp-form-message');
+      note.textContent = errorText(error, 'No pudimos enviar el reporte.');
+      note.className = 'laqp-form-message is-error';
+      submit.disabled = false;
     });
-    document.body.appendChild(modal);
+    document.body.append(dialog);
+    dialog.showModal();
   }
 
-  function render() {
-    if (!state.host) return;
-    const title = state.host.querySelector('[data-comments-title]');
-    if (title) title.textContent = `Comentarios · ${state.visibleCount}`;
-    const composer = state.host.querySelector('[data-comments-composer]');
-    if (composer) composer.replaceChildren(buildComposer());
-    const list = state.host.querySelector('[data-comments-list]');
-    if (list) {
-      list.replaceChildren();
-      if (!state.rows.length) list.appendChild(node('p', 'laqp-comments-state', 'Todavía no hay comentarios. Sé la primera persona en comentar.'));
-      else state.rows.forEach(row => list.appendChild(buildComment(row)));
-    }
+  // ── Lista ───────────────────────────────────────────────────────────────
+  const list = () => state.host.querySelector('[data-comments-list]');
+
+  function paintHeading() {
+    const count = state.host.querySelector('[data-comments-count]');
+    count.textContent = String(state.total);
+    state.host.querySelector('.laqp-comments-sort').hidden = state.rows.length < 2;
+  }
+
+  function paintList() {
+    // Un comentario eliminado sólo se muestra si sostiene una conversación.
+    const rows = state.rows.filter(row => row.status !== 'deleted' || row.reply_count > 0);
+    list().replaceChildren(...(rows.length ? rows.map(threadNode)
+      : [el('p', 'laqp-empty', 'Todavía no hay comentarios. Abrí la conversación.')]));
+    paintHeading();
     const more = state.host.querySelector('[data-comments-more]');
-    if (more) {
-      more.hidden = !state.hasMore;
+    more.hidden = !state.more;
+    more.disabled = false;
+  }
+
+  async function load(after = null) {
+    const revision = after ? state.revision : ++state.revision;
+    const more = state.host.querySelector('[data-comments-more]');
+    more.disabled = true;
+    if (!after) list().replaceChildren(el('p', 'laqp-empty', 'Cargando comentarios…'));
+    try {
+      const page = await C.rpc('get_comments', { p_page_type: state.type, p_page_id: state.id, p_sort: state.sort, p_after: after });
+      if (revision !== state.revision) return;
+      const known = new Set(after ? state.rows.map(row => row.id) : []);
+      state.rows = [...(after ? state.rows : []), ...page.items.filter(row => !known.has(row.id))];
+      state.more = page.more;
+      state.cursor = page.items.at(-1)?.id || after;
+      if (page.total !== null) state.total = page.total;
+      paintList();
+      if (!after) void openTarget();
+    } catch (error) {
+      if (revision !== state.revision) return;
       more.disabled = false;
+      if (after) return C.toast(errorText(error, 'No pudimos cargar los comentarios.'), true);
+      list().replaceChildren(el('p', 'laqp-empty is-error', errorText(error, 'No pudimos cargar los comentarios.')), button('Reintentar', 'laqp-secondary-button', () => load()));
     }
+  }
+
+  function highlight(id) {
+    const node = document.getElementById(`comment-${id}`);
+    if (!node) return false;
+    document.querySelectorAll('.laqp-comment.is-highlighted').forEach(item => item.classList.remove('is-highlighted'));
+    node.classList.add('is-highlighted');
+    node.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => node.classList.remove('is-highlighted'), 4000);
+    return true;
+  }
+
+  // Enlace directo (#comment-…): si no está en la página cargada, se pide su conversación.
+  async function openTarget() {
+    const id = hashTarget();
+    if (!id || highlight(id)) return;
+    try {
+      if (await refreshThread(id)) highlight(id);
+      else C.toast('Ese comentario ya no está disponible.', true);
+    } catch (error) { console.warn('[LAqP Comentarios]', error); }
+  }
+
+  function build(host) {
+    host.classList.add('laqp-comments');
+    host.innerHTML = `
+      <header class="laqp-comments-heading">
+        <h2>Comentarios <b data-comments-count data-no-i18n></b></h2>
+        <label class="laqp-comments-sort" hidden><span>Ordenar por</span><select data-comments-sort></select></label>
+      </header>
+      <div data-comments-composer></div>
+      <div class="laqp-comments-list" data-comments-list></div>
+      <button class="laqp-secondary-button laqp-comments-more" type="button" data-comments-more hidden>Cargar más comentarios</button>`;
+    const sort = host.querySelector('[data-comments-sort]');
+    sort.append(...SORTS.map(([key, name]) => { const option = el('option', '', name); option.value = key; return option; }));
+    sort.value = state.sort;
+    sort.addEventListener('change', () => { state.sort = sort.value; void load(); });
+    host.querySelector('[data-comments-more]').addEventListener('click', () => load(state.cursor));
   }
 
   function mount() {
     const host = document.querySelector('[data-laqp-comments]');
-    if (!host || !client()) return;
-    const pageType = host.dataset.pageType || '';
-    const pageId = host.dataset.pageId || '';
-    if (!['player', 'team', 'tactic', 'download', 'manager'].includes(pageType) || !pageId) return;
-    if (state.host === host && state.pageType === pageType && state.pageId === pageId && host.dataset.laqpCommentsMounted === 'true') {
-      render();
-      if (targetIdFromHash()) void loadHashTarget();
-      return;
+    if (!host || !C.client()) return;
+    const { pageType = '', pageId = '' } = host.dataset;
+    if (!TYPES.includes(pageType) || !pageId) return;
+    const changed = state.host !== host || state.type !== pageType || state.id !== pageId;
+    if (changed) {
+      Object.assign(state, { host, type: pageType, id: pageId, rows: [], total: 0, more: false, owner: undefined });
+      build(host);
+      list().replaceChildren(el('p', 'laqp-empty', 'Cargando comentarios…'));
     }
-    state.mountRevision += 1;
-    state.host = host;
-    state.pageType = pageType;
-    state.pageId = pageId;
-    state.rows = [];
-    state.offset = 0;
-    state.hasMore = false;
-    state.visibleCount = 0;
-    state.busy = false;
-    state.replyTo = null;
-    state.editId = null;
-    state.hashTargetId = targetIdFromHash();
-    state.hashTargetLoaded = false;
-    host.classList.add('laqp-comments');
-    host.dataset.laqpCommentsMounted = 'true';
-    host.innerHTML = `
-      <header class="laqp-comments-heading"><div><span>Comunidad LAqP</span><h2 data-comments-title>Comentarios</h2></div><p>Opiniones y aportes de la comunidad.</p></header>
-      <div data-comments-composer></div>
-      <div class="laqp-comments-list" data-comments-list><p class="laqp-comments-state">Cargando comentarios…</p></div>
-      <button class="laqp-secondary-button laqp-comments-more" type="button" data-comments-more hidden>Cargar más comentarios</button>`;
-    host.querySelector('[data-comments-more]').addEventListener('click', () => fetchPage(false));
-    render();
-    void fetchPage(true);
+    // Se espera a conocer la sesión: así los likes propios llegan en la primera y única consulta.
+    if (!window.LAQPAuth?.ready) return;
+    const owner = `${C.user()?.id || ''}|${Boolean(window.LAQPAuth.profile)}`;
+    if (state.owner === owner) return;
+    state.owner = owner;
+    found.clear();
+    paintComposer();
+    void load();
+    state.staff = '';
+    if (C.user()) void C.client().from('staff_roles').select('role').eq('user_id', C.user().id).maybeSingle().then(({ data }) => {
+      if (!data?.role) return;
+      state.staff = data.role;
+      if (state.rows.length) paintList();
+    });
   }
 
   window.LAQPComments = Object.freeze({ mount });
-  document.addEventListener('laqp-auth-change', render);
-  document.addEventListener('laqp-profile-change', render);
+  document.addEventListener('laqp-auth-change', mount);
   document.addEventListener('laqp-social-refresh', mount);
-  window.addEventListener('hashchange', () => {
-    state.hashTargetId = targetIdFromHash();
-    state.hashTargetLoaded = false;
-    void loadHashTarget();
+  document.addEventListener('click', event => {
+    document.querySelectorAll('.laqp-comment-menu[open]').forEach(node => { if (!node.contains(event.target)) node.open = false; });
   });
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
-  else mount();
+  window.addEventListener('hashchange', () => { if (state.host?.isConnected) void openTarget(); });
+  mount();
 })();

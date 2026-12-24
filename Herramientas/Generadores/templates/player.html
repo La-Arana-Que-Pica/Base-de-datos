@@ -26,12 +26,8 @@
   <link rel="stylesheet" href="css/database-system.css?v=20261015faces">
   <link rel="icon" href="img/logo.webp" type="image/webp">
 </head>
-<body class="database-product player-context" style="{{CONTEXT_STYLE}}" data-player-context="{{PLAYER_CONTEXT}}" data-face-edited="{{FACE_EDITED}}">
-  <header id="header">
-    <a href="/index.html" class="header-logo-link"><img class="logo" width="64" height="64" src="img/logo.webp" alt="Logo LAqP"></a>
-    <div class="header-title">PES 2018 Actualizado <span>Stats y caras</span></div>
-    <nav class="header-nav" aria-label="Menú principal"><a class="header-nav-link" href="/downloads.html">Spider Patch</a><a class="header-nav-link" href="/database.html">Base de datos</a><a class="header-nav-link" href="/alineaciones.html">Creador de alineaciones</a><a class="header-nav-link" href="/miniface-studio.html">Miniface Studio</a><a class="header-nav-link" href="/guias.html">Guías</a></nav>
-  </header>
+<body class="database-product player-context" style="{{CONTEXT_STYLE}}" data-player-context="{{PLAYER_CONTEXT}}" data-face-edited="{{FACE_EDITED}}" data-face-origin="{{FACE_ORIGIN}}">
+  <header id="header" class="site-header-v2"></header>
   <main id="player-page">
     <div id="loading-overlay" class="js-hydration-loader" style="display:none">
       <div class="spinner"></div>
@@ -39,12 +35,7 @@
     </div>
     <div id="player-content">
       <div class="js-prerender-fallback">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="index.html" data-i18n="common.home">Inicio</a>
-          <a href="database.html" data-i18n="common.database">Base de datos</a>
-          <a href="{{TEAM_URL}}">{{TEAM_NAME}}</a>
-          <span>{{PLAYER_NAME}}</span>
-        </nav>
+        <div class="breadcrumb-row"><a class="back-btn spdb-back" href="{{TEAM_URL}}" data-spdb-back data-i18n="common.back">Volver</a></div>
         <article class="player-static-detail db-panel">
           <header class="player-static-header db-hero">
             <img data-player-id="{{PLAYER_ID}}" data-miniface-current-src="{{PLAYER_IMAGE_PATH}}" alt="Miniface de {{PLAYER_NAME}}" width="120" height="120" loading="eager">
@@ -52,11 +43,11 @@
             <div>
               <h1>{{PLAYER_NAME}}</h1>
               <p class="player-face-status{{FACE_STATUS_CLASS}}" data-i18n="{{FACE_STATUS_KEY}}" data-i18n-title="player.faceStatusHelp">{{FACE_STATUS_TEXT}}</p>
-              <p><a href="{{TEAM_URL}}">{{TEAM_NAME}}</a> · {{NATIONALITY}}</p>
+              <p><a href="{{TEAM_URL}}">{{TEAM_NAME}}</a> · <span data-i18n-map="countries" data-i18n-key="{{COUNTRY_ID}}">{{NATIONALITY}}</span></p>
               <div class="download-card-header">
                 <span class="download-platform-badge"><span data-i18n="common.overall">Media</span> {{OVERALL}}</span>
-                <span class="download-version-badge">{{POSITION}}</span>
-                <span class="download-version-badge">{{AGE}} años</span>
+                <span class="download-version-badge" data-i18n-map="positions" data-i18n-key="{{POSITION_KEY}}">{{POSITION}}</span>
+                <span class="download-version-badge">{{AGE}} <span data-i18n="common.years">años</span></span>
               </div>
             </div>
           </header>
@@ -65,17 +56,17 @@
               <h2 data-i18n="player.profilePes">Datos principales</h2>
               <ul>
                 <li>ID: {{PLAYER_ID}}</li>
-                <li>Nombre mostrado: {{SHIRT_NAME}}</li>
-                <li>Equipo: <a href="{{TEAM_URL}}">{{TEAM_NAME}}</a></li>
-                <li>Liga: {{LEAGUE_LINKS}}</li>
-                <li>Nacionalidad: {{NATIONALITY}} (ID {{COUNTRY_ID}})</li>
-                <li>Edad: {{AGE}} años</li>
-                <li>Posición: {{POSITION}}</li>
-                <li>Media: {{OVERALL}}</li>
-                <li>Altura: {{HEIGHT}} cm</li>
-                <li>Peso: {{WEIGHT}} kg</li>
-                <li>Pie hábil: {{FOOT}}</li>
-                <li>Dorsal: {{DORSAL}}</li>
+                <li><span data-i18n="spdb.shirtName">Nombre en la camiseta</span>: {{SHIRT_NAME}}</li>
+                <li><span data-i18n="common.team">Equipo</span>: <a href="{{TEAM_URL}}">{{TEAM_NAME}}</a></li>{{OTHER_TEAMS}}
+                <li><span data-i18n="common.competition">Competición</span>: {{LEAGUE_LINKS}}</li>
+                <li><span data-i18n="common.nationality">Nacionalidad</span>: <span data-i18n-map="countries" data-i18n-key="{{COUNTRY_ID}}">{{NATIONALITY}}</span></li>
+                <li><span data-i18n="common.age">Edad</span>: {{AGE}} <span data-i18n="common.years">años</span></li>
+                <li><span data-i18n="common.position">Posición</span>: <span data-i18n-map="positionNames" data-i18n-key="{{POSITION_KEY}}">{{POSITION}}</span></li>
+                <li><span data-i18n="common.overall">Media</span>: {{OVERALL}}</li>
+                <li><span data-i18n="common.height">Altura</span>: {{HEIGHT}} cm</li>
+                <li><span data-i18n="common.weight">Peso</span>: {{WEIGHT}} kg</li>
+                <li><span data-i18n="player.dominantFoot">Pie dominante</span>: <span data-i18n="{{FOOT_KEY}}">{{FOOT}}</span></li>
+                <li><span data-i18n="spdb.shirtNumber">Dorsal</span>: {{DORSAL}}</li>
               </ul>
             </div>
             <div>
@@ -83,9 +74,10 @@
               <table class="static-stats-table"><tbody>{{STATS_ROWS}}</tbody></table>
             </div>
           </section>
+          <!-- SPDB_EDITOR -->
           <details class="player-tech-details"><summary data-i18n="player.technicalData">Datos técnicos PES 2018</summary><dl>{{PES_TECH_ROWS}}</dl></details>
         </article>
-        <noscript><p>Esta ficha contiene los datos estaticos del jugador para PES 2018 actualizado.</p></noscript>
+        
       </div>
     </div>
     <section data-laqp-comments data-page-type="player" data-page-id="{{PLAYER_ID}}"></section>

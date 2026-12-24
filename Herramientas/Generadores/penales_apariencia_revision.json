@@ -1,0 +1,14 @@
+{
+  "_instrucciones": "Revisión visual de caras escaneadas (hojas de contacto de la sonda: frente/perfil/espalda). Solo se anota lo que la geometría y las texturas no permiten deducir de forma confiable: tipo de pelo (rulos, trenzas, rastas), vinchas y rodetes. Cada entrada se mezcla sobre hairStyle/beard calculados.",
+  "players": {
+    "34098": { "nota": "Modrić: pelo largo lacio hasta el cuello, vincha fina", "hairStyle": { "kind": "long", "band": true, "fringe": "side" } },
+    "108693": { "nota": "Saka: trenzas pegadas (cornrows) con puntas atrás", "hairStyle": { "kind": "braids", "back": 1 } },
+    "118381": { "nota": "Pedri: rulos arriba (rubio en el juego), costados rapados", "hairStyle": { "kind": "curly", "curly": true, "back": 0 } },
+    "118236": { "nota": "Vitinha: rulos abundantes, barba corta", "hairStyle": { "kind": "curly", "curly": true } },
+    "114640": { "nota": "Doué: rulos arriba con degradé", "hairStyle": { "kind": "curly", "curly": true } },
+    "110644": { "nota": "Raphinha: trenzas pegadas con colitas cortas, bigote fino", "hairStyle": { "kind": "braids", "back": 1, "sides": 1 } },
+    "114018": { "nota": "Olise: rastas atadas en colita, costados rapados", "hairStyle": { "kind": "dreads", "tail": true, "back": 0 } },
+    "117047": { "nota": "Vinícius: afro corto, barba completa", "hairStyle": { "kind": "curly", "curly": true } },
+    "109005": { "nota": "Kimmich: corto arriba, costados rapados", "hairStyle": { "kind": "short" } }
+  }
+}

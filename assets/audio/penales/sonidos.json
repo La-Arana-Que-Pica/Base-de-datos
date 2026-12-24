@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "_instrucciones": "Sonidos de Shootout Cup. Versiones optimizadas generadas con Herramientas/Generadores/procesar_audio_penales.py a partir de Herramientas/Recursos/Audio-Penales/originales (recorte, fundidos y nivelación). Cada entrada es un archivo de esta carpeta o un objeto { file, start, end, gain, fadeOut, crossfade, localOnly } (ver js/penales/systems/audio.js). Procedencia y licencias: Herramientas/Recursos/Audio-Penales/PROCEDENCIA.md. MÚSICA DE LOS MENÚS: una sola canción en bucle, en \"music\" (guardar el archivo como assets/audio/penales/menu-music.mp3; \"gain\" nivela su volumen; \"music\": null la desactiva). Si el archivo no existe, los menús quedan en silencio.",
+  "music": { "file": "menu-music.mp3", "gain": 1 },
+  "files": {
+    "crowd-ambience": [{ "file": "crowd-ambience.mp3", "crossfade": 2.5 }],
+    "whistle": ["whistle-1.mp3", "whistle-2.mp3"],
+    "kick": ["kick.mp3"],
+    "net": ["net.mp3"],
+    "post": ["post.mp3"],
+    "glove-catch": ["glove-catch-1.mp3", "glove-catch-2.mp3", "glove-catch-3.mp3"],
+    "crowd-goal": [{ "file": "local/crowd-goal.mp3", "localOnly": true }],
+    "crowd-miss": ["crowd-miss.mp3"]
+  }
+}

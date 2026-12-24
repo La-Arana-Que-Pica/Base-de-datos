@@ -12,34 +12,51 @@
   <script defer src="/js/consent-mode.js?v=20261113-ga4"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pagina no encontrada | LAqP.website</title>
-  <meta name="description" content="La pagina solicitada no existe o fue movida. Accede a la base de datos, guias, tacticas o descargas de LAqP.website." />
+  <title>Página no encontrada | LAqP</title>
+  <meta name="description" content="La página que buscás no existe o cambió de dirección." />
   <meta name="robots" content="noindex, follow" />
-  <link rel="canonical" href="https://laqp.website/404.html" />
   <link rel="stylesheet" href="css/style.css?v=20261002e" />
-  <link rel="icon" href="img/logo.webp" type="image/webp" />
+  <link rel="icon" href="/assets/images/portada/logo-96.webp" type="image/webp" />
 </head>
 <body>
   <header id="header">
-    <a href="/index.html" class="header-logo-link"><img class="logo" src="img/logo.webp" alt="Logo LAqP" /></a>
+    <a href="/" class="header-logo-link"><img class="logo" src="img/logo.webp" alt="LAqP" /></a>
     <div class="header-title"><span>404</span> LAqP.website</div>
-    <nav class="header-nav" aria-label="Menu principal"></nav>
+    <nav class="header-nav" aria-label="Menú principal"></nav>
   </header>
 
   <main class="legal-page">
     <section class="legal-hero">
-      <h1>Pagina no encontrada</h1>
-      <p>La URL que abriste no existe, fue movida o quedo desactualizada. Podes seguir navegando desde estas secciones principales.</p>
+      <h1 data-404="title">Página no encontrada</h1>
+      <p data-404="text">La página que abriste no existe o cambió de dirección. Podés seguir desde estas secciones.</p>
       <div class="seo-link-row">
-        <a href="database.html">Base de datos</a>
-        <a href="downloads.html">Spider Patch</a>
-        <a href="guias.html">Guias</a>
-        <a href="tactics.html">Tacticas</a>
-        <a href="contact.html">Contacto</a>
+        <a href="/spider-patch/">Spider Patch</a>
+        <a href="/spider-patch-db/">Spider Patch DB</a>
+        <a href="/games/" data-404="games">Juegos</a>
+        <a href="/guides/" data-404="guides">Guías</a>
+        <a href="/contact/" data-404="contact">Contacto</a>
       </div>
     </section>
   </main>
 
+  <script>
+    // GitHub Pages sirve este único archivo para todos los idiomas: se elige por la ruta pedida.
+    (function () {
+      var match = location.pathname.match(/^\/(en|pt|it|ar)(?=\/|$)/);
+      if (!match) return;
+      var lang = match[1], root = document.documentElement, texts = {
+        en: { title: 'Page not found', text: 'The page you opened doesn’t exist or has moved. You can carry on from these sections.', games: 'Games', guides: 'Guides', contact: 'Contact' },
+        pt: { title: 'Página não encontrada', text: 'A página que você abriu não existe ou mudou de endereço. Você pode continuar por estas seções.', games: 'Jogos', guides: 'Guias', contact: 'Contato' },
+        it: { title: 'Pagina non trovata', text: 'La pagina che hai aperto non esiste o ha cambiato indirizzo. Puoi continuare da queste sezioni.', games: 'Giochi', guides: 'Guide', contact: 'Contatti' },
+        ar: { title: 'الصفحة غير موجودة', text: 'الصفحة التي فتحتها غير موجودة أو تغيّر عنوانها. يمكنك المتابعة من هذه الأقسام.', games: 'الألعاب', guides: 'الأدلة', contact: 'اتصل بنا' }
+      }[lang];
+      root.lang = root.dataset.pageLanguage = lang;
+      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = texts.title + ' | LAqP';
+      document.querySelectorAll('[data-404]').forEach(function (node) { node.textContent = texts[node.dataset['404']]; });
+      document.querySelectorAll('.seo-link-row a').forEach(function (link) { link.setAttribute('href', '/' + lang + link.getAttribute('href')); });
+    })();
+  </script>
   <script src="js/i18n.js"></script>
   <script src="js/site.js"></script>
 </body>

@@ -1,0 +1,150 @@
+{
+  "format": "laqp.guide",
+  "schema_version": 1,
+  "guide": {
+    "id": "preparar-recursos-edicion-pes-2018",
+    "title": "Preparar recursos para editar PES 2018",
+    "description": "Una lista de preparación para organizar imágenes, respaldos y herramientas antes de una sesión de edición.",
+    "category": "Edición",
+    "author": "LAqP",
+    "date": "",
+    "updatedAt": "",
+    "readTime": "",
+    "locale": "es",
+    "status": "draft",
+    "visibility": "catalog",
+    "indexable": true,
+    "image": "",
+    "thumbnail": "",
+    "thumbnailPosition": "50% 40%",
+    "thumbnailFit": "cover",
+    "seo": {
+      "title": "Preparar recursos de edición para PES 2018 | LAqP",
+      "description": "Organizá tus referencias, copias de seguridad y herramientas antes de comenzar a editar.",
+      "image": ""
+    },
+    "related": [
+      "importar-kits-pes-2018"
+    ],
+    "tutorialIds": [],
+    "platforms": [
+      "PC"
+    ],
+    "showFaq": true,
+    "faq": [
+      [
+        "¿Es necesario completar las imágenes antes de importar?",
+        "No. Pueden incorporarse después desde la biblioteca del editor."
+      ]
+    ],
+    "blocks": [
+      {
+        "id": "preparacion",
+        "type": "section",
+        "title": "Antes de empezar",
+        "children": [
+          {
+            "id": "presentacion",
+            "type": "paragraph",
+            "text": "Reuní las referencias y conservá una copia de los archivos originales antes de trabajar."
+          },
+          {
+            "id": "materiales",
+            "type": "list",
+            "items": [
+              "Referencias visuales claras.",
+              "Carpeta de trabajo identificable.",
+              "Copia de los recursos originales."
+            ]
+          },
+          {
+            "id": "organizacion",
+            "type": "steps",
+            "items": [
+              "Separá los originales de los archivos de trabajo.",
+              "Identificá las imágenes que vas a utilizar.",
+              "Revisá qué herramientas necesita tu tarea."
+            ]
+          },
+          {
+            "id": "respaldo",
+            "type": "warning",
+            "title": "Conservá los originales",
+            "text": "Trabajá sobre copias para poder volver atrás si un resultado no es el esperado."
+          },
+          {
+            "id": "captura-carpetas",
+            "type": "image",
+            "src": "",
+            "alt": "Organización prevista de las carpetas de originales y trabajo.",
+            "caption": "Captura pendiente: mostrar las dos carpetas claramente identificadas.",
+            "width": "full"
+          },
+          {
+            "id": "observacion",
+            "type": "note",
+            "title": "Una guía en preparación",
+            "text": "Este ejemplo debe revisarse y completarse antes de publicarlo."
+          },
+          {
+            "id": "consejo",
+            "type": "tip",
+            "title": "Usá nombres claros",
+            "text": "Elegí nombres que permitan identificar para qué sirve cada recurso."
+          },
+          {
+            "id": "comprobaciones",
+            "type": "subsection",
+            "title": "Comprobar la carpeta",
+            "children": [
+              {
+                "id": "listar-archivos",
+                "type": "code",
+                "title": "Listar los archivos de una carpeta",
+                "language": "PowerShell",
+                "code": "Get-ChildItem -LiteralPath 'D:\\Mis Minifaces' -File"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "recursos",
+        "type": "section",
+        "title": "Recursos complementarios",
+        "children": [
+          {
+            "id": "herramientas",
+            "type": "download",
+            "name": "Herramientas para crear minifaces LAqP",
+            "url": "https://sharemods.com/cany3yze8rel/Herramientas_para_crear_Minifaces_LAqP.rar.html",
+            "text": "Consultá las instrucciones y los requisitos del paquete antes de utilizar sus herramientas.",
+            "size": ""
+          },
+          {
+            "id": "renombrar",
+            "type": "component",
+            "component": "generador-powershell-minifaces"
+          },
+          {
+            "id": "vistas",
+            "type": "gallery",
+            "columns": 2,
+            "images": [
+              {
+                "src": "",
+                "alt": "Vista prevista de los archivos originales.",
+                "caption": "Añadir una captura de los originales."
+              },
+              {
+                "src": "",
+                "alt": "Vista prevista de la carpeta de trabajo.",
+                "caption": "Añadir una captura de la carpeta de trabajo."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-11-08T07:53:18.507177+00:00",
+  "revision": 39,
+  "files": [
+    "Herramientas/Recursos/Guias/contenido.json",
+    "Herramientas/Recursos/Guias/publicado.json",
+    "articulo.html",
+    "database/guias.json",
+    "database/guides-search.json",
+    "guia/como-crear-minifaces-pes-2018-sin-photoshop/index.html",
+    "guia/consejos-crear-caras-pes-2018-editor-interno/index.html",
+    "guia/diferencia-option-file-parche-pes/index.html",
+    "guia/importar-kits-pes-2018/index.html",
+    "guia/instalar-option-file-pes-2018-2026/index.html",
+    "guia/sider-y-cpk-pes-2018/index.html",
+    "guia/sistema-medias-pes-2018/index.html",
+    "guias.html",
+    "index.html",
+    "js/articles-data.js",
+    "js/guides-legacy.js",
+    "sitemap.xml",
+    "tutorials.html"
+  ]
+}

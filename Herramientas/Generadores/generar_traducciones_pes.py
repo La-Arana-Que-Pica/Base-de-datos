@@ -247,21 +247,48 @@ def build_official_dictionary(source_dir: Path, spanish_reference: str | Path | 
                 messages[lang][key] = strategy[index]
 
     reference = _parse_spanish_reference(_spanish_reference_path(spanish_reference))
+    maps = {
+        "stats": stats,
+        "positions": positions,
+        "playingStyles": playing_styles,
+        "playerSkills": player_skills,
+        "comStyles": com_styles,
+        "appearanceFields": appearance,
+        "tacticValues": tactic_values,
+    }
+    meta = {
+        "source": "PES 2018 Editor V3.3 by ejogc327",
+        "languages": list(FILES),
+        "arabicAvailable": False,
+    }
+    # El árabe sale de la tabla de textos del juego (el Editor no lo incluye). Se agrega como
+    # idioma adicional: los mapas de ES/EN/PT/IT no cambian.
+    try:
+        from traducciones_arabe_pes import build_arabic
+        spanish_maps = {group: (reference.get(group) or values["es"]) for group, values in maps.items()}
+        arabic_maps, arabic_messages, non_official = build_arabic(
+            {group: values["en"] for group, values in maps.items()}, spanish_maps,
+            messages["en"], messages["es"],
+        )
+        for group, values in arabic_maps.items():
+            maps[group]["ar"] = values
+        messages["ar"] = arabic_messages
+        from traducciones_arabe_pes import build_extra_arabic
+        extra_maps, extra_non_official = build_extra_arabic()
+        for group, values in extra_maps.items():
+            maps.setdefault(group, {})["ar"] = values
+        non_official = [*non_official, *extra_non_official]
+        meta.update({
+            "languages": [*FILES, "ar"],
+            "arabicAvailable": True,
+            "arabicSource": "PES 2018 string/all.str (ara), alineado por clave con eng/spa",
+            "arabicNonOfficial": non_official,
+        })
+    except FileNotFoundError:
+        pass
     return {
-        "meta": {
-            "source": "PES 2018 Editor V3.3 by ejogc327",
-            "languages": list(FILES),
-            "arabicAvailable": False,
-        },
-        "maps": {
-            "stats": stats,
-            "positions": positions,
-            "playingStyles": playing_styles,
-            "playerSkills": player_skills,
-            "comStyles": com_styles,
-            "appearanceFields": appearance,
-            "tacticValues": tactic_values,
-        },
+        "meta": meta,
+        "maps": maps,
         "messages": messages,
         # Este bloque sólo reemplaza el idioma español en i18n.js. Los mapas
         # oficiales de EN/PT/IT continúan saliendo de sus TXT respectivos.

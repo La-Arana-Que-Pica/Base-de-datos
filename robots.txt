@@ -10,3 +10,7 @@ User-agent: Mediapartners-Google
 Allow: /
 
 Sitemap: https://laqp.website/sitemap.xml
+Sitemap: https://laqp.website/sitemap-spider-patch.xml
+Sitemap: https://laqp.website/sitemap-spider-patch-db.xml
+Sitemap: https://laqp.website/sitemap-spider-patch-db-players-1.xml
+Sitemap: https://laqp.website/sitemap-spider-patch-db-players-2.xml

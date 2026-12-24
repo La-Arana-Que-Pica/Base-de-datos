@@ -2,7 +2,7 @@
 
 (function () {
   const USERNAME_RE = /^[A-Za-z0-9._]{3,24}$/;
-  const DEFAULT_AVATAR = '/assets/avatars/avatar-1.svg';
+  const DEFAULT_AVATAR = '/assets/avatars/avatar-1.webp';
   const LOCAL_AVATARS = Object.freeze([
     '/assets/avatars/avatar-1.svg',
     '/assets/avatars/avatar-2.svg',
@@ -17,6 +17,7 @@
     profile: null,
     profileError: null,
     authError: null,
+    avatarCleanupPending: false,
     ready: false,
     mode: 'login',
   };
@@ -126,19 +127,6 @@
     return raw.startsWith(projectStoragePrefix());
   }
 
-  function safeUserStoragePath(avatarUrl, currentUserId) {
-    const raw = String(avatarUrl || '').trim();
-    const prefix = projectStoragePrefix();
-    if (!raw.startsWith(prefix) || !currentUserId) return null;
-    const subPath = raw.slice(prefix.length);
-    // Debe tener exactamente el formato <currentUserId>/<filename seguro>
-    const expectedPrefix = `${currentUserId}/`;
-    if (!subPath.startsWith(expectedPrefix)) return null;
-    const fileName = subPath.slice(expectedPrefix.length);
-    if (!/^[A-Za-z0-9._-]+$/.test(fileName)) return null;
-    return subPath;
-  }
-
   function safeAvatarUrl(value) {
     const raw = String(value || '').trim();
     if (!raw) return DEFAULT_AVATAR;
@@ -146,57 +134,11 @@
     return DEFAULT_AVATAR;
   }
 
-  // La URL persistida permanece canónica; la versión sólo se agrega al renderizar.
-  function avatarDisplayUrl(value) {
-    const url = safeAvatarUrl(value);
-    return isStorageAvatar(url) ? url + '?v=' + Date.now() : url;
-  }
-
-  async function avatarWebp(file) {
-    const source = URL.createObjectURL(file);
-    try {
-      const image = await new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error('No se pudo decodificar la imagen.'));
-        img.src = source;
-      });
-      const canvas = document.createElement('canvas');
-      canvas.width = image.naturalWidth;
-      canvas.height = image.naturalHeight;
-      const context = canvas.getContext('2d');
-      if (!context) throw new Error('No se pudo convertir la imagen.');
-      context.drawImage(image, 0, 0);
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.85));
-      if (!blob || blob.type !== 'image/webp') throw new Error('No se pudo convertir la imagen a WEBP.');
-      if (blob.size > 2 * 1024 * 1024) throw new Error('La imagen WEBP supera los 2 MB máximos permitidos.');
-      return blob;
-    } finally {
-      URL.revokeObjectURL(source);
-    }
-  }
-
-  async function cleanUserAvatars(storage, userId, keepPath) {
-    const obsolete = [];
-    // Reunir todas las páginas antes de borrar para no desplazar los offsets.
-    for (let offset = 0; ; offset += 100) {
-      const { data, error } = await storage.list(userId, {
-        limit: 100, offset, sortBy: { column: 'name', order: 'asc' },
-      });
-      if (error) throw error;
-      if (!Array.isArray(data)) throw new Error('No se pudo listar la carpeta de avatares.');
-      for (const item of data) {
-        if (!item.id || !/^[A-Za-z0-9._-]+$/.test(item.name)) continue;
-        const path = userId + '/' + item.name;
-        if (path !== keepPath) obsolete.push(path);
-      }
-      if (data.length < 100) break;
-    }
-    for (let offset = 0; offset < obsolete.length; offset += 100) {
-      const { error } = await storage.remove(obsolete.slice(offset, offset + 100));
-      if (error) throw error;
-    }
-  }
+  // Each upload has its own immutable URL; rendering must never change it.
+  // Los predeterminados se guardan como .svg (1,5 MB) y se muestran en su versión .webp (20 KB).
+  function avatarDisplayUrl(value) { return safeAvatarUrl(value).replace(/^(\/assets\/avatars\/avatar-[1-4])\.svg$/, '$1.webp'); }
+  const avatarTools = () => import('/js/avatar.mjs?v=20261223d');
+  let avatarMutationBusy = false;
 
   function isGoogleAvatar(value) {
     return GOOGLE_AVATAR_RE.test(String(value || '').trim());
@@ -211,13 +153,25 @@
     if (message.includes('already registered') || message.includes('user already registered')) return 'Ese correo ya tiene una cuenta.';
     if (message.includes('password') && (message.includes('weak') || message.includes('least'))) return 'La contraseña no cumple los requisitos mínimos.';
     if (message.includes('rate limit') || message.includes('too many')) return 'Hubo demasiados intentos. Esperá unos minutos y probá de nuevo.';
+    if (message.includes('username_reserved')) return 'Ese nombre está reservado para el equipo de LAqP.';
     if (message.includes('username_change_cooldown')) return 'No podés volver a cambiar tu nombre de usuario todavía.';
     if (code === '23505' || message.includes('duplicate') || message.includes('unique')) return 'Ese nombre de usuario ya está utilizado.';
     if (message.includes('fetch') || message.includes('network')) return 'No pudimos conectarnos. Revisá tu conexión e intentá otra vez.';
     return fallback;
   }
 
-  async function loadProfile() {
+  // Los avisos de sesión llegan juntos al entrar: comparten el mismo pedido.
+  let profileRequest = null;
+  function loadProfile() {
+    const owner = user()?.id || '';
+    if (profileRequest?.owner !== owner) {
+      const request = { owner, promise: fetchProfile().finally(() => { if (profileRequest === request) profileRequest = null; }) };
+      profileRequest = request;
+    }
+    return profileRequest.promise;
+  }
+
+  async function fetchProfile() {
     if (stagingEmailAuth()) { state.profile = null; state.profileError = null; return null; }
     if (!client() || !user()) {
       state.profile = null;
@@ -226,7 +180,7 @@
     }
     const { data, error } = await client()
       .from('profiles')
-      .select('id,username,display_name,avatar_url,bio,created_at')
+      .select('id,username,display_name,avatar_url,bio,created_at,fan_team_ids,national_team_id')
       .eq('id', user().id)
       .maybeSingle();
     if (error) throw error;
@@ -270,25 +224,8 @@
       node.textContent = 'Podés cambiar tu nombre de usuario.';
       return;
     }
-    const formatted = new Intl.DateTimeFormat('es-AR', { dateStyle: 'long' }).format(cooldown.nextChangeAt);
+    const formatted = new Intl.DateTimeFormat(window.LAQP_DATE_LOCALE || 'es-AR', { dateStyle: 'long' }).format(cooldown.nextChangeAt);
     node.textContent = `Podrás volver a cambiar tu nombre de usuario el ${formatted}. Los cambios sólo de mayúsculas/minúsculas siguen permitidos.`;
-  }
-
-  function confirmedAuthProviders(authUser) {
-    const providers = new Set();
-    (Array.isArray(authUser?.identities) ? authUser.identities : []).forEach(identity => {
-      if (identity?.provider) providers.add(String(identity.provider));
-    });
-    const metadataProviders = authUser?.app_metadata?.providers;
-    if (Array.isArray(metadataProviders)) metadataProviders.forEach(providerName => providers.add(String(providerName)));
-    if (authUser?.app_metadata?.provider) providers.add(String(authUser.app_metadata.provider));
-    return [...providers];
-  }
-
-  function authProviderLabel(providerName) {
-    if (providerName === 'email') return ['Correo electrónico', 'Identidad de correo confirmada por Supabase.'];
-    if (providerName === 'google') return ['Google', 'Cuenta de Google vinculada.'];
-    return [providerName, 'Método de acceso confirmado por Supabase.'];
   }
 
   function renderHeader() {
@@ -312,11 +249,12 @@
 
     if (!user()) {
       const sessionUnavailable = Boolean(state.authError);
-      const button = element('button', 'laqp-login-button', sessionUnavailable ? 'Reintentar cuenta' : 'Iniciar sesión');
+      const button = element('button', 'laqp-login-button', sessionUnavailable ? 'Reintentar' : 'Iniciar sesión');
       button.type = 'button';
       if (sessionUnavailable) button.addEventListener('click', () => refreshAuth('SESSION_RETRY'));
       else button.addEventListener('click', () => openModal('login'));
       root.appendChild(button);
+      emit('laqp-header-render');
       return;
     }
 
@@ -331,13 +269,18 @@
     summary.append(image, label);
     const menu = element('div', 'laqp-user-menu-panel');
     const accountLink = element('a', '', 'Mi cuenta');
-    accountLink.href = '/mi-cuenta.html';
+    accountLink.href = `${window.laqpHomeUrl?.() || '/'}account/`;
+    const activityLink = element('a', '', 'Mi actividad');
+    activityLink.href = `${accountLink.href}#activity`;
+    const settingsLink = element('a', '', 'Configuración');
+    settingsLink.href = `${accountLink.href}#settings`;
     const logout = element('button', '', 'Cerrar sesión');
     logout.type = 'button';
     logout.addEventListener('click', signOut);
-    menu.append(accountLink, logout);
+    menu.append(accountLink, activityLink, settingsLink, logout);
     details.append(summary, menu);
     root.appendChild(details);
+    emit('laqp-header-render');
   }
 
   function ensureModal() {
@@ -617,482 +560,62 @@
     if (!check.ok) throw new Error(check.message);
     const displayName = String(values.display_name || '').trim().slice(0, 60);
     const bio = String(values.bio || '').trim().slice(0, 280);
-    const avatar = String(values.avatar_url || DEFAULT_AVATAR).trim();
+    const avatar = String(values.avatar_url || LOCAL_AVATARS[0]).trim();
+    const fanTeams = [...new Set((values.fan_team_ids || []).filter(id => /^\d{1,9}$/.test(id)))].slice(0, 2);
+    const nationalTeam = /^\d{1,9}$/.test(values.national_team_id || '') ? values.national_team_id : null;
     const currentAvatar = String(state.profile?.avatar_url || '').trim();
     const keepsGoogleAvatar = isGoogleAvatar(currentAvatar) && avatar === currentAvatar;
     const keepsStorageAvatar = isStorageAvatar(currentAvatar) && avatar === currentAvatar;
     if (!LOCAL_AVATARS.includes(avatar) && !keepsGoogleAvatar && !keepsStorageAvatar) {
       throw new Error('Elegí uno de los avatares de LAqP disponibles o subí una foto de perfil.');
     }
-    const { data, error } = await client()
-      .from('profiles')
-      .update({ username: check.value, display_name: displayName || null, avatar_url: avatar || null, bio: bio || null })
-      .eq('id', user().id)
-      .select('id,username,display_name,avatar_url,bio,created_at')
-      .single();
-    if (error) throw error;
+    if (avatarMutationBusy) throw new Error('Esperá a que termine el cambio de foto.');
+    const owner = user().id;
+    avatarMutationBusy = true;
+    let data;
+    try {
+      const tools = await avatarTools();
+      const result = await tools.updateProfileAvatar(client(), owner, state.profile?.avatar_url ?? null,
+        { username: check.value, display_name: displayName || null, avatar_url: avatar || null, bio: bio || null, fan_team_ids: fanTeams, national_team_id: nationalTeam });
+      data = result.profile;
+      state.avatarCleanupPending = result.cleanupPending;
+      if (result.cleanupPending) console.warn('[LAqP Avatar] Limpieza pendiente de mantenimiento.');
+    } finally { avatarMutationBusy = false; }
+    if (user()?.id !== owner) throw new Error('La sesión cambió. Volvé a ingresar.');
     if (document.querySelector('[data-laqp-account-page]')) {
       data.username_changed_at = await loadOwnUsernameChangedAt();
     }
+    applyProfile(data);
+    return data;
+  }
+
+  // La página de cuenta vive en js/account-page.js: acá sólo se le avisa que cambió la sesión.
+  function renderAccountPage() {
+    if (document.querySelector('[data-laqp-account-page]')) emit('laqp-account-render', { user: user(), profile: state.profile });
+  }
+
+  function applyProfile(data) {
     state.profile = data;
     state.profileError = null;
     renderHeader();
     emit('laqp-profile-change', { profile: data });
-    return data;
   }
 
-  function renderAccountPage() {
-    const root = document.querySelector('[data-laqp-account-page]');
-    if (!root) return;
-    root.replaceChildren();
-    if (!state.ready) {
-      root.appendChild(element('p', 'laqp-account-state', 'Comprobando sesión…'));
-      return;
-    }
-    if (!user()) {
-      const card = element('section', 'laqp-account-empty');
-      const sessionUnavailable = Boolean(state.authError);
-      card.append(
-        element('h1', '', 'Mi cuenta'),
-        element('p', '', sessionUnavailable
-          ? 'No pudimos comprobar tu sesión. Tu cuenta no fue cerrada; revisá la conexión e intentá otra vez.'
-          : 'Iniciá sesión para ver y editar tu perfil.'),
-      );
-      const button = element('button', 'laqp-primary-button', sessionUnavailable ? 'Reintentar' : 'Iniciar sesión');
-      button.type = 'button';
-      if (sessionUnavailable) {
-        button.addEventListener('click', async () => {
-          button.disabled = true;
-          await refreshAuth('SESSION_RETRY');
-        });
-      } else {
-        button.addEventListener('click', () => openModal('login'));
-      }
-      card.appendChild(button);
-      root.appendChild(card);
-      return;
-    }
-
-    if (!state.profile) {
-      const card = element('section', 'laqp-account-empty');
-      card.append(
-        element('h1', '', 'Mi cuenta'),
-        element('p', '', 'Tu sesión sigue activa, pero no pudimos cargar los datos de tu perfil.'),
-      );
-      const retry = element('button', 'laqp-primary-button', 'Reintentar');
-      retry.type = 'button';
-      retry.addEventListener('click', async () => {
-        retry.disabled = true;
-        try {
-          await loadProfile();
-        } catch (error) {
-          console.warn('[LAqP Auth] No se pudo cargar el perfil.', error);
-          state.profile = null;
-          state.profileError = error;
-        } finally {
-          renderHeader();
-          renderAccountPage();
-        }
-      });
-      card.appendChild(retry);
-      root.appendChild(card);
-      return;
-    }
-
-    const shell = element('section', 'laqp-account-shell');
-    const heading = element('header', 'laqp-account-heading');
-    const headingCopy = element('div');
-    headingCopy.append(
-      element('span', 'laqp-account-kicker', 'Configuración'),
-      element('h1', '', 'Mi cuenta'),
-      element('p', '', 'Administrá tu perfil, revisá tu acceso y encontrá tu actividad en un solo lugar.'),
-    );
-    heading.appendChild(headingCopy);
-
-    const tabs = element('nav', 'laqp-account-tabs');
-    tabs.setAttribute('role', 'tablist');
-    tabs.setAttribute('aria-label', 'Secciones de Mi cuenta');
-    const panelDefinitions = [
-      ['profile', 'Perfil'],
-      ['security', 'Cuenta y seguridad'],
-      ['activity', 'Actividad'],
-    ];
-    const panels = new Map();
-    const tabButtons = new Map();
-    panelDefinitions.forEach(([name, label], index) => {
-      const button = element('button', 'laqp-account-tab', label);
-      button.type = 'button';
-      button.id = `laqp-account-tab-${name}`;
-      button.dataset.accountTab = name;
-      button.setAttribute('role', 'tab');
-      button.setAttribute('aria-controls', `laqp-account-panel-${name}`);
-      button.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
-      button.tabIndex = index === 0 ? 0 : -1;
-      tabs.appendChild(button);
-      tabButtons.set(name, button);
-    });
-
-    const panelWrap = element('div', 'laqp-account-panels');
-    panelDefinitions.forEach(([name], index) => {
-      const panel = element('section', 'laqp-account-panel');
-      panel.id = `laqp-account-panel-${name}`;
-      panel.dataset.accountPanel = name;
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', `laqp-account-tab-${name}`);
-      panel.hidden = index !== 0;
-      panels.set(name, panel);
-      panelWrap.appendChild(panel);
-    });
-
-    const activateTab = (name, focus = false) => {
-      panelDefinitions.forEach(([panelName]) => {
-        const active = panelName === name;
-        const button = tabButtons.get(panelName);
-        button.setAttribute('aria-selected', active ? 'true' : 'false');
-        button.tabIndex = active ? 0 : -1;
-        panels.get(panelName).hidden = !active;
-      });
-      if (focus) tabButtons.get(name)?.focus();
-    };
-    tabs.addEventListener('click', event => {
-      const button = event.target.closest('[data-account-tab]');
-      if (button) activateTab(button.dataset.accountTab);
-    });
-    tabs.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-      event.preventDefault();
-      const names = panelDefinitions.map(([name]) => name);
-      const current = names.indexOf(event.target.dataset.accountTab);
-      const next = event.key === 'Home'
-        ? 0
-        : event.key === 'End'
-          ? names.length - 1
-          : (current + (event.key === 'ArrowRight' ? 1 : -1) + names.length) % names.length;
-      activateTab(names[next], true);
-    });
-
-    const form = element('form', 'laqp-profile-editor');
-    form.innerHTML = `
-      <div class="laqp-profile-heading"><img alt=""><div><span>Perfil</span><h2>Tu identidad en LAqP</h2><p class="laqp-member-since"></p></div></div>
-      <div class="laqp-profile-grid">
-        <div class="laqp-profile-field"><label>Nombre de usuario<input name="username" maxlength="24" autocomplete="username" spellcheck="false" aria-describedby="laqp-username-cooldown" required></label><small id="laqp-username-cooldown" class="laqp-username-cooldown" data-username-cooldown></small></div>
-        <div class="laqp-profile-field"><label>Nombre visible<input name="display_name" maxlength="60" autocomplete="name"></label></div>
-        <fieldset class="laqp-avatar-picker is-wide"><legend>Avatar</legend><div data-avatar-options></div><input name="avatar_url" type="hidden"></fieldset>
-        <div class="laqp-avatar-custom-section is-wide">
-          <div class="laqp-avatar-custom-header">
-            <strong>Foto de perfil personalizada</strong>
-            <p class="laqp-avatar-custom-hint">JPG, PNG o WEBP (máx. 2 MB)</p>
-          </div>
-          <div class="laqp-avatar-custom-body">
-            <div class="laqp-avatar-preview-wrap">
-              <img class="laqp-avatar-preview" data-custom-avatar-preview alt="" src="/assets/avatars/avatar-1.svg">
-            </div>
-            <div class="laqp-avatar-custom-actions">
-              <input type="file" accept="image/jpeg,image/png,image/webp" class="laqp-file-input-hidden" data-avatar-file-input id="laqp-avatar-file">
-              <label for="laqp-avatar-file" class="laqp-secondary-button" style="cursor:pointer; display:inline-flex; align-items:center;">Elegir foto</label>
-              <button type="button" class="laqp-primary-button" data-avatar-upload-btn style="display:none;">Subir foto</button>
-              <button type="button" class="laqp-secondary-button" data-avatar-cancel-btn style="display:none;">Cancelar</button>
-              <button type="button" class="laqp-secondary-button" data-avatar-remove-btn style="display:none; color:var(--account-danger);">Eliminar foto personalizada</button>
-            </div>
-          </div>
-          <p class="laqp-form-message" data-avatar-custom-message role="status"></p>
-        </div>
-        <label class="is-wide">Bio<textarea name="bio" maxlength="280" rows="4"></textarea><small><span data-bio-count>0</span>/280</small></label>
-      </div>
-      <div class="laqp-profile-actions"><button class="laqp-primary-button" type="submit">Guardar cambios</button><a class="laqp-secondary-button laqp-button-link" data-public-profile-link>Ver perfil público</a></div>
-      <p class="laqp-form-message" data-profile-message role="status"></p>`;
-    const avatar = form.querySelector('.laqp-profile-heading img');
-    avatar.src = avatarDisplayUrl(state.profile?.avatar_url);
-    avatar.referrerPolicy = 'no-referrer';
-    avatar.addEventListener('error', () => { avatar.src = DEFAULT_AVATAR; }, { once: true });
-    form.username.value = state.profile?.username || '';
-    form.display_name.value = state.profile?.display_name || '';
-    const storedAvatar = String(state.profile?.avatar_url || '').trim();
-    form.avatar_url.value = safeAvatarUrl(storedAvatar);
-    const avatarOptions = form.querySelector('[data-avatar-options]');
-    const selectAvatar = value => {
-      form.avatar_url.value = value;
-      avatarOptions.querySelectorAll('[data-avatar-choice]').forEach(option => {
-        option.classList.toggle('is-selected', option.dataset.avatarChoice === value);
-        option.setAttribute('aria-pressed', option.dataset.avatarChoice === value ? 'true' : 'false');
-      });
-      avatar.src = avatarDisplayUrl(value);
-    };
-    const addAvatarChoice = (value, label) => {
-      const option = element('button', 'laqp-avatar-option');
-      option.type = 'button';
-      option.dataset.avatarChoice = value;
-      const image = element('img');
-      image.src = avatarDisplayUrl(value);
-      image.alt = '';
-      image.referrerPolicy = 'no-referrer';
-      image.addEventListener('error', () => { image.src = DEFAULT_AVATAR; }, { once: true });
-      option.append(image, element('span', '', label));
-      option.addEventListener('click', () => selectAvatar(value));
-      avatarOptions.appendChild(option);
-    };
-    if (isStorageAvatar(storedAvatar)) addAvatarChoice(storedAvatar, 'Foto personalizada');
-    if (isGoogleAvatar(storedAvatar)) addAvatarChoice(storedAvatar, 'Foto de Google');
-    LOCAL_AVATARS.forEach((value, index) => addAvatarChoice(value, `Avatar ${index + 1}`));
-    selectAvatar(form.avatar_url.value);
-
-    // Controles de foto personalizada
-    const customPreview = form.querySelector('[data-custom-avatar-preview]');
-    const fileInput = form.querySelector('[data-avatar-file-input]');
-    const uploadBtn = form.querySelector('[data-avatar-upload-btn]');
-    const cancelBtn = form.querySelector('[data-avatar-cancel-btn]');
-    const removeBtn = form.querySelector('[data-avatar-remove-btn]');
-    const customMsg = form.querySelector('[data-avatar-custom-message]');
-
-    const syncCustomPreview = () => {
-      const current = avatarDisplayUrl(state.profile?.avatar_url);
-      customPreview.src = current;
-      customPreview.addEventListener('error', () => { customPreview.src = DEFAULT_AVATAR; }, { once: true });
-      const hasCustom = isStorageAvatar(state.profile?.avatar_url);
-      removeBtn.style.display = hasCustom ? 'inline-flex' : 'none';
-      uploadBtn.style.display = 'none';
-      cancelBtn.style.display = 'none';
-      fileInput.value = '';
-    };
-    syncCustomPreview();
-
-    let pendingFile = null;
-    let pendingObjectUrl = null;
-
-    fileInput.addEventListener('change', async () => {
-      customMsg.textContent = '';
-      customMsg.className = 'laqp-form-message';
-      const file = fileInput.files?.[0];
-      if (!file) return;
-
-      const allowedMimes = ['image/jpeg', 'image/png', 'image/webp'];
-      if (!allowedMimes.includes(file.type)) {
-        customMsg.textContent = 'Formato no permitido. Elegí una imagen JPG, PNG o WEBP.';
-        customMsg.className = 'laqp-form-message is-error';
-        fileInput.value = '';
-        return;
-      }
-      if (file.size > 2 * 1024 * 1024) {
-        customMsg.textContent = 'La imagen supera los 2 MB máximos permitidos.';
-        customMsg.className = 'laqp-form-message is-error';
-        fileInput.value = '';
-        return;
-      }
-
-      // Validar decodificación real en el navegador
-      try {
-        const testUrl = URL.createObjectURL(file);
-        await new Promise((resolve, reject) => {
-          const testImg = new Image();
-          testImg.onload = () => resolve();
-          testImg.onerror = () => reject(new Error('decode_failed'));
-          testImg.src = testUrl;
-        });
-        if (pendingObjectUrl) URL.revokeObjectURL(pendingObjectUrl);
-        pendingObjectUrl = testUrl;
-        pendingFile = file;
-        customPreview.src = testUrl;
-        uploadBtn.style.display = 'inline-flex';
-        cancelBtn.style.display = 'inline-flex';
-        removeBtn.style.display = 'none';
-        customMsg.textContent = 'Vista previa lista. Hacé clic en "Subir foto" para guardarla.';
-        customMsg.className = 'laqp-form-message is-success';
-      } catch {
-        if (pendingObjectUrl) URL.revokeObjectURL(pendingObjectUrl);
-        pendingFile = null;
-        pendingObjectUrl = null;
-        customMsg.textContent = 'El archivo seleccionado no es una imagen válida o está dañado.';
-        customMsg.className = 'laqp-form-message is-error';
-        fileInput.value = '';
-        syncCustomPreview();
-      }
-    });
-
-    cancelBtn.addEventListener('click', () => {
-      if (pendingObjectUrl) URL.revokeObjectURL(pendingObjectUrl);
-      pendingFile = null;
-      pendingObjectUrl = null;
-      customMsg.textContent = '';
-      customMsg.className = 'laqp-form-message';
-      syncCustomPreview();
-    });
-
-    uploadBtn.addEventListener('click', async () => {
-      if (!pendingFile || !client() || !user()) return;
-      uploadBtn.disabled = true;
-      cancelBtn.disabled = true;
-      customMsg.textContent = 'Subiendo imagen…';
-      customMsg.className = 'laqp-form-message';
-
-      const userId = user().id;
-      const filePath = userId + '/avatar.webp';
-      const storage = client().storage.from('avatars');
-
-      try {
-        // 1. Subir la imagen nueva
-        const { error: uploadError } = await storage.upload(filePath, await avatarWebp(pendingFile), {
-          contentType: 'image/webp',
-          cacheControl: '0',
-          upsert: true,
-        });
-        if (uploadError) throw uploadError;
-
-        // 2. Obtener URL pública exacta
-        const { data: pubData } = client().storage.from('avatars').getPublicUrl(filePath);
-        const newPublicUrl = pubData?.publicUrl;
-        if (!newPublicUrl) throw new Error('No se pudo generar la URL de la imagen.');
-
-        // 3. Actualizar profiles.avatar_url
-        const { data: updatedProfile, error: profileError } = await client()
-          .from('profiles')
-          .update({ avatar_url: newPublicUrl })
-          .eq('id', userId)
-          .select('id,username,display_name,avatar_url,bio,created_at')
-          .single();
-
-        if (profileError) throw profileError;
-
-        // El perfil ya apunta al archivo estable: ahora limpiar sobrantes propios.
-        let cleanupError = null;
-        try {
-          await cleanUserAvatars(storage, userId, filePath);
-        } catch (err) {
-          cleanupError = err;
-          console.warn('[LAqP Storage] No se pudieron limpiar los avatares antiguos.', err);
-        }
-
-        if (pendingObjectUrl) URL.revokeObjectURL(pendingObjectUrl);
-        pendingFile = null;
-        pendingObjectUrl = null;
-
-        state.profile = updatedProfile;
-        state.profileError = null;
-        renderHeader();
-        emit('laqp-profile-change', { profile: updatedProfile });
-
-        customMsg.textContent = 'Foto de perfil actualizada con éxito.';
-        customMsg.className = 'laqp-form-message is-success';
-        renderAccountPage();
-        if (cleanupError) {
-          const message = document.querySelector('[data-avatar-custom-message]');
-          if (message) {
-            message.textContent = 'Foto actualizada. No pudimos borrar los avatares antiguos; volvé a subirla para reintentar.';
-            message.className = 'laqp-form-message is-error';
-          }
-        }
-      } catch (err) {
-        console.warn('[LAqP Storage]', err);
-        // Nunca borrar avatar.webp ante un fallo del perfil: puede estar en uso.
-        customMsg.textContent = humanError(err, 'No pudimos subir la foto de perfil.');
-        customMsg.className = 'laqp-form-message is-error';
-      } finally {
-        uploadBtn.disabled = false;
-        cancelBtn.disabled = false;
-      }
-    });
-
-    removeBtn.addEventListener('click', async () => {
-      const storagePath = safeUserStoragePath(state.profile?.avatar_url, user()?.id);
-      if (!storagePath || !client() || !user()) return;
-      if (!window.confirm('¿Querés eliminar tu foto de perfil personalizada y volver al avatar predeterminado?')) return;
-      removeBtn.disabled = true;
-      customMsg.textContent = 'Eliminando foto…';
-      customMsg.className = 'laqp-form-message';
-
-      try {
-        // 1. Actualizar perfil al avatar predeterminado
-        const { data: updatedProfile, error: profileError } = await client()
-          .from('profiles')
-          .update({ avatar_url: DEFAULT_AVATAR })
-          .eq('id', user().id)
-          .select('id,username,display_name,avatar_url,bio,created_at')
-          .single();
-
-        if (profileError) throw profileError;
-
-        // 2. Tras confirmar actualización del perfil, eliminar de Storage el archivo verificado
-        try {
-          await client().storage.from('avatars').remove([storagePath]);
-        } catch (rmErr) {
-          console.warn('[LAqP Storage] No se pudo borrar el archivo de Storage tras actualizar el perfil.', rmErr);
-        }
-
-        state.profile = updatedProfile;
-        state.profileError = null;
-        renderHeader();
-        emit('laqp-profile-change', { profile: updatedProfile });
-
-        customMsg.textContent = 'Foto personalizada eliminada.';
-        customMsg.className = 'laqp-form-message is-success';
-        renderAccountPage();
-      } catch (err) {
-        console.warn('[LAqP Storage]', err);
-        customMsg.textContent = humanError(err, 'No pudimos eliminar la foto de perfil.');
-        customMsg.className = 'laqp-form-message is-error';
-        removeBtn.disabled = false;
-      }
-    });
-
-    form.bio.value = state.profile?.bio || '';
-    form.querySelector('[data-bio-count]').textContent = String(form.bio.value.length);
-    form.querySelector('.laqp-member-since').textContent = state.profile?.created_at
-      ? `Miembro desde ${new Intl.DateTimeFormat('es-AR', { dateStyle: 'long' }).format(new Date(state.profile.created_at))}`
-      : 'Perfil de usuario';
-    form.querySelector('[data-public-profile-link]').href = `/perfil/?id=${encodeURIComponent(user().id)}`;
-    renderUsernameCooldown(form.querySelector('[data-username-cooldown]'));
-    form.bio.addEventListener('input', () => { form.querySelector('[data-bio-count]').textContent = String(form.bio.value.length); });
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      const message = form.querySelector('[data-profile-message]');
-      const button = form.querySelector('[type="submit"]');
-      button.disabled = true;
-      message.textContent = 'Guardando…';
-      message.className = 'laqp-form-message';
-      try {
-        await saveProfile(Object.fromEntries(new FormData(form)));
-        message.textContent = 'Perfil actualizado.';
-        message.className = 'laqp-form-message is-success';
-        avatar.src = avatarDisplayUrl(state.profile?.avatar_url);
-        form.username.value = state.profile?.username || form.username.value;
-        renderUsernameCooldown(form.querySelector('[data-username-cooldown]'));
-      } catch (error) {
-        const direct = error?.message?.startsWith('Usá ') || error?.message?.startsWith('Elegí uno');
-        message.textContent = direct ? error.message : humanError(error, 'No pudimos guardar el perfil.');
-        message.className = 'laqp-form-message is-error';
-      } finally {
-        button.disabled = false;
-      }
-    });
-
-    panels.get('profile').appendChild(form);
-
-    const securityPanel = panels.get('security');
-    const securityHeading = element('div', 'laqp-account-section-heading');
-    securityHeading.append(
-      element('span', 'laqp-account-kicker', 'Privacidad y acceso'),
-      element('h2', '', 'Cuenta y seguridad'),
-      element('p', '', 'Estos datos son privados y sólo se muestran dentro de Mi cuenta.'),
-    );
-    const securityFeatures = element('div', 'laqp-account-feature-root');
-    securityFeatures.dataset.laqpAccountSecurity = '';
-    securityFeatures.appendChild(element('p', 'laqp-account-state', 'Cargando seguridad…'));
-    securityPanel.append(securityHeading, securityFeatures);
-
-    const activityPanel = panels.get('activity');
-    const activityHeading = element('div', 'laqp-account-section-heading');
-    activityHeading.append(
-      element('span', 'laqp-account-kicker', 'Actividad'),
-      element('h2', '', 'Tu espacio en LAqP'),
-      element('p', '', 'Tu actividad y contenido guardado aparecerán acá.'),
-    );
-    const activityFeatures = element('div', 'laqp-account-feature-root');
-    activityFeatures.dataset.laqpAccountActivity = '';
-    activityFeatures.appendChild(element('p', 'laqp-account-state', 'Cargando actividad…'));
-    activityPanel.append(activityHeading, activityFeatures);
-
-    shell.append(heading, tabs, panelWrap);
-    root.appendChild(shell);
-    emit('laqp-account-render', { user: user(), profile: state.profile });
+  // Una sola mutación de foto por vez. canvas nulo: vuelve al avatar predeterminado.
+  async function changeAvatar(canvas) {
+    if (avatarMutationBusy || !client() || !user()) throw new Error('Esperá a que termine el cambio de foto.');
+    avatarMutationBusy = true;
+    try {
+      const tools = await avatarTools();
+      const owner = user().id;
+      const expected = state.profile?.avatar_url ?? null;
+      const result = canvas
+        ? await tools.uploadAvatar(client(), owner, await tools.encodeAvatar(canvas))
+        : await tools.updateProfileAvatar(client(), owner, expected, { avatar_url: LOCAL_AVATARS[0] });
+      if (user()?.id !== owner) throw new Error('La sesión cambió. Volvé a ingresar.');
+      applyProfile({ ...state.profile, ...result.profile });
+      return result;
+    } finally { avatarMutationBusy = false; }
   }
 
   async function refreshAuth(eventName = 'INITIAL_SESSION') {
@@ -1138,7 +661,9 @@
       }
       state.session = session || null;
       try {
-        state.profile = session ? await loadProfile() : null;
+        // Renovar la sesión o volver a la pestaña no cambia el perfil: no se vuelve a pedir.
+        const known = session && state.profile?.id === session.user.id && ['INITIAL_SESSION', 'SIGNED_IN', 'TOKEN_REFRESHED'].includes(event);
+        if (!known) state.profile = session ? await loadProfile() : null;
         if (!session) state.profileError = null;
       } catch (error) {
         console.warn('[LAqP Auth] No se pudo cargar el perfil.', error);
@@ -1193,6 +718,18 @@
     },
     saveProfile,
     validateUsername,
+    // Para js/account-page.js.
+    get failed() { return Boolean(state.authError); },
+    get cleanupPending() { return state.avatarCleanupPending; },
+    retry: () => refreshAuth('SESSION_RETRY'),
+    changeAvatar,
+    avatarTools,
+    avatarDisplayUrl,
+    localAvatars: LOCAL_AVATARS,
+    isStorageAvatar,
+    isGoogleAvatar,
+    renderUsernameCooldown,
+    humanError,
   });
   window.laqpAuthOpen = openModal;
   window.laqpCurrentUser = user;

@@ -1,0 +1,610 @@
+[
+[
+"Selecciones de Europa",
+"European national teams",
+"Seleções da Europa",
+"Nazionali europee",
+"منتخبات أوروبا",
+"js"
+],
+[
+"Selecciones de África",
+"African national teams",
+"Seleções da África",
+"Nazionali africane",
+"منتخبات أفريقيا",
+"js"
+],
+[
+"Selecciones de Norte y Centroamérica",
+"North and Central American national teams",
+"Seleções da América do Norte e Central",
+"Nazionali del Nord e Centro America",
+"منتخبات أمريكا الشمالية والوسطى",
+"js"
+],
+[
+"Selecciones de Sudamérica",
+"South American national teams",
+"Seleções da América do Sul",
+"Nazionali sudamericane",
+"منتخبات أمريكا الجنوبية",
+"js"
+],
+[
+"Selecciones de Asia/Oceanía",
+"Asian and Oceanian national teams",
+"Seleções da Ásia/Oceania",
+"Nazionali di Asia/Oceania",
+"منتخبات آسيا/أوقيانوسيا",
+"js"
+],
+[
+"Logo de {0}",
+"{0} logo",
+"Logo de {0}",
+"Logo di {0}",
+"شعار {0}",
+"js"
+],
+[
+"Miniface de {0}",
+"{0} miniface",
+"Miniface de {0}",
+"Miniface di {0}",
+"صورة {0}",
+"js"
+],
+[
+"Otros clubes de Europa",
+"Other European clubs",
+"Outros clubes da Europa",
+"Altri club europei",
+"أندية أوروبية أخرى",
+"js"
+],
+[
+"Otros clubes de Latinoamérica",
+"Other Latin American clubs",
+"Outros clubes da América Latina",
+"Altri club latinoamericani",
+"أندية أخرى من أمريكا اللاتينية",
+"js"
+],
+[
+"Equipos especiales",
+"Special teams",
+"Times especiais",
+"Squadre speciali",
+"فرق خاصة",
+"js"
+],
+[
+"ESPAÑA",
+"SPAIN",
+"ESPANHA",
+"SPAGNA",
+"إسبانيا",
+"js"
+],
+[
+"ALEMANIA",
+"GERMANY",
+"ALEMANHA",
+"GERMANIA",
+"ألمانيا",
+"js"
+],
+[
+"BÉLGICA",
+"BELGIUM",
+"BÉLGICA",
+"BELGIO",
+"بلجيكا",
+"js"
+],
+[
+"FRANCIA",
+"FRANCE",
+"FRANÇA",
+"FRANCIA",
+"فرنسا",
+"js"
+],
+[
+"ITALIA",
+"ITALY",
+"ITÁLIA",
+"ITALIA",
+"إيطاليا",
+"js"
+],
+[
+"INGLATERRA",
+"ENGLAND",
+"INGLATERRA",
+"INGHILTERRA",
+"إنجلترا",
+"js"
+],
+[
+"PORTUGAL",
+"PORTUGAL",
+"PORTUGAL",
+"PORTOGALLO",
+"البرتغال",
+"js"
+],
+[
+"HOLANDA",
+"NETHERLANDS",
+"HOLANDA",
+"OLANDA",
+"هولندا",
+"js"
+],
+[
+"CROACIA",
+"CROATIA",
+"CROÁCIA",
+"CROAZIA",
+"كرواتيا",
+"js"
+],
+[
+"SUIZA",
+"SWITZERLAND",
+"SUÍÇA",
+"SVIZZERA",
+"سويسرا",
+"js"
+],
+[
+"NORUEGA",
+"NORWAY",
+"NORUEGA",
+"NORVEGIA",
+"النرويج",
+"js"
+],
+[
+"AUSTRIA",
+"AUSTRIA",
+"ÁUSTRIA",
+"AUSTRIA",
+"النمسا",
+"js"
+],
+[
+"BOSNIA-HERZEGOVINA",
+"BOSNIA-HERZEGOVINA",
+"BÓSNIA-HERZEGOVINA",
+"BOSNIA-ERZEGOVINA",
+"البوسنة والهرسك",
+"js"
+],
+[
+"REPÚBLICA CHECA",
+"CZECH REPUBLIC",
+"REPÚBLICA TCHECA",
+"REPUBBLICA CECA",
+"التشيك",
+"js"
+],
+[
+"ESCOCIA",
+"SCOTLAND",
+"ESCÓCIA",
+"SCOZIA",
+"اسكتلندا",
+"js"
+],
+[
+"SUECIA",
+"SWEDEN",
+"SUÉCIA",
+"SVEZIA",
+"السويد",
+"js"
+],
+[
+"TURQUÍA",
+"TURKEY",
+"TURQUIA",
+"TURCHIA",
+"تركيا",
+"js"
+],
+[
+"POLONIA",
+"POLAND",
+"POLÔNIA",
+"POLONIA",
+"بولندا",
+"js"
+],
+[
+"SENEGAL",
+"SENEGAL",
+"SENEGAL",
+"SENEGAL",
+"السنغال",
+"js"
+],
+[
+"MARRUECOS",
+"MOROCCO",
+"MARROCOS",
+"MAROCCO",
+"المغرب",
+"js"
+],
+[
+"ARGELIA",
+"ALGERIA",
+"ARGÉLIA",
+"ALGERIA",
+"الجزائر",
+"js"
+],
+[
+"COSTA DE MARFIL",
+"IVORY COAST",
+"COSTA DO MARFIM",
+"COSTA D’AVORIO",
+"ساحل العاج",
+"js"
+],
+[
+"EGIPTO",
+"EGYPT",
+"EGITO",
+"EGITTO",
+"مصر",
+"js"
+],
+[
+"GHANA",
+"GHANA",
+"GANA",
+"GHANA",
+"غانا",
+"js"
+],
+[
+"SUDÁFRICA",
+"SOUTH AFRICA",
+"ÁFRICA DO SUL",
+"SUDAFRICA",
+"جنوب أفريقيا",
+"js"
+],
+[
+"TÚNEZ",
+"TUNISIA",
+"TUNÍSIA",
+"TUNISIA",
+"تونس",
+"js"
+],
+[
+"ESTADOS UNIDOS",
+"UNITED STATES",
+"ESTADOS UNIDOS",
+"STATI UNITI",
+"الولايات المتحدة",
+"js"
+],
+[
+"MÉXICO",
+"MEXICO",
+"MÉXICO",
+"MESSICO",
+"المكسيك",
+"js"
+],
+[
+"PANAMÁ",
+"PANAMA",
+"PANAMÁ",
+"PANAMA",
+"بنما",
+"js"
+],
+[
+"ARGENTINA",
+"ARGENTINA",
+"ARGENTINA",
+"ARGENTINA",
+"الأرجنتين",
+"js"
+],
+[
+"BOLIVIA",
+"BOLIVIA",
+"BOLÍVIA",
+"BOLIVIA",
+"بوليفيا",
+"js"
+],
+[
+"BRASIL",
+"BRAZIL",
+"BRASIL",
+"BRASILE",
+"البرازيل",
+"js"
+],
+[
+"CHILE",
+"CHILE",
+"CHILE",
+"CILE",
+"تشيلي",
+"js"
+],
+[
+"COLOMBIA",
+"COLOMBIA",
+"COLÔMBIA",
+"COLOMBIA",
+"كولومبيا",
+"js"
+],
+[
+"ECUADOR",
+"ECUADOR",
+"EQUADOR",
+"ECUADOR",
+"الإكوادور",
+"js"
+],
+[
+"PARAGUAY",
+"PARAGUAY",
+"PARAGUAI",
+"PARAGUAY",
+"باراغواي",
+"js"
+],
+[
+"PERÚ",
+"PERU",
+"PERU",
+"PERÙ",
+"بيرو",
+"js"
+],
+[
+"URUGUAY",
+"URUGUAY",
+"URUGUAI",
+"URUGUAY",
+"أوروغواي",
+"js"
+],
+[
+"VENEZUELA",
+"VENEZUELA",
+"VENEZUELA",
+"VENEZUELA",
+"فنزويلا",
+"js"
+],
+[
+"JAPÓN",
+"JAPAN",
+"JAPÃO",
+"GIAPPONE",
+"اليابان",
+"js"
+],
+[
+"COREA DEL SUR",
+"SOUTH KOREA",
+"COREIA DO SUL",
+"COREA DEL SUD",
+"كوريا الجنوبية",
+"js"
+],
+[
+"AUSTRALIA",
+"AUSTRALIA",
+"AUSTRÁLIA",
+"AUSTRALIA",
+"أستراليا",
+"js"
+],
+[
+"IRÁN",
+"IRAN",
+"IRÃ",
+"IRAN",
+"إيران",
+"js"
+],
+[
+"IRAK",
+"IRAQ",
+"IRAQUE",
+"IRAQ",
+"العراق",
+"js"
+],
+[
+"JORDANIA",
+"JORDAN",
+"JORDÂNIA",
+"GIORDANIA",
+"الأردن",
+"js"
+],
+[
+"QATAR",
+"QATAR",
+"CATAR",
+"QATAR",
+"قطر",
+"js"
+],
+[
+"ARABIA SAUDITA",
+"SAUDI ARABIA",
+"ARÁBIA SAUDITA",
+"ARABIA SAUDITA",
+"السعودية",
+"js"
+],
+[
+"UZBEKISTÁN",
+"UZBEKISTAN",
+"UZBEQUISTÃO",
+"UZBEKISTAN",
+"أوزبكستان",
+"js"
+],
+[
+"NUEVA ZELANDA",
+"NEW ZEALAND",
+"NOVA ZELÂNDIA",
+"NUOVA ZELANDA",
+"نيوزيلندا",
+"js"
+],
+[
+"Escudo de {0}",
+"{0} badge",
+"Escudo de {0}",
+"Stemma di {0}",
+"شعار {0}",
+"js"
+],
+[
+"Menú principal",
+"Main menu",
+"Menu principal",
+"Menu principale",
+"القائمة الرئيسية",
+"js"
+],
+[
+"Volver al inicio de LAqP.website",
+"Back to the LAqP.website home page",
+"Voltar ao início do LAqP.website",
+"Torna alla home di LAqP.website",
+"العودة إلى الصفحة الرئيسية لـ LAqP.website",
+"js"
+],
+[
+"Cargando base de datos...",
+"Loading database...",
+"Carregando base de dados...",
+"Caricamento database...",
+"جارٍ تحميل قاعدة البيانات...",
+"js"
+],
+[
+"{0}: Local",
+"{0}: Home",
+"{0}: Titular",
+"{0}: Casa",
+"{0}: طقم الأرض",
+"js"
+],
+[
+"{0}: Visitante",
+"{0}: Away",
+"{0}: Reserva",
+"{0}: Trasferta",
+"{0}: طقم الضيوف",
+"js"
+],
+[
+"{0}: Arquero",
+"{0}: Goalkeeper",
+"{0}: Goleiro",
+"{0}: Portiere",
+"{0}: طقم الحارس",
+"js"
+],
+[
+"{0}: Arquero kit 2",
+"{0}: Goalkeeper kit 2",
+"{0}: Goleiro uniforme 2",
+"{0}: Portiere divisa 2",
+"{0}: طقم الحارس 2",
+"js"
+],
+[
+"{0}: Arquero kit 3",
+"{0}: Goalkeeper kit 3",
+"{0}: Goleiro uniforme 3",
+"{0}: Portiere divisa 3",
+"{0}: طقم الحارس 3",
+"js"
+],
+[
+"{0}: Arquero kit 4",
+"{0}: Goalkeeper kit 4",
+"{0}: Goleiro uniforme 4",
+"{0}: Portiere divisa 4",
+"{0}: طقم الحارس 4",
+"js"
+],
+[
+"Animación de carrera (cuerpo)",
+"Running animation (body)",
+"Animação de corrida (corpo)",
+"Animazione di corsa (corpo)",
+"حركة الجري (الجسم)",
+"js"
+],
+[
+"Animación de carrera (brazos)",
+"Running animation (arms)",
+"Animação de corrida (braços)",
+"Animazione di corsa (braccia)",
+"حركة الجري (الذراعان)",
+"js"
+],
+[
+"Animación de regate (cuerpo)",
+"Dribbling animation (body)",
+"Animação de drible (corpo)",
+"Animazione di dribbling (corpo)",
+"حركة المراوغة (الجسم)",
+"js"
+],
+[
+"Animación de regate (brazos)",
+"Dribbling animation (arms)",
+"Animação de drible (braços)",
+"Animazione di dribbling (braccia)",
+"حركة المراوغة (الذراعان)",
+"js"
+],
+[
+"{0}: Tercer kit",
+"{0}: Third kit",
+"{0}: Terceiro uniforme",
+"{0}: Terza divisa",
+"{0}: الطقم الثالث",
+"js"
+],
+[
+"{0}: Cuarto kit",
+"{0}: Fourth kit",
+"{0}: Quarto uniforme",
+"{0}: Quarta divisa",
+"{0}: الطقم الرابع",
+"js"
+],
+[
+"Radar de {0}",
+"{0} radar chart",
+"Radar de {0}",
+"Radar di {0}",
+"مخطط قدرات {0}",
+"js"
+]
+]

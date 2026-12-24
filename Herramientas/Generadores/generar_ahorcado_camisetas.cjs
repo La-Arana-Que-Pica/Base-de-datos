@@ -8,14 +8,14 @@
  *   database/All players exported.csv       → columna Shirt
  * Escribe:
  *   database/ahorcado-camisetas.json        → { id: camiseta } sólo para esos nombres
- *   Herramientas/Salidas/logs/ahorcado-exclusiones.json → motivos de exclusión y avisos
+ *   LAqP-externo/Salidas/<proyecto>/logs/ahorcado-exclusiones.json → motivos de exclusión y avisos
  *
  * Uso: node Herramientas/Generadores/generar_ahorcado_camisetas.cjs
  * Volver a ejecutarlo después de regenerar la base de datos.
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const core = require('../../js/ahorcado-core.js');
+const core = require('../../js/hangman/ahorcado-core.js');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 
@@ -83,7 +83,7 @@ function build(root = ROOT) {
     excludedPlayers: db.excluded,
     warnings: db.warnings,
   };
-  const logDir = path.join(root, 'Herramientas', 'Salidas', 'logs');
+  const logDir = path.join(require('../Pruebas/externo.cjs').SALIDAS, 'logs');
   fs.mkdirSync(logDir, { recursive: true });
   fs.writeFileSync(path.join(logDir, 'ahorcado-exclusiones.json'), JSON.stringify(report, null, 2) + '\n');
   return { output, report };

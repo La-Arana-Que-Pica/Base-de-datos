@@ -1,0 +1,309 @@
+﻿ID;Liga;Categoria;Jugador;Club;Puesto;Temporada;OVR;Estado;Accion;Jugador_original;OVR_original;Motivo;Fuente
+1;Argentina;Joya;Nicolás Bolcato;Independiente Rivadavia;GK;Proyección 2026/27;82;ACTIVO;MANTENER;Nicolás Bolcato;82;;
+2;Argentina;Joya;Ignacio Ovando;Rosario Central;CB;Proyección 2026/27;82;ACTIVO;MANTENER;Ignacio Ovando;82;;
+3;Argentina;Joya;Thiago Silvero;Vélez;CB;Proyección 2026/27;79;ACTIVO;MANTENER;Thiago Silvero;79;;
+4;Argentina;Joya;Lautaro Vargas;Unión;RB;Proyección 2026/27;82;ACTIVO;MANTENER;Lautaro Vargas;82;;
+5;Argentina;Joya;Alexandro Maidana;Talleres;LB;Proyección 2026/27;79;ACTIVO;MANTENER;Alexandro Maidana;79;;
+6;Argentina;Joya;Jerónimo Gómez Mattar;Newell's;CMF;Proyección 2026/27;77;ACTIVO;MANTENER;Jerónimo Gómez Mattar;77;;
+7;Argentina;Joya;Matías Gallardo;Instituto;AMF;Proyección 2026/27;80;ACTIVO;MANTENER;Matías Gallardo;80;;
+8;Argentina;Joya;Tomás Aranda;Boca Juniors;AMF;Proyección 2026/27;83;ACTIVO;MANTENER;Tomás Aranda;83;;
+9;Argentina;Joya;Lautaro Pereyra;River Plate;CMF;Proyección 2026/27;81;ACTIVO;MANTENER;Lautaro Pereyra;81;;
+10;Argentina;Joya;Ramiro Tulián;Belgrano;AMF;Proyección 2026/27;77;ACTIVO;MANTENER;Ramiro Tulián;77;;
+11;Argentina;Joya;Tayel Peralta;Banfield;RWF;Proyección 2026/27;80;ACTIVO;MANTENER;Tayel Peralta;80;;
+12;Argentina;Joya;Felipe Tempone;Independiente;CF;Proyección 2026/27;78;ACTIVO;MANTENER;Felipe Tempone;78;;
+13;Argentina;Momento;Franco Armani;River Plate;GK;2018;85;ACTIVO;MANTENER;Franco Armani;85;;https://fifaindex.com/players/fifa19
+14;Argentina;Momento;Javier Pinola;Rosario Central;CB;2015;81;ACTIVO;MANTENER;Javier Pinola;81;;https://fifaindex.com/players/fifa19
+15;Argentina;Momento;Leonardo Sigali;Racing Club;CB;2018/19;80;ACTIVO;MANTENER;Leonardo Sigali;80;;https://fifaindex.com/players/fifa19
+16;Argentina;Momento;Lisandro Martínez;Defensa y Justicia;CB;2018/19;79;ACTIVO;MANTENER;Lisandro Martínez;79;;https://fifaindex.com/players/fifa19
+17;Argentina;Momento;Gustavo Gómez;Lanús;CB;2016;78;ACTIVO;MANTENER;Gustavo Gómez;78;;https://fifaindex.com/players/fifa19
+18;Argentina;Momento;Julio Buffarini;San Lorenzo;RB;2014;80;ACTIVO;MANTENER;Julio Buffarini;80;;https://fifaindex.com/players/fifa19
+19;Argentina;Momento;Nicolás Tagliafico;Independiente;LB;2017;82;ACTIVO;MANTENER;Nicolás Tagliafico;82;;https://fifaindex.com/players/fifa19
+20;Argentina;Momento;Emiliano Papa;Vélez;LB;2009;79;ACTIVO;MANTENER;Emiliano Papa;79;;https://fifaindex.com/players/fifa19
+21;Argentina;Momento;Juan Sebastián Verón;Estudiantes;CMF;2009;86;ACTIVO;MANTENER;Juan Sebastián Verón;86;;https://fifaindex.com/players/fifa19
+22;Argentina;Momento;Federico Lértora;Colón;DMF;2021;76;ACTIVO;MANTENER;Federico Lértora;76;;https://fifaindex.com/players/fifa19
+23;Argentina;Momento;Ignacio Scocco;Newell's;CF;2013;83;ACTIVO;MANTENER;Ignacio Scocco;83;;https://fifaindex.com/players/fifa19
+24;Argentina;Momento;Néstor Ortigoza;Argentinos Juniors;DMF;2010;81;ACTIVO;MANTENER;Néstor Ortigoza;81;;https://fifaindex.com/players/fifa19
+25;Argentina;Momento;Walter Erviti;Banfield;CMF;2009;82;ACTIVO;MANTENER;Walter Erviti;82;;https://fifaindex.com/players/fifa19
+26;Argentina;Momento;Pablo Guiñazú;Talleres;DMF;2016;78;ACTIVO;MANTENER;Pablo Guiñazú;78;;https://fifaindex.com/players/fifa19
+27;Argentina;Momento;Lucas Zelarayán;Belgrano;AMF;2015;78;ACTIVO;MANTENER;Lucas Zelarayán;78;;https://fifaindex.com/players/fifa19
+28;Argentina;Momento;Juan Román Riquelme;Boca Juniors;AMF;2011;84;ACTIVO;MANTENER;Juan Román Riquelme;84;;https://fifaindex.com/players/fifa19
+29;Argentina;Momento;Ramón Ábila;Huracán;CF;2014;79;ACTIVO;MANTENER;Ramón Ábila;79;;https://fifaindex.com/players/fifa19
+30;Argentina;Momento;Carlos Luna;Tigre;CF;2012;77;ACTIVO;MANTENER;Carlos Luna;77;;https://fifaindex.com/players/fifa19
+31;Argentina;Momento;Luis Miguel Rodríguez;Atlético Tucumán;SS;2017;82;ACTIVO;MANTENER;Luis Miguel Rodríguez;82;;https://fifaindex.com/players/fifa19
+32;Argentina;Momento;Martín Ojeda;Godoy Cruz;AMF;2022;79;ACTIVO;MANTENER;Martín Ojeda;79;;https://fifaindex.com/players/fifa19
+33;Argentina;Momento;Maximiliano Meza;Gimnasia LP;RMF;2015/16;76;ACTIVO;MANTENER;Maximiliano Meza;76;;https://fifaindex.com/players/fifa19
+34;Argentina;Ícono;Amadeo Carrizo;River Plate;GK;Legado completo;92;ACTIVO;MANTENER;Amadeo Carrizo;92;;
+35;Argentina;Ícono;Roberto Perfumo;Racing Club;CB;Legado completo;92;ACTIVO;MANTENER;Roberto Perfumo;92;;
+36;Argentina;Ícono;Ricardo Bochini;Independiente;AMF;Legado completo;93;ACTIVO;MANTENER;Ricardo Bochini;93;;
+37;Argentina;Ícono;Martín Palermo;Boca Juniors;CF;Legado completo;88;ACTIVO;MANTENER;Martín Palermo;88;;
+38;Premier League;Joya;Estêvão;Chelsea;RW;2026/27: proyección futura;90;ACTIVO;MANTENER;Estêvão;90;;https://www.fifacm.com/player/76687?vid=469
+39;Premier League;Joya;Luka Vušković;Brighton;CB;2026/27: proyección futura;89;ACTIVO;MANTENER;Luka Vušković;89;;https://www.fifacm.com/player/275192?vid=466
+40;Premier League;Joya;Rayan;Bournemouth;RWF;2026/27: proyección futura;88;ACTIVO;MANTENER;Rayan;88;;https://www.fifacm.com/players?order=desc&page=1&sort=potential&teams=1943&vid=469
+41;Premier League;Joya;Rio Ngumoha;Liverpool;LW;2026/27: proyección futura;88;ACTIVO;MANTENER;Rio Ngumoha;88;;https://www.fifacm.com/player/80376?vid=465
+42;Premier League;Momento;Sergio Agüero;Manchester City;CF;2011/12;89;ACTIVO;MANTENER;Sergio Agüero;89;;https://fifaindex.com/players/fifa19
+43;Premier League;Momento;Riyad Mahrez;Leicester City;RW;2015/16;86;ACTIVO;MANTENER;Riyad Mahrez;86;;https://fifaindex.com/players/fifa19
+44;Premier League;Momento;Eden Hazard;Chelsea;LW;2018/19;91;ACTIVO;MANTENER;Eden Hazard;91;;https://fifaindex.com/players/fifa19
+45;Premier League;Momento;David de Gea;Manchester United;GK;2017/18;90;ACTIVO;MANTENER;David de Gea;90;;https://fifaindex.com/players/fifa19
+46;Premier League;Momento;Mousa Dembélé;Tottenham;CMF;2016/17;86;ACTIVO;REEMPLAZAR;Son Heung-min;88;Cambia un segundo extremo izquierdo por un mediocentro de control.;
+47;Premier League;Momento;Virgil van Dijk;Liverpool;CB;2018/19;91;ACTIVO;MANTENER;Virgil van Dijk;91;;https://fifaindex.com/players/fifa19
+48;Premier League;Ícono;Thierry Henry;Arsenal;CF;Legado completo, sin temporada fija;93;ACTIVO;MANTENER;Thierry Henry;93;;
+49;Premier League;Ícono;Peter Schmeichel;Manchester United;GK;Legado completo;93;ACTIVO;REEMPLAZAR;Wayne Rooney;92;Se conserva el club y se suma un arquero legendario.;
+50;Premier League;Ícono;Steven Gerrard;Liverpool;CMF;Legado completo, sin temporada fija;92;ACTIVO;MANTENER;Steven Gerrard;92;;
+51;Premier League;Ícono;John Terry;Chelsea;CB;Legado completo, sin temporada fija;91;ACTIVO;MANTENER;John Terry;91;;
+52;LaLiga;Joya;Peio Canales;Athletic Club;AMF;2026/27: proyección futura;86;ACTIVO;MANTENER;Peio Canales;86;;https://www.fifacm.com/player/75263?vid=469
+53;LaLiga;Joya;Alex Freeman;Villarreal;RB;2026/27: proyección futura;81;ACTIVO;MANTENER;Alex Freeman;81;;https://www.fifacm.com/player/267920/alex-freeman/changelog
+54;LaLiga;Joya;Ryunosuke Sato;Valencia;LMF;2026/27: proyección futura;81;ACTIVO;MANTENER;Ryunosuke Sato;81;;https://www.fifacm.com/players?groupF=team&nations=163&order=asc&page=1&sort=potential&teams=461
+55;LaLiga;Joya;Rodrigo Mendoza;Atlético de Madrid;CMF;2026/27: proyección futura;82;ACTIVO;MANTENER;Rodrigo Mendoza;82;;https://www.fifacm.com/player/278523/rodrigo-mendoza
+56;LaLiga;Momento;Lionel Messi;Barcelona;SS;2011/12;95;ACTIVO;MANTENER;Lionel Messi;95;;https://fifaindex.com/players/fifa19
+57;LaLiga;Momento;Cristiano Ronaldo;Real Madrid;LWF;2014/15;94;ACTIVO;MANTENER;Cristiano Ronaldo;94;;https://fifaindex.com/players/fifa19
+58;LaLiga;Momento;Diego Godín;Atlético Madrid;CB;2013/14;90;ACTIVO;REEMPLAZAR;Antoine Griezmann;88;Sumar un central de élite de la temporada del título.;
+59;LaLiga;Momento;Karim Benzema;Real Madrid;CF;2021/22;92;ACTIVO;MANTENER;Karim Benzema;92;;https://fifaindex.com/players/fifa19
+60;LaLiga;Momento;Iago Aspas;Celta;SS;2018/19;85;ACTIVO;MANTENER;Iago Aspas;85;;https://fifaindex.com/players/fifa19
+61;LaLiga;Momento;Unai Simón;Athletic Club;GK;2023/24;86;ACTIVO;REEMPLAZAR;Aritz Aduriz;85;Incorporar un arquero destacado sin cambiar de club.;https://www.athletic-club.eus/jugadores/unai-simon-mendibil/
+62;LaLiga;Momento;Guido Rodríguez;Real Betis;DMF;2021/22;83;ACTIVO;REEMPLAZAR;Isco;86;Incluir un mediocentro defensivo del Betis campeón de Copa.;
+63;LaLiga;Momento;Jesús Navas;Sevilla;RB;2019/20;84;ACTIVO;MANTENER;Jesús Navas;84;;https://fifaindex.com/players/fifa19
+64;LaLiga;Ícono;Xavi Hernández;Barcelona;CMF;Legado completo, sin temporada fija;93;ACTIVO;MANTENER;Xavi Hernández;93;;
+65;LaLiga;Ícono;Iker Casillas;Real Madrid;GK;Legado completo, sin temporada fija;92;ACTIVO;MANTENER;Iker Casillas;92;;
+66;LaLiga;Ícono;David Villa;Valencia;CF;Legado completo, sin temporada fija;91;ACTIVO;MANTENER;David Villa;91;;
+67;LaLiga;Ícono;Sergio Ramos;Real Madrid;CB;Legado completo;93;ACTIVO;REEMPLAZAR;Fernando Torres;90;"Central legendario; la Liga ya tiene Villa como delantero.";
+68;LaLiga;Ícono;Ronaldinho;Barcelona;AMF;Legado completo, sin temporada fija;94;ACTIVO;MANTENER;Ronaldinho;94;;
+69;Serie A;Joya;Franco Mastantuono;Fiorentina;RMF;2026/27: proyección futura;86;ACTIVO;MANTENER;Franco Mastantuono;86;;https://www.fifacm.com/27/player/279173
+70;Serie A;Joya;Pietro Comuzzo;Torino;CB;2026/27: proyección futura;86;ACTIVO;MANTENER;Pietro Comuzzo;86;;https://fafifa.com/league/serie-a
+71;Serie A;Joya;Lennon Miller;Udinese;CMF;2026/27: proyección futura;84;ACTIVO;MANTENER;Lennon Miller;84;;https://careermodestars.com/career/best/wonderkids/serie-a
+72;Serie A;Joya;Francesco Camarda;AC Milan;CF;2026/27: proyección futura;87;ACTIVO;MANTENER;Francesco Camarda;87;;https://www.fifacm.com/player/279202?vid=465
+73;Serie A;Joya;Rodrigo Mora;Roma;AMF;2026/27: proyección futura;88;ACTIVO;MANTENER;Rodrigo Mora;88;;https://fafifa.com/league/serie-a
+74;Serie A;Joya;Francesco Pio Esposito;Inter;CF;2026/27: proyección futura;84;ACTIVO;MANTENER;Francesco Pio Esposito;84;;https://fafifa.com/es/jugador/francesco-pio-esposito
+75;Serie A;Momento;Lautaro Martínez;Inter;CF;2023/24;90;ACTIVO;MANTENER;Lautaro Martínez;90;;https://fifaindex.com/players/fifa19
+76;Serie A;Momento;Victor Osimhen;Napoli;CF;2022/23;89;ACTIVO;MANTENER;Victor Osimhen;89;;https://fifaindex.com/players/fifa19
+77;Serie A;Momento;Giorgio Chiellini;Juventus;CB;2017/18;89;ACTIVO;REEMPLAZAR;Paulo Dybala;88;Central fundamental de Juventus, reemplaza un atacante.;
+78;Serie A;Momento;Ciro Immobile;Lazio;CF;2019/20;88;ACTIVO;MANTENER;Ciro Immobile;88;;https://fifaindex.com/players/fifa19
+79;Serie A;Momento;Papu Gómez;Atalanta;AMF;2019/20;87;ACTIVO;MANTENER;Papu Gómez;87;;https://fifaindex.com/players/fifa19
+80;Serie A;Momento;Rafael Leão;AC Milan;LWF;2021/22;85;ACTIVO;MANTENER;Rafael Leão;85;;https://fifaindex.com/players/fifa19
+81;Serie A;Momento;Gleison Bremer;Torino;CB;2021/22;85;ACTIVO;REEMPLAZAR;Andrea Belotti;84;"Central destacado del Torino; evita un quinto delantero.";
+82;Serie A;Momento;Alisson Becker;Roma;GK;2017/18;87;ACTIVO;REEMPLAZAR;Edin Džeko;86;Agrega arquero de gran campaña europea de Roma.;
+83;Serie A;Momento;Domenico Berardi;Sassuolo;RWF;2020/21;85;ACTIVO;MANTENER;Domenico Berardi;85;;https://fifaindex.com/players/fifa19
+84;Serie A;Momento;Borja Valero;Fiorentina;CMF;2013/14;85;ACTIVO;REEMPLAZAR;Juan Cuadrado;85;Volante mixto/organizador en lugar de otro mediapunta de banda.;
+85;Serie A;Ícono;Diego Maradona;Napoli;AMF;Legado completo, sin temporada fija;96;ACTIVO;MANTENER;Diego Maradona;96;;
+86;Serie A;Ícono;Paolo Maldini;AC Milan;CB;Legado completo, sin temporada fija;94;ACTIVO;MANTENER;Paolo Maldini;94;;
+87;Serie A;Ícono;Gianluigi Buffon;Juventus;GK;Legado completo, sin temporada fija;93;ACTIVO;MANTENER;Gianluigi Buffon;93;;
+88;Serie A;Ícono;Javier Zanetti;Inter;RB;Legado completo, sin temporada fija;92;ACTIVO;MANTENER;Javier Zanetti;92;;
+89;Serie A;Ícono;Francesco Totti;Roma;SS;Legado completo, sin temporada fija;92;ACTIVO;MANTENER;Francesco Totti;92;;
+90;Ligue 1;Joya;Joaquín Panichelli;Strasbourg;CF;2026/27: proyección futura;87;ACTIVO;MANTENER;Joaquín Panichelli;87;;https://www.fifacm.com/player/273748/joaquin-panichelli/changelog
+91;Ligue 1;Joya;Khalis Merah;Olympique Lyonnais;AMF;2026/27: proyección futura;82;ACTIVO;MANTENER;Khalis Merah;82;;https://www.fifacm.com/player/80067?vid=468
+92;Ligue 1;Joya;Christian Mawissa;AS Monaco;CB;2026/27: proyección futura;83;ACTIVO;MANTENER;Christian Mawissa;83;;https://www.fifacm.com/player/272785/christian-mawissa/changelog
+93;Ligue 1;Joya;Robin Risser;Lens;GK;2026/27: proyección futura;87;ACTIVO;MANTENER;Robin Risser;87;;https://fafifa.com/es/jugadores/wonderkids-ligue-1
+94;Ligue 1;Joya;Guillaume Restes;Toulouse;GK;2026/27: proyección futura;84;ACTIVO;MANTENER;Guillaume Restes;84;;https://www.fifacm.com/player/265526/empty_%24/changelog
+95;Ligue 1;Joya;Ethan Mbappé;Lille OSC;RMF;2026/27: proyección futura;84;ACTIVO;MANTENER;Ethan Mbappé;84;;https://fafifa.com/es/jugadores/wonderkids-ligue-1
+96;Ligue 1;Joya;Luca Koleosho;Paris FC;LWF;2026/27: proyección futura;81;ACTIVO;MANTENER;Luca Koleosho;81;;https://fafifa.com/es/jugadores/wonderkids-ligue-1
+97;Ligue 1;Joya;Mahamadou Nagida;Rennes;LB;2026/27: proyección futura;81;ACTIVO;MANTENER;Mahamadou Nagida;81;;https://fafifa.com/es/jugadores/wonderkids-ligue-1
+98;Ligue 1;Joya;Luka Høgsberg;Strasbourg;CB;2026/27: proyección futura;81;ACTIVO;MANTENER;Luka Høgsberg;81;;https://fafifa.com/es/jugadores/wonderkids-ligue-1
+99;Ligue 1;Momento;Kylian Mbappé;Monaco;CF;2016/17;86;ACTIVO;MANTENER;Kylian Mbappé;86;;https://fifaindex.com/players/fifa19
+100;Ligue 1;Momento;Edinson Cavani;PSG;CF;2016/17;89;ACTIVO;MANTENER;Edinson Cavani;89;;https://fifaindex.com/players/fifa19
+101;Ligue 1;Momento;Thiago Silva;PSG;CB;2015/16;90;ACTIVO;MANTENER;Thiago Silva;90;;https://fifaindex.com/players/fifa19
+102;Ligue 1;Momento;Dimitri Payet;Marseille;AMF;2017/18;86;ACTIVO;MANTENER;Dimitri Payet;86;;https://fifaindex.com/players/fifa19
+103;Ligue 1;Momento;Nabil Fekir;Lyon;AMF;2017/18;87;ACTIVO;MANTENER;Nabil Fekir;87;;https://fifaindex.com/players/fifa19
+104;Ligue 1;Momento;Jonathan David;Lille;CF;2020/21;83;ACTIVO;MANTENER;Jonathan David;83;;https://fifaindex.com/players/fifa19
+105;Ligue 1;Momento;Hatem Ben Arfa;Nice;AMF;2015/16;85;ACTIVO;MANTENER;Hatem Ben Arfa;85;;https://fifaindex.com/players/fifa19
+106;Ligue 1;Momento;Édouard Mendy;Rennes;GK;2018/19;83;ACTIVO;MANTENER;Édouard Mendy;83;;https://fifaindex.com/players/fifa19
+107;Ligue 1;Momento;Aurélien Tchouaméni;Monaco;DMF;2021/22;86;ACTIVO;REEMPLAZAR;Wissam Ben Yedder;86;Evita duplicar nueves de Monaco y añade recuperación.;
+108;Ligue 1;Momento;Hamari Traoré;Rennes;RB;2022/23;82;ACTIVO;REEMPLAZAR;Jérémy Doku;80;Lateral derecho del Rennes en lugar de otro extremo.;
+109;Ligue 1;Ícono;Steve Mandanda;Marseille;GK;Legado completo;90;ACTIVO;REEMPLAZAR;Jean-Pierre Papin;91;"Arquero símbolo de Marseille; equilibra dos íconos ofensivos.";https://ligue1.com/en/articles/l1_article_4693-
+110;Ligue 1;Ícono;Juninho Pernambucano;Lyon;AMF;Legado completo, sin temporada fija;90;ACTIVO;MANTENER;Juninho Pernambucano;90;;
+111;Bundesliga;Joya;Antonio Nusa;RB Leipzig;LWF;2026/27: proyección futura;88;ACTIVO;MANTENER;Antonio Nusa;88;;https://www.fifacm.com/27/player/262863
+112;Bundesliga;Joya;Max Moerstedt;Hoffenheim;CF;2026/27: proyección futura;81;ACTIVO;MANTENER;Max Moerstedt;81;;https://www.fifacm.com/players?order=asc&position=CF%2CST&sort=release_clause&teams=10029&vid=466
+113;Bundesliga;Joya;Konstantinos Karetsas;Borussia Dortmund;AMF;2026/27: proyección futura;88;ACTIVO;MANTENER;Konstantinos Karetsas;88;;https://fafifa.com/es/jugador/konstantinos-karetsas
+114;Bundesliga;Joya;Kennet Eichhorn;Bayer Leverkusen;DMF;2026/27: proyección futura;88;ACTIVO;MANTENER;Kennet Eichhorn;88;;https://fafifa.com/es/jugador/kennet-eichhorn
+115;Bundesliga;Joya;Saïd El Mala;Köln;LWF;2026/27: proyección futura;87;ACTIVO;MANTENER;Saïd El Mala;87;;https://fafifa.com/es/jugador/said-el-mala
+116;Bundesliga;Joya;Can Uzun;Eintracht Frankfurt;AMF;2026/27: proyección futura;85;ACTIVO;MANTENER;Can Uzun;85;;https://www.fifacm.com/player/275328/can-uzun/changelog
+117;Bundesliga;Joya;Mert Kömür;Augsburg;AMF;2026/27: proyección futura;82;ACTIVO;MANTENER;Mert Kömür;82;;https://www.fifacm.com/players?nations=21&order=desc&position=CF%2CST&sort=value&teams=100409&vid=465
+118;Bundesliga;Momento;Robert Lewandowski;Bayern Munich;CF;2019/20;93;ACTIVO;MANTENER;Robert Lewandowski;93;;https://fifaindex.com/players/fifa19
+119;Bundesliga;Momento;Erling Haaland;Borussia Dortmund;CF;2020/21;89;ACTIVO;MANTENER;Erling Haaland;89;;https://fifaindex.com/players/fifa19
+120;Bundesliga;Momento;Florian Wirtz;Bayer Leverkusen;AMF;2023/24;89;ACTIVO;MANTENER;Florian Wirtz;89;;https://fifaindex.com/players/fifa19
+121;Bundesliga;Momento;Marco Reus;Borussia Dortmund;AMF;2013/14;88;ACTIVO;MANTENER;Marco Reus;88;;https://fifaindex.com/players/fifa19
+122;Bundesliga;Momento;Mats Hummels;Borussia Dortmund;CB;2013/14;87;ACTIVO;REEMPLAZAR;Mario Götze;86;Defensa central para corregir la ausencia total de zagueros.;
+123;Bundesliga;Momento;Thomas Müller;Bayern Munich;SS;2012/13;87;ACTIVO;MANTENER;Thomas Müller;87;;https://fifaindex.com/players/fifa19
+124;Bundesliga;Momento;Filip Kostić;Eintracht Frankfurt;LMF;2021/22;84;ACTIVO;MANTENER;Filip Kostić;84;;https://fifaindex.com/players/fifa19
+125;Bundesliga;Momento;Péter Gulácsi;RB Leipzig;GK;2019/20;85;ACTIVO;REEMPLAZAR;Timo Werner;86;Arquero destacado del Leipzig, misma entidad.;https://fbref.com/en/players/bcb2ccd8/all_comps/Peter-Gulacsi-Stats---All-Competitions
+126;Bundesliga;Momento;Waldemar Anton;Stuttgart;CB;2023/24;84;ACTIVO;REEMPLAZAR;Serhou Guirassy;86;Otro defensor de la gran campaña 2023/24.;https://www.bayer04.de/en-us/news/bayer04/six-leverkusen-players-named-in-202324-bundesliga-team-of-the-season
+127;Bundesliga;Momento;Granit Xhaka;Bayer Leverkusen;DMF;2023/24;88;ACTIVO;REEMPLAZAR;Kai Havertz;84;Mediocentro organizador del Leverkusen invicto.;https://www.bayer04.de/en-us/news/bayer04/six-leverkusen-players-named-in-202324-bundesliga-team-of-the-season
+128;Bundesliga;Ícono;Franz Beckenbauer;Bayern Munich;CB;Legado completo, sin temporada fija;95;ACTIVO;MANTENER;Franz Beckenbauer;95;;
+129;Bundesliga;Ícono;Michael Ballack;Bayer Leverkusen;CMF;Legado completo, sin temporada fija;92;ACTIVO;MANTENER;Michael Ballack;92;;
+130;Bundesliga;Ícono;Miroslav Klose;Werder Bremen;CF;Legado completo, sin temporada fija;91;ACTIVO;MANTENER;Miroslav Klose;91;;
+131;Brasileirão;Joya;Breno Bidon;Corinthians;CMF;2026/27: proyección futura;87;ACTIVO;MANTENER;Breno Bidon;87;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+132;Brasileirão;Joya;Álvaro Montoro;Botafogo;AMF;2026/27: proyección futura;86;ACTIVO;MANTENER;Álvaro Montoro;86;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+133;Brasileirão;Joya;Pedro Morisco;Coritiba;GK;2026/27: proyección futura;84;ACTIVO;MANTENER;Pedro Morisco;84;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+134;Brasileirão;Joya;Arthur Gabriel;Palmeiras;LB;2026/27: proyección futura;84;ACTIVO;MANTENER;Arthur Gabriel;84;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+135;Brasileirão;Joya;Mamady Cissé;Atlético Mineiro;DMF;2026/27: proyección futura;82;ACTIVO;MANTENER;Mamady Cissé;82;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+136;Brasileirão;Joya;Arthur Dias;Athletico Paranaense;CB;2026/27: proyección futura;85;ACTIVO;MANTENER;Arthur Dias;85;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+137;Brasileirão;Joya;Luis Osorio;São Paulo;CB;2026/27: proyección futura;80;ACTIVO;MANTENER;Luis Osorio;80;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+138;Brasileirão;Joya;Keny Arroyo;Cruzeiro;RWF;2026/27: proyección futura;85;ACTIVO;MANTENER;Keny Arroyo;85;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+139;Brasileirão;Joya;Joaquín Freitas;Flamengo;CF;2026/27: proyección futura;81;ACTIVO;MANTENER;Joaquín Freitas;81;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+140;Brasileirão;Joya;Gabriel Bontempo;Santos;RMF;2026/27: proyección futura;86;ACTIVO;MANTENER;Gabriel Bontempo;86;;https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/04/17/estudo-aponta-os-20-jovens-mais-promissores-do-brasileirao-2026-confira-o-ranking.ghtml
+141;Brasileirão;Momento;Neymar;Santos;LWF;2011;87;ACTIVO;MANTENER;Neymar;87;;https://fifaindex.com/players/fifa19
+142;Brasileirão;Momento;Gabriel Barbosa (Gabigol);Flamengo;CF;2019;86;ACTIVO;MANTENER;Gabriel Barbosa (Gabigol);86;;https://fifaindex.com/players/fifa19
+143;Brasileirão;Momento;Rodrigo Caio;Flamengo;CB;2019;84;ACTIVO;REEMPLAZAR;Pedro;83;Central de la campaña Libertadores 2019 de Flamengo.;
+144;Brasileirão;Momento;Hulk;Atlético Mineiro;CF;2021;85;ACTIVO;MANTENER;Hulk;85;;https://fifaindex.com/players/fifa19
+145;Brasileirão;Momento;Guilherme Arana;Atlético Mineiro;LB;2021;83;ACTIVO;REEMPLAZAR;Keno;80;Lateral izquierdo de la temporada del campeonato.;
+146;Brasileirão;Momento;Germán Cano;Fluminense;CF;2023;86;ACTIVO;MANTENER;Germán Cano;86;;https://fifaindex.com/players/fifa19
+147;Brasileirão;Momento;André;Fluminense;DMF;2023;82;ACTIVO;MANTENER;André;82;;https://fifaindex.com/players/fifa19
+148;Brasileirão;Momento;Dudu;Palmeiras;LWF;2018;84;ACTIVO;MANTENER;Dudu;84;;https://fifaindex.com/players/fifa19
+149;Brasileirão;Momento;Raphael Veiga;Palmeiras;AMF;2021;84;ACTIVO;MANTENER;Raphael Veiga;84;;https://fifaindex.com/players/fifa19
+150;Brasileirão;Momento;Weverton;Palmeiras;GK;2020;83;ACTIVO;MANTENER;Weverton;83;;https://fifaindex.com/players/fifa19
+151;Brasileirão;Momento;Luis Suárez;Grêmio;CF;2023;85;ACTIVO;MANTENER;Luis Suárez;85;;https://fifaindex.com/players/fifa19
+152;Brasileirão;Momento;Arthur Melo;Grêmio;CMF;2017;84;ACTIVO;REEMPLAZAR;Everton Cebolinha;85;Mediocentro de Grêmio campeón de Libertadores.;
+153;Brasileirão;Momento;Cássio;Corinthians;GK;2012;84;ACTIVO;MANTENER;Cássio;84;;https://fifaindex.com/players/fifa19
+154;Brasileirão;Momento;Renato Augusto;Corinthians;CMF;2015;83;ACTIVO;MANTENER;Renato Augusto;83;;https://fifaindex.com/players/fifa19
+155;Brasileirão;Momento;Lucas Moura;São Paulo;RWF;2023;82;ACTIVO;MANTENER;Lucas Moura;82;;https://fifaindex.com/players/fifa19
+156;Brasileirão;Momento;Tiquinho Soares;Botafogo;CF;2023;83;ACTIVO;MANTENER;Tiquinho Soares;83;;https://fifaindex.com/players/fifa19
+157;Brasileirão;Momento;Thiago Heleno;Athletico Paranaense;CB;2021;82;ACTIVO;REEMPLAZAR;Marinho;82;"Central campeón de Sudamericana; suma un club diferente.";
+158;Brasileirão;Momento;Yeferson Soteldo;Santos;LWF;2019;83;ACTIVO;MANTENER;Yeferson Soteldo;83;;https://fifaindex.com/players/fifa19
+159;Brasileirão;Momento;Éverton Ribeiro;Flamengo;AMF;2019;85;ACTIVO;MANTENER;Éverton Ribeiro;85;;https://fifaindex.com/players/fifa19
+160;Brasileirão;Ícono;Pelé;Santos;CF;Legado completo, sin temporada fija;96;ACTIVO;MANTENER;Pelé;96;;
+161;Brasileirão;Ícono;Zico;Flamengo;AMF;Legado completo, sin temporada fija;94;ACTIVO;MANTENER;Zico;94;;
+162;Brasileirão;Ícono;Garrincha;Botafogo;RWF;Legado completo, sin temporada fija;94;ACTIVO;MANTENER;Garrincha;94;;
+163;Brasileirão;Ícono;Cafu;São Paulo;RB;Legado completo;93;ACTIVO;REEMPLAZAR;Romário;93;Lateral legendario del São Paulo campeón de América.;https://www.saopaulofc.net/campeao-da-conmebol-libertadores-de-1992/
+164;Chile;Joya;Sebastián Mella;Huachipato;GK;2026/27: proyección futura;79;ACTIVO;MANTENER;Sebastián Mella;79;;https://www.anfp.cl/selecciones/la-nomina-de-la-roja-sub-20-para-la-copa-mundial-sub-20-de-la-fifa-chile-2025/
+165;Chile;Joya;Ian Garguez;Palestino;CB;2026/27: proyección futura;78;ACTIVO;MANTENER;Ian Garguez;78;;https://www.anfp.cl/selecciones/la-nomina-de-la-roja-sub-20-para-la-copa-mundial-sub-20-de-la-fifa-chile-2025/
+166;Chile;Joya;Nicolás Suárez;Colo-Colo;CB;2026/27: proyección futura;78;ACTIVO;MANTENER;Nicolás Suárez;78;;https://www.anfp.cl/selecciones/la-nomina-de-la-roja-sub-20-para-la-copa-mundial-sub-20-de-la-fifa-chile-2025/
+167;Chile;Joya;Francisco Rossel;Universidad Católica;CF;2026/27: proyección futura;79;ACTIVO;MANTENER;Francisco Rossel;79;;https://www.anfp.cl/selecciones/la-nomina-de-la-roja-sub-20-para-la-copa-mundial-sub-20-de-la-fifa-chile-2025/
+168;Chile;Joya;Francisco Marchant;Colo-Colo;RWF;2026/27: proyección futura;81;ACTIVO;MANTENER;Francisco Marchant;81;;https://www.anfp.cl/selecciones/la-nomina-de-la-roja-sub-20-para-la-copa-mundial-sub-20-de-la-fifa-chile-2025/
+169;Chile;Joya;Joaquín Silva;Santiago Wanderers;CMF;2026/27: proyección futura;77;ACTIVO;MANTENER;Joaquín Silva;77;;https://www.anfp.cl/selecciones/la-nomina-de-la-roja-sub-20-para-la-copa-mundial-sub-20-de-la-fifa-chile-2025/
+170;Chile;Joya;Emiliano Ramos;Everton;CF;2026/27: proyección futura;79;ACTIVO;MANTENER;Emiliano Ramos;79;;https://www.anfp.cl/selecciones/la-nomina-de-la-roja-sub-20-para-la-copa-mundial-sub-20-de-la-fifa-chile-2025/
+171;Chile;Joya;Martín Mundaca;Coquimbo Unido;CF;2026/27: proyección futura;79;ACTIVO;MANTENER;Martín Mundaca;79;;https://www.anfp.cl/selecciones/la-nomina-de-la-roja-sub-20-para-la-copa-mundial-sub-20-de-la-fifa-chile-2025/
+172;Chile;Momento;Esteban Paredes;Colo-Colo;CF;2014;84;ACTIVO;MANTENER;Esteban Paredes;84;;https://fifaindex.com/players/fifa19
+173;Chile;Momento;Jorge Valdivia;Colo-Colo;AMF;2017;85;ACTIVO;MANTENER;Jorge Valdivia;85;;https://fifaindex.com/players/fifa19
+174;Chile;Momento;Brayan Cortés;Colo-Colo;GK;2024;80;ACTIVO;REEMPLAZAR;Carlos Palacios;79;Arquero en una liga que no tenía ninguno entre sus Momentos.;
+175;Chile;Momento;Fernando Zampedri;Universidad Católica;CF;2021;84;ACTIVO;MANTENER;Fernando Zampedri;84;;https://fifaindex.com/players/fifa19
+176;Chile;Momento;Germán Lanaro;Universidad Católica;CB;2016;80;ACTIVO;REEMPLAZAR;Nicolás Castillo;83;Central protagonista de los títulos de Católica.;https://frecuenciacruzada.cl/noticias/perfil-german-lanaro
+177;Chile;Momento;Diego Buonanotte;Universidad Católica;AMF;2016;84;ACTIVO;MANTENER;Diego Buonanotte;84;;https://fifaindex.com/players/fifa19
+178;Chile;Momento;Eduardo Vargas;Universidad de Chile;CF;2011;86;ACTIVO;MANTENER;Eduardo Vargas;86;;https://fifaindex.com/players/fifa19
+179;Chile;Momento;Charles Aránguiz;Universidad de Chile;CMF;2011;84;ACTIVO;MANTENER;Charles Aránguiz;84;;https://fifaindex.com/players/fifa19
+180;Chile;Momento;Marcelo Díaz;Universidad de Chile;DMF;2011;83;ACTIVO;MANTENER;Marcelo Díaz;83;;https://fifaindex.com/players/fifa19
+181;Chile;Momento;Osvaldo González;Universidad de Chile;CB;2011;83;ACTIVO;REEMPLAZAR;Gustavo Canales;81;Defensor clave del equipo ganador de la Sudamericana.;https://www.24horas.cl/deportes/futbol-nacional/u-de-chile/a-12-anos-del-titulo-que-fue-de-los-jugadores-de-la-u-que-ganaron-la-copa-sudamericana
+182;Chile;Momento;Bryan Carrasco;Audax Italiano;RWF;2016;78;ACTIVO;MANTENER;Bryan Carrasco;78;;https://fifaindex.com/players/fifa19
+183;Chile;Momento;César Pinares;Unión Española;AMF;2016;78;ACTIVO;MANTENER;César Pinares;78;;https://fifaindex.com/players/fifa19
+184;Chile;Momento;Luis Jiménez;Palestino;AMF;2021;82;ACTIVO;MANTENER;Luis Jiménez;82;;https://fifaindex.com/players/fifa19
+185;Chile;Momento;Joe Abrigo;Coquimbo Unido;AMF;2022;77;ACTIVO;MANTENER;Joe Abrigo;77;;https://fifaindex.com/players/fifa19
+186;Chile;Momento;Marcelo Morales;Universidad de Chile;LB;2024;80;ACTIVO;REEMPLAZAR;Matías Sepúlveda;79;Lateral izquierdo en lugar de otro centrocampista de banda.;
+187;Otros LATAM;Joya;Juan Manuel Rengifo;Atlético Nacional (COL);AMF;2026/27: proyección futura;83;ACTIVO;MANTENER;Juan Manuel Rengifo;83;;https://www.elcolombiano.com/deportes/futbol/las-grandes-promesas-del-futbol-colombiano-2026-liga-betplay-EO42195111
+188;Otros LATAM;Joya;Josen Escobar;América de Cali (COL);CMF;2026/27: proyección futura;81;ACTIVO;MANTENER;Josen Escobar;81;;https://www.elcolombiano.com/deportes/futbol/las-grandes-promesas-del-futbol-colombiano-2026-liga-betplay-EO42195111
+189;Otros LATAM;Joya;Joel Canchimbo;Junior (COL);RWF;2026/27: proyección futura;80;ACTIVO;MANTENER;Joel Canchimbo;80;;https://www.elcolombiano.com/deportes/futbol/las-grandes-promesas-del-futbol-colombiano-2026-liga-betplay-EO42195111
+190;Otros LATAM;Joya;John Edwuin Montaño;Independiente Medellín (COL);RWF;2026/27: proyección futura;82;ACTIVO;MANTENER;John Edwuin Montaño;82;;https://www.elcolombiano.com/deportes/futbol/las-grandes-promesas-del-futbol-colombiano-2026-liga-betplay-EO42195111
+191;Otros LATAM;Joya;Emerson Pata;Independiente del Valle (ECU);AMF;2026/27: proyección futura;84;ACTIVO;MANTENER;Emerson Pata;84;;https://www.elcolombiano.com/deportes/futbol/las-grandes-promesas-del-futbol-colombiano-2026-liga-betplay-EO42195111
+192;Otros LATAM;Joya;Darwin Guagua;Independiente del Valle (ECU);CMF;2026/27: proyección futura;83;ACTIVO;MANTENER;Darwin Guagua;83;;https://www.elcolombiano.com/deportes/futbol/las-grandes-promesas-del-futbol-colombiano-2026-liga-betplay-EO42195111
+193;Otros LATAM;Joya;Federico Bais;Nacional (URU);CMF;2026/27: proyección futura;79;ACTIVO;MANTENER;Federico Bais;79;;https://www.independientedelvalle.com/plantilla-de-jugadores/
+194;Otros LATAM;Joya;Lionel Jaime;Peñarol (URU);AMF;2026/27: proyección futura;80;ACTIVO;MANTENER;Lionel Jaime;80;;https://www.independientedelvalle.com/plantilla-de-jugadores/
+195;Otros LATAM;Joya;Eduardo Delmás;Olimpia (PAR);AMF;2026/27: proyección futura;82;ACTIVO;MANTENER;Eduardo Delmás;82;;https://www.abc.com.py/deportes/futbol/olimpia/2026/09/09/olimpia-cuestiona-el-criterio-de-la-albirroja-sub-20-por-la-baja-de-eduardo-delmas/
+196;Otros LATAM;Joya;Jesús Maraude;Always Ready (BOL);LMF;2026/27: proyección futura;79;ACTIVO;MANTENER;Jesús Maraude;79;;https://www.sofascore.com/es-la/football/player/jesus-maraude/2023729
+197;Otros LATAM;Joya;Maxloren Castro;Sporting Cristal (PER);RWF;2026/27: proyección futura;83;ACTIVO;MANTENER;Maxloren Castro;83;;https://www.elobservador.com.uy/futbol/nacional-utiliza-mas-sus-juveniles-2026-pero-gana-menos-las-dos-caras-la-cantera-tricolor-los-ultimos-tres-anos-n6042982/amp
+198;Otros LATAM;Joya;Alexander Granko;Universidad Central (VEN);RWF;2026/27: proyección futura;79;ACTIVO;MANTENER;Alexander Granko;79;;https://www.elobservador.com.uy/futbol/nacional-utiliza-mas-sus-juveniles-2026-pero-gana-menos-las-dos-caras-la-cantera-tricolor-los-ultimos-tres-anos-n6042982/amp
+199;Otros LATAM;Momento;Luis Díaz;Junior (COL);LWF;2018;78;ACTIVO;MANTENER;Luis Díaz;78;;https://fifaindex.com/players/fifa19
+200;Otros LATAM;Momento;Teófilo Gutiérrez;Junior (COL);CF;2017;82;ACTIVO;MANTENER;Teófilo Gutiérrez;82;;https://fifaindex.com/players/fifa19
+201;Otros LATAM;Momento;Macnelly Torres;Atlético Nacional (COL);AMF;2016;84;ACTIVO;MANTENER;Macnelly Torres;84;;https://fifaindex.com/players/fifa19
+202;Otros LATAM;Momento;Davinson Sánchez;Atlético Nacional (COL);CB;2016;80;ACTIVO;MANTENER;Davinson Sánchez;80;;https://fifaindex.com/players/fifa19
+203;Otros LATAM;Momento;Elvis Perlaza;Millonarios (COL);RB;2022;79;ACTIVO;REEMPLAZAR;Daniel Ruiz;79;Lateral de Millonarios en lugar de otro mediapunta.;
+204;Otros LATAM;Momento;Dayro Moreno;Once Caldas (COL);CF;2024;79;ACTIVO;MANTENER;Dayro Moreno;79;;https://fifaindex.com/players/fifa19
+205;Otros LATAM;Momento;Moisés Caicedo;Independiente del Valle (ECU);DMF;2020;78;ACTIVO;MANTENER;Moisés Caicedo;78;;https://fifaindex.com/players/fifa19
+206;Otros LATAM;Momento;Kendry Páez;Independiente del Valle (ECU);AMF;2024;79;ACTIVO;MANTENER;Kendry Páez;79;;https://fifaindex.com/players/fifa19
+207;Otros LATAM;Momento;Junior Sornoza;Independiente del Valle (ECU);AMF;2016;82;ACTIVO;MANTENER;Junior Sornoza;82;;https://fifaindex.com/players/fifa19
+208;Otros LATAM;Momento;Enner Valencia;Emelec (ECU);CF;2013;79;ACTIVO;MANTENER;Enner Valencia;79;;https://fifaindex.com/players/fifa19
+209;Otros LATAM;Momento;Alexander Domínguez;LDU Quito (ECU);GK;2023;81;ACTIVO;MANTENER;Alexander Domínguez;81;;https://fifaindex.com/players/fifa19
+210;Otros LATAM;Momento;Paolo Guerrero;LDU Quito (ECU);CF;2023;81;ACTIVO;MANTENER;Paolo Guerrero;81;;https://fifaindex.com/players/fifa19
+211;Otros LATAM;Momento;Matías Arezo;Peñarol (URU);CF;2023;81;ACTIVO;MANTENER;Matías Arezo;81;;https://fifaindex.com/players/fifa19
+212;Otros LATAM;Momento;Facundo Pellistri;Peñarol (URU);RWF;2019;79;ACTIVO;MANTENER;Facundo Pellistri;79;;https://fifaindex.com/players/fifa19
+213;Otros LATAM;Momento;Giorgian de Arrascaeta;Defensor Sporting (URU);AMF;2014;82;ACTIVO;MANTENER;Giorgian de Arrascaeta;82;;https://fifaindex.com/players/fifa19
+214;Otros LATAM;Momento;Álvaro Recoba;Nacional (URU);AMF;2012;82;ACTIVO;MANTENER;Álvaro Recoba;82;;https://fifaindex.com/players/fifa19
+215;Otros LATAM;Momento;Santiago Arzamendia;Cerro Porteño (PAR);LB;2018;80;ACTIVO;REEMPLAZAR;Miguel Almirón;80;Un lateral de Cerro Porteño corrige exceso de enganches.;
+216;Otros LATAM;Momento;Roque Santa Cruz;Olimpia (PAR);CF;2019;82;ACTIVO;MANTENER;Roque Santa Cruz;82;;https://fifaindex.com/players/fifa19
+217;Otros LATAM;Momento;Julio Enciso;Libertad (PAR);SS;2022;79;ACTIVO;MANTENER;Julio Enciso;79;;https://fifaindex.com/players/fifa19
+218;Otros LATAM;Momento;Edison Flores;Universitario (PER);LMF;2016;81;ACTIVO;MANTENER;Edison Flores;81;;https://fifaindex.com/players/fifa19
+219;Otros LATAM;Momento;Yoshimar Yotún;Sporting Cristal (PER);CMF;2023;81;ACTIVO;MANTENER;Yoshimar Yotún;81;;https://fifaindex.com/players/fifa19
+220;Otros LATAM;Momento;Carlos Zambrano;Alianza Lima (PER);CB;2023;81;ACTIVO;REEMPLAZAR;Hernán Barcos;81;Central de Alianza Lima reemplaza a un octavo delantero.;
+221;Otros LATAM;Ícono;René Higuita;Atlético Nacional (COL);GK;Legado completo, sin temporada fija;90;ACTIVO;MANTENER;René Higuita;90;;
+222;CONCACAF / Leagues Cup;Joya;Gilberto Mora;Club Tijuana (MEX);AMF;2026/27: proyección futura;87;ACTIVO;MANTENER;Gilberto Mora;87;;https://www.fifacm.com/27/player/73865
+223;CONCACAF / Leagues Cup;Joya;Santiago Sandoval;Guadalajara (MEX);AMF;2026/27: proyección futura;83;ACTIVO;MANTENER;Santiago Sandoval;83;;https://www.fifacm.com/27/player/79399
+224;CONCACAF / Leagues Cup;Joya;Everardo López;Toluca (MEX);CB;2026/27: proyección futura;81;ACTIVO;MANTENER;Everardo López;81;;https://fafifa.com/es/jugadores/wonderkids-major-league-soccer
+225;CONCACAF / Leagues Cup;Joya;Cavan Sullivan;Philadelphia Union (MLS);RMF;2026/27: proyección futura;88;ACTIVO;MANTENER;Cavan Sullivan;88;;https://fafifa.com/es/jugadores/wonderkids-major-league-soccer
+226;CONCACAF / Leagues Cup;Joya;Mateo Silvetti;Inter Miami (MLS);RWF;2026/27: proyección futura;79;ACTIVO;MANTENER;Mateo Silvetti;79;;https://fafifa.com/es/jugadores/wonderkids-major-league-soccer
+227;CONCACAF / Leagues Cup;Joya;Jude Terry;Los Angeles FC (MLS);DMF;2026/27: proyección futura;77;ACTIVO;MANTENER;Jude Terry;77;;https://fifaindex.com/players/77492-jude-terry/fc27
+228;CONCACAF / Leagues Cup;Momento;Jordi Alba;Inter Miami (MLS);LB;2024;82;ACTIVO;MANTENER;Jordi Alba;82;;https://fifaindex.com/players/fifa19
+229;CONCACAF / Leagues Cup;Momento;Carlos Vela;LAFC (MLS);RWF;2019;86;ACTIVO;MANTENER;Carlos Vela;86;;https://fifaindex.com/players/fifa19
+230;CONCACAF / Leagues Cup;Momento;Miles Robinson;Atlanta United (MLS);CB;2019;83;ACTIVO;REEMPLAZAR;Josef Martínez;85;"Central del XI Ideal MLS 2019; conserva Atlanta.";https://www.atlutd.com/news/josef-martinez-miles-robinson-named-2019-mls-best-xi
+231;CONCACAF / Leagues Cup;Momento;Sebastian Giovinco;Toronto FC (MLS);SS;2015;86;ACTIVO;MANTENER;Sebastian Giovinco;86;;https://fifaindex.com/players/fifa19
+232;CONCACAF / Leagues Cup;Momento;Nicolás Lodeiro;Seattle Sounders (MLS);AMF;2016;83;ACTIVO;MANTENER;Nicolás Lodeiro;83;;https://fifaindex.com/players/fifa19
+233;CONCACAF / Leagues Cup;Momento;Carles Gil;New England Revolution (MLS);AMF;2021;84;ACTIVO;MANTENER;Carles Gil;84;;https://fifaindex.com/players/fifa19
+234;CONCACAF / Leagues Cup;Momento;Riqui Puig;LA Galaxy (MLS);CMF;2024;83;ACTIVO;MANTENER;Riqui Puig;83;;https://fifaindex.com/players/fifa19
+235;CONCACAF / Leagues Cup;Momento;André-Pierre Gignac;Tigres (MEX);CF;2016;85;ACTIVO;MANTENER;André-Pierre Gignac;85;;https://fifaindex.com/players/fifa19
+236;CONCACAF / Leagues Cup;Momento;Henry Martín;Club América (MEX);CF;2023;83;ACTIVO;MANTENER;Henry Martín;83;;https://fifaindex.com/players/fifa19
+237;CONCACAF / Leagues Cup;Momento;Hirving Lozano;Pachuca (MEX);LWF;2017;82;ACTIVO;MANTENER;Hirving Lozano;82;;https://fifaindex.com/players/fifa19
+238;CONCACAF / Leagues Cup;Momento;Guillermo Ochoa;Club América (MEX);GK;2011;83;ACTIVO;MANTENER;Guillermo Ochoa;83;;https://fifaindex.com/players/fifa19
+239;CONCACAF / Leagues Cup;Momento;Luis Romo;Monterrey (MEX);DMF;2022;82;ACTIVO;REEMPLAZAR;Rogelio Funes Mori;83;Pivote de Monterrey en lugar de otro nueve.;
+240;CONCACAF / Leagues Cup;Ícono;Cuauhtémoc Blanco;Club América (MEX);AMF;Legado completo, sin temporada fija;90;ACTIVO;MANTENER;Cuauhtémoc Blanco;90;;
+241;Eredivisie;Joya;Givairo Read;Feyenoord;RB;2026/27: proyección futura;88;ACTIVO;MANTENER;Givairo Read;88;;https://fafifa.com/es/jugadores/wonderkids-eredivisie
+242;Eredivisie;Joya;Abdellah Ouazane;Ajax;AMF;2026/27: proyección futura;88;ACTIVO;MANTENER;Abdellah Ouazane;88;;https://fafifa.com/es/jugadores/wonderkids-eredivisie
+243;Eredivisie;Joya;Paul Wanner;PSV;AMF;2026/27: proyección futura;86;ACTIVO;MANTENER;Paul Wanner;86;;https://www.fifacm.com/27/player/266237
+244;Eredivisie;Joya;Jorthy Mokio;Ajax;DMF;2026/27: proyección futura;87;ACTIVO;MANTENER;Jorthy Mokio;87;;https://fafifa.com/es/jugadores/wonderkids-eredivisie
+245;Eredivisie;Momento;Frenkie de Jong;Ajax;CMF;2018/19;87;ACTIVO;MANTENER;Frenkie de Jong;87;;https://fifaindex.com/players/fifa19
+246;Eredivisie;Momento;Matthijs de Ligt;Ajax;CB;2018/19;85;ACTIVO;MANTENER;Matthijs de Ligt;85;;https://fifaindex.com/players/fifa19
+247;Eredivisie;Momento;Hakim Ziyech;Ajax;RWF;2018/19;85;ACTIVO;MANTENER;Hakim Ziyech;85;;https://fifaindex.com/players/fifa19
+248;Eredivisie;Momento;Cody Gakpo;PSV;LWF;2021/22;83;ACTIVO;MANTENER;Cody Gakpo;83;;https://fifaindex.com/players/fifa19
+249;Eredivisie;Momento;Walter Benítez;PSV;GK;2023/24;84;ACTIVO;REEMPLAZAR;Luuk de Jong;82;Arquero del PSV campeón con excelentes registros.;https://www.psv.nl/en/media/article/walter-benitez-s-stats-decisive-in-undecided-top-match
+250;Eredivisie;Momento;Santiago Giménez;Feyenoord;CF;2022/23;83;ACTIVO;MANTENER;Santiago Giménez;83;;https://fifaindex.com/players/fifa19
+251;Eredivisie;Momento;Lutsharel Geertruida;Feyenoord;RB;2022/23;84;ACTIVO;REEMPLAZAR;Steven Berghuis;82;Lateral derecho versátil del Feyenoord campeón.;https://rbleipzig.com/en/news/2024-2025/lutsharel-geertruida-transfer-feyenoord-to-rb-leipzig-2024
+252;Eredivisie;Ícono;Johan Cruyff;Ajax;AMF;Legado completo, sin temporada fija;95;ACTIVO;MANTENER;Johan Cruyff;95;;
+253;Eredivisie;Ícono;Ronald Koeman;PSV;CB;Legado completo;93;ACTIVO;REEMPLAZAR;Ruud van Nistelrooij;92;Zaguero histórico del PSV campeón de Europa 1988.;https://www.uefa.com/news/0255-0d91294f833e-de1103129f2f-1000--ronald-koeman/
+254;Otras ligas europeas;Joya;Kacper Urbański;Górnik Zabrze (POL);CMF;2026/27: proyección futura;78;ACTIVO;MANTENER;Kacper Urbański;78;;https://www.fifacm.com/players?groupF=team&nations=37&order=desc&page=1&sort=potential&teams=420
+255;Otras ligas europeas;Joya;Antoni Kozubal;Lech Poznań (POL);CMF;2026/27: proyección futura;80;ACTIVO;MANTENER;Antoni Kozubal;80;;
+256;Otras ligas europeas;Joya;Mustafa Hekimoğlu;Beşiktaş (TUR);CF;2026/27: proyección futura;82;ACTIVO;MANTENER;Mustafa Hekimoğlu;82;;
+257;Otras ligas europeas;Joya;Efe Akman;Galatasaray (TUR);CMF;2026/27: proyección futura;80;ACTIVO;MANTENER;Efe Akman;80;;
+258;Otras ligas europeas;Joya;Emir Ortakaya;Fenerbahçe (TUR);CB;2026/27: proyección futura;79;ACTIVO;MANTENER;Emir Ortakaya;79;;
+259;Otras ligas europeas;Joya;Yasin Özcan;Beşiktaş (TUR);CB;2026/27: proyección futura;81;ACTIVO;MANTENER;Yasin Özcan;81;;
+260;Otras ligas europeas;Momento;Mauro Icardi;Galatasaray (TUR);CF;2022/23;85;ACTIVO;MANTENER;Mauro Icardi;85;;https://fifaindex.com/players/fifa19
+261;Otras ligas europeas;Momento;Dries Mertens;Galatasaray (TUR);AMF;2023/24;83;ACTIVO;MANTENER;Dries Mertens;83;;https://fifaindex.com/players/fifa19
+262;Otras ligas europeas;Momento;Dušan Tadić;Fenerbahçe (TUR);AMF;2023/24;83;ACTIVO;MANTENER;Dušan Tadić;83;;https://fifaindex.com/players/fifa19
+263;Otras ligas europeas;Momento;Ferdi Kadıoğlu;Fenerbahçe (TUR);LB;2023/24;84;ACTIVO;REEMPLAZAR;Fred;82;Lateral zurdo en lugar de otro mediocentro.;
+264;Otras ligas europeas;Momento;Domagoj Vida;Beşiktaş (TUR);CB;2020/21;83;ACTIVO;REEMPLAZAR;Cenk Tosun;83;Central del Beşiktaş campeón 2020/21.;
+265;Otras ligas europeas;Momento;Ricardo Quaresma;Beşiktaş (TUR);RWF;2015/16;84;ACTIVO;MANTENER;Ricardo Quaresma;84;;https://fifaindex.com/players/fifa19
+266;Otras ligas europeas;Momento;Fernando Muslera;Galatasaray (TUR);GK;2012/13;85;ACTIVO;REEMPLAZAR;Burak Yılmaz;85;Figura histórica de Galatasaray para cubrir el arco.;
+267;Otras ligas europeas;Momento;Michał Skóraś;Lech Poznań (POL);RWF;2022/23;79;ACTIVO;MANTENER;Michał Skóraś;79;;https://fifaindex.com/players/fifa19
+268;Otras ligas europeas;Momento;Jakub Moder;Lech Poznań (POL);CMF;2019/20;78;ACTIVO;MANTENER;Jakub Moder;78;;https://fifaindex.com/players/fifa19
+269;Otras ligas europeas;Momento;Lukas Podolski;Górnik Zabrze (POL);LMF;2023/24;75;ACTIVO;MANTENER;Lukas Podolski;75;;https://fifaindex.com/players/fifa19
+270;Otras ligas europeas;Ícono;Bülent Korkmaz;Galatasaray (TUR);CB;Legado completo;90;ACTIVO;REEMPLAZAR;Hakan Şükür;89;Defensor emblema del Galatasaray campeón UEFA 2000.;https://es.uefa.com/news-media/news/0254-0d7d426e721d-ef234b6dfe3c-1000--bulent-korkmaz/
+271;Otras ligas europeas;Ícono;Alex de Souza;Fenerbahçe (TUR);AMF;Legado completo, sin temporada fija;91;ACTIVO;MANTENER;Alex de Souza;91;;
+272;Championship;Joya;Mateus Mané;Wolverhampton;LMF;2026/27: proyección futura;85;PAUSA;MANTENER;Mateus Mané;85;;https://fafifa.com/es/jugadores/wonderkids-championship
+273;Championship;Joya;Divine Mukasa;West Ham;AMF;2026/27: proyección futura;85;PAUSA;MANTENER;Divine Mukasa;85;;https://fafifa.com/es/jugadores/wonderkids-championship
+274;Championship;Joya;Pierce Charles;Queens Park Rangers;GK;2026/27: proyección futura;85;PAUSA;MANTENER;Pierce Charles;85;;https://fafifa.com/es/jugadores/wonderkids-championship
+275;Championship;Momento;Rúben Neves;Wolverhampton;DMF;2017/18;82;PAUSA;MANTENER;Rúben Neves;82;;https://fifaindex.com/players/fifa19
+276;Championship;Momento;Jarrod Bowen;Hull City;RWF;2019/20;80;PAUSA;MANTENER;Jarrod Bowen;80;;https://fifaindex.com/players/fifa19
+277;Championship;Momento;Teemu Pukki;Norwich City;CF;2018/19;84;PAUSA;MANTENER;Teemu Pukki;84;;https://fifaindex.com/players/fifa19
+278;Championship;Momento;Aleksandar Mitrović;Fulham;CF;2021/22;85;PAUSA;MANTENER;Aleksandar Mitrović;85;;https://fifaindex.com/players/fifa19
+279;Championship;Momento;Sammie Szmodics;Blackburn Rovers;AMF;2023/24;82;PAUSA;MANTENER;Sammie Szmodics;82;;https://fifaindex.com/players/fifa19
+280;Serie BKT;Joya;Matteo Cocchi;Padova;LB;2026/27: proyección futura;82;PAUSA;MANTENER;Matteo Cocchi;82;;https://fafifa.com/league/serie-b
+281;Serie BKT;Joya;Simone D'Uffizi;Ascoli;LMF;2026/27: proyección futura;81;PAUSA;MANTENER;Simone D'Uffizi;81;;https://fafifa.com/league/serie-b
+282;Serie BKT;Joya;Simone Pafundi;Catanzaro;AMF;2026/27: proyección futura;80;PAUSA;MANTENER;Simone Pafundi;80;;https://fafifa.com/league/serie-b
+283;Serie BKT;Momento;Lorenzo Insigne;Pescara;LWF;2011/12;82;PAUSA;MANTENER;Lorenzo Insigne;82;;https://fifaindex.com/players/fifa19
+284;Serie BKT;Momento;Marco Verratti;Pescara;CMF;2011/12;82;PAUSA;MANTENER;Marco Verratti;82;;https://fifaindex.com/players/fifa19
+285;Serie BKT;Momento;Franco Vázquez;Palermo;AMF;2013/14;79;PAUSA;MANTENER;Franco Vázquez;79;;https://fifaindex.com/players/fifa19
+286;Serie BKT;Momento;Massimo Coda;Lecce;CF;2021/22;82;PAUSA;MANTENER;Massimo Coda;82;;https://fifaindex.com/players/fifa19
+287;Serie BKT;Momento;Joel Pohjanpalo;Venezia;CF;2023/24;83;PAUSA;MANTENER;Joel Pohjanpalo;83;;https://fifaindex.com/players/fifa19
+288;Serie BKT;Momento;Gianluca Lapadula;Pescara;CF;2015/16;81;PAUSA;MANTENER;Gianluca Lapadula;81;;https://fifaindex.com/players/fifa19
+289;Liga Portugal;Joya;Victor Froholdt;Porto;CMF;2026/27: proyección futura;88;ACTIVO;MANTENER;Victor Froholdt;88;;https://fafifa.com/es/jugadores/wonderkids-primeira-liga
+290;Liga Portugal;Joya;Gianluca Prestianni;Benfica;RWF;2026/27: proyección futura;88;ACTIVO;MANTENER;Gianluca Prestianni;88;;https://www.radiotimes.com/technology/gaming/fc-27-wonderkids-best-young-players/
+291;Liga Portugal;Joya;Martim Fernandes;Porto;RB;2026/27: proyección futura;86;ACTIVO;MANTENER;Martim Fernandes;86;;https://fafifa.com/es/jugadores/wonderkids-primeira-liga
+292;Liga Portugal;Joya;Flávio Gonçalves;Sporting CP;AMF;2026/27: proyección futura;85;ACTIVO;MANTENER;Flávio Gonçalves;85;;https://fafifa.com/es/jugadores/wonderkids-primeira-liga
+293;Liga Portugal;Momento;Bruno Fernandes;Sporting CP;AMF;2018/19;87;ACTIVO;MANTENER;Bruno Fernandes;87;;https://fifaindex.com/players/fifa19
+294;Liga Portugal;Momento;João Félix;Benfica;SS;2018/19;85;ACTIVO;MANTENER;João Félix;85;;https://fifaindex.com/players/fifa19
+295;Liga Portugal;Momento;Enzo Fernández;Benfica;CMF;2022/23;85;ACTIVO;MANTENER;Enzo Fernández;85;;https://fifaindex.com/players/fifa19
+296;Liga Portugal;Momento;Viktor Gyökeres;Sporting CP;CF;2023/24;88;ACTIVO;MANTENER;Viktor Gyökeres;88;;https://fifaindex.com/players/fifa19
+297;Liga Portugal;Momento;Evanilson;Porto;CF;2023/24;83;ACTIVO;MANTENER;Evanilson;83;;https://fifaindex.com/players/fifa19
+298;Liga Portugal;Momento;Rúben Dias;Benfica;CB;2019/20;84;ACTIVO;MANTENER;Rúben Dias;84;;https://fifaindex.com/players/fifa19
+299;Liga Portugal;Momento;Diogo Costa;Porto;GK;2023/24;85;ACTIVO;MANTENER;Diogo Costa;85;;https://fifaindex.com/players/fifa19
+300;Liga Portugal;Ícono;Eusébio;Benfica;CF;Legado completo, sin temporada fija;94;ACTIVO;MANTENER;Eusébio;94;;
+301;LaLiga Hypermotion;Joya;Áron Yaakobishvili;Girona;GK;2026/27: proyección futura;85;PAUSA;MANTENER;Áron Yaakobishvili;85;;https://fafifa.com/league/la-liga-2
+302;LaLiga Hypermotion;Joya;David Mella;Deportivo La Coruña;RWF;2026/27: proyección futura;83;PAUSA;MANTENER;David Mella;83;;https://fafifa.com/league/la-liga-2
+303;LaLiga Hypermotion;Joya;Chupete;Málaga;CF;2026/27: proyección futura;83;PAUSA;MANTENER;Chupete;83;;https://fafifa.com/league/la-liga-2
+304;LaLiga Hypermotion;Momento;Jonathan Viera;Las Palmas;AMF;2022/23;83;PAUSA;MANTENER;Jonathan Viera;83;;https://fifaindex.com/players/fifa19
+305;LaLiga Hypermotion;Momento;Raúl de Tomás;Espanyol;CF;2020/21;82;PAUSA;MANTENER;Raúl de Tomás;82;;https://fifaindex.com/players/fifa19
+306;LaLiga Hypermotion;Momento;Borja Iglesias;Real Zaragoza;CF;2017/18;80;PAUSA;MANTENER;Borja Iglesias;80;;https://fifaindex.com/players/fifa19
+307;LaLiga Hypermotion;Momento;Cristhian Stuani;Girona;CF;2021/22;83;PAUSA;MANTENER;Cristhian Stuani;83;;https://fifaindex.com/players/fifa19
+308;LaLiga Hypermotion;Momento;Rubén Castro;Cartagena;CF;2020/21;82;PAUSA;MANTENER;Rubén Castro;82;;https://fifaindex.com/players/fifa19

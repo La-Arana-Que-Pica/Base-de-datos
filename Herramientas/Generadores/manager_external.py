@@ -25,7 +25,7 @@ TRANSFERMARKT_TIMEOUT_SECONDS = 12
 TRANSFERMARKT_RETRIES = 2
 TRANSFERMARKT_REQUEST_DELAY_SECONDS = 1.25
 TRANSFERMARKT_USER_AGENT = (
-    "Mozilla/5.0 (compatible; LAqPWebsite/1.0; +https://laqp.website/contact.html)"
+    "Mozilla/5.0 (compatible; LAqPWebsite/1.0; +https://laqp.website/contact/)"
 )
 MANAGER_SOURCE_RELATIVE_PATH = Path("Herramientas") / "Recursos" / "Base-de-datos" / "DTs"
 CACHE_RELATIVE_PATH = Path("Herramientas") / "Recursos" / "Base-de-datos" / "cache" / "entrenadores_transfermarkt.json"

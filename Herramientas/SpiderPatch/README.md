@@ -145,7 +145,7 @@ Admite enlaces HTTPS de YouTube y un segundo de inicio explícito. El tiempo es 
 
 Los títulos, descripciones e imagen SEO se intercambian. Los datos estructurados calculados no se transportan como instrucciones arbitrarias: el renderizador genera los de una publicación nueva y el reemplazo conserva la estructura local protegida.
 
-El slug identifica una dirección pública y `comments_id` debe coincidir con él. Una importación nueva evita colisiones. Un reemplazo no puede cambiar la dirección, los comentarios ni la plataforma de una edición existente.
+El slug es la identidad histórica de la edición: nombra su redirección desde `/option-files/<slug>/` y coincide con `comments_id`, que conserva los comentarios. La dirección pública sale de la temporada, la versión y la plataforma (ver §9). Dos versiones con la misma temporada y número no pueden generarse: al importar como nueva una versión ya existente, cambiá su número antes de previsualizar. Un reemplazo no puede cambiar la identidad, los comentarios ni la plataforma de una edición existente.
 
 ### Guardado, respaldos y vista previa
 
@@ -168,7 +168,22 @@ Guardar conserva la fuente editable con respaldo. La vista previa es privada y n
 
 ## 9. Idiomas de Spider Patch
 
-La sección se publica en español (predeterminado, URLs históricas sin cambios) y en inglés, portugués, árabe e italiano bajo `/en/`, `/pt/`, `/ar/` y `/it/` (por ejemplo `/en/option-files/<slug>/` y `/en/downloads.html`). Cada página tiene selector de idioma, `lang`/`dir`, canonical propio, `hreflang` (incluido `x-default` en español) y entradas en el sitemap. El idioma elegido se recuerda en el navegador. Las redirecciones heredadas `/download/` siguen sólo en español.
+La sección se publica en español (sin prefijo) y en inglés, portugués, árabe e italiano bajo `/en/`, `/pt/`, `/ar/` y `/it/`, con estas rutas (21 páginas por idioma):
+
+| Página | Ruta |
+|---|---|
+| Portada | `/spider-patch/` |
+| Edición | `/spider-patch/<temporada>/<vN>/` |
+| Ficha PC / consola | `/spider-patch/<temporada>/<vN>/pc/` y `/option-file/` |
+| Complemento de kits | `/spider-patch/2025/kits/` |
+| Face Packs | `/spider-patch/face-packs/` y `/spider-patch/face-packs/<slug>/` |
+| Soundtracks | `/spider-patch/soundtracks/` y `/spider-patch/soundtracks/<slug>/` |
+
+Cada página tiene `lang`/`dir`, canonical propio, `hreflang` con `x-default`, un único H1 y entrada en `sitemap-spider-patch.xml` (declarado en `robots.txt`). El único selector de idioma está en el pie; el idioma elegido se recuerda en el navegador.
+
+Las direcciones anteriores (`downloads.html`, `/option-files/<slug>/`, `descargar/`, `/download/<id>/` y `/soundtracks/…`) son redirecciones estáticas: canonical al destino, `location.replace` que conserva consulta y ancla conocida, meta refresh y enlace visible. No van al sitemap. Los comentarios siguen identificados por el slug histórico en todos los idiomas.
+
+Los textos editoriales que no están en `contenido.json` (frase de cada versión, regiones, avisos como la corrección de la Libertadores, Face Packs y soundtracks) viven en `Herramientas/Recursos/Spider-Patch/catalogo.json`, que hoy se edita a mano: los elementos con `status` distinto de `published` sólo aparecen en la vista previa. El generador de páginas es `Herramientas/Generadores/spider_patch_site.py`; los estilos y el comportamiento, `css/spider-patch.css` y `js/spider-patch.js`.
 
 Para traducir desde el editor:
 
@@ -176,7 +191,7 @@ Para traducir desde el editor:
 2. En **Idioma editorial**, elegí otro idioma. Los campos editoriales muestran la traducción y, debajo, el original. En árabe los campos se editan de derecha a izquierda.
 3. Editá lo necesario. Cualquier cambio (en español o en ese idioma) deja la traducción como borrador.
 4. Presioná **Comprobar y marcar traducción revisada**: falla si falta algún campo. Guardá.
-5. Generá la web local. Una traducción en borrador o desactualizada se publica mostrando el artículo español completo con un aviso.
+5. Generá la web local. Una traducción en borrador o desactualizada se publica mostrando el texto español de la ficha (marcado `lang="es"`) con un aviso.
 
 Rutas, archivos, enlaces, imágenes, fechas, estados, calificaciones y comentarios son compartidos entre idiomas. Los textos fijos de la interfaz están en `Herramientas/Recursos/Spider-Patch/idiomas.json`.
 

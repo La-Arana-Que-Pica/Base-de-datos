@@ -22,7 +22,7 @@ const $ = sel => document.querySelector(sel);
 const utf8 = new TextEncoder();
 const byteLength = s => utf8.encode(s).length;
 const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-const fmtMB = b => (b < 104858 ? '<0,1 MB' : `${(b / 1048576).toLocaleString('es-AR', { maximumFractionDigits: b < 10485760 ? 1 : 0 })} MB`);
+const fmtMB = b => (b < 104858 ? '<0,1 MB' : `${(b / 1048576).toLocaleString(document.documentElement.lang === 'es' ? 'es-AR' : document.documentElement.lang, { maximumFractionDigits: b < 10485760 ? 1 : 0 })} MB`);
 const isMp3 = file => /\.mp3$/i.test(file.name) || file.type === 'audio/mpeg' || file.type === 'audio/mp3';
 const isCpk = file => /\.cpk$/i.test(file.name);
 const isProject = file => file.name.toLowerCase().endsWith(PROJECT_EXTENSION);
@@ -279,7 +279,7 @@ function showSource(fileName, result) {
   else lines.push(['warn', msg('source.xmlUnused', 'Sin BGM_P2P.acb no se puede saber a qué canción corresponde cada nombre de Playlist.xml: se va a crear una lista nueva.')]);
   if (!result.acb) lines.push(['warn', msg('source.acbMissing', 'No se encontró BGM_P2P.acb en el CPK: se va a crear uno nuevo con las pistas de BGM_P2P.awb, en orden.')]);
   for (const warning of result.warnings) lines.push(['warn', warning]);
-  if (result.otherFiles) lines.push(['', msg('source.others', 'El CPK trae otros {n} archivo(s) que no son del soundtrack: no se tocan ni van en el CPK nuevo. Dejá instalado el original y poné el nuevo con más prioridad.', { n: result.otherFiles.toLocaleString('es-AR') })]);
+  if (result.otherFiles) lines.push(['', msg('source.others', 'El CPK trae otros {n} archivo(s) que no son del soundtrack: no se tocan ni van en el CPK nuevo. Dejá instalado el original y poné el nuevo con más prioridad.', { n: result.otherFiles.toLocaleString(document.documentElement.lang === 'es' ? 'es-AR' : document.documentElement.lang) })]);
   lines.push(['', msg('source.keep', 'Las canciones que no cambies se copian tal cual, sin perder calidad. Tu CPK original no se modifica.')]);
   els.sourceText.textContent = msg('source.title', '{file}: {n} canción(es) cargada(s).', { file: fileName, n: count });
   els.sourceList.replaceChildren(...lines.map(([kind, text]) => {

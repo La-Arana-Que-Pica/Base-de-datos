@@ -128,6 +128,14 @@ const NATIONALITY_NAMES = {
   '311': 'Kosovo', '129': 'Puerto Rico', '206': 'Islas Feroe',
 };
 
+/** Nombre visible: las selecciones, en el idioma de la página; los clubes, siempre igual. */
+function localTeamName(row) {
+  const own = toTitleCaseName(row['Name'] || '');
+  if (row['Type'] !== '2' || getCurrentLanguage() === 'es') return own;
+  const country = nationalityName(row['Country']);
+  return country && !/^\d+$/.test(country) ? country : own;
+}
+
 function nationalityName(countryId) {
   if (!countryId) return '–';
   const key = String(countryId);
@@ -291,15 +299,6 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-function renderBreadcrumbTrail(items) {
-  return `<div class="breadcrumb-row"><nav class="breadcrumbs" aria-label="Breadcrumb">
-    ${items.map(item => item.href
-      ? `<a href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`
-      : `<span>${escapeHtml(item.label)}</span>`
-    ).join('')}
-  </nav></div>`;
-}
-
 function normalizeText(input) {
   return String(input || '')
     .normalize('NFD')
@@ -428,9 +427,9 @@ async function boot() {
   // Load all global CSV files in parallel
   const [teamsText, playersText, squadsText, appearancesText, leaguesText] = await Promise.all([
     fetchText('database/All teams exported.csv'),
-    fetchText('database/All players exported.csv'),
+    fetchText('database/spdb/players.csv'),
     fetchText('database/All squads exported.csv'),
-    fetchText('database/All appeaarances exported.csv'),
+    fetchText('database/spdb/appearances.csv'),
     fetchText('database/All leagues exported.csv'),
   ]);
 
@@ -477,7 +476,9 @@ async function boot() {
       id: teamId,
       folder: teamId,
       rawName: teamName,
-      displayName: toTitleCaseName(teamName),
+      slugName: toTitleCaseName(teamName),            // la URL usa siempre el nombre de la base
+      displayName: localTeamName(teamRow),
+      searchNames: [toTitleCaseName(teamName), localTeamName(teamRow), teamRow['Type'] === '2' ? nationalityName(teamRow['Country']) : ''].filter(Boolean),
       abbreviation: teamRow['Abbreviation'] || '',
       type: teamRow['Type'] || '0',
       teamData: teamRow,
@@ -489,7 +490,7 @@ async function boot() {
   });
 
   // Sort teams alphabetically
-  DB.teams.sort((a, b) => a.displayName.localeCompare(b.displayName, 'es'));
+  DB.teams.sort((a, b) => a.displayName.localeCompare(b.displayName, getCurrentLanguage()));
 
   // Only published teams enter search, autocomplete, navigation and counts.
   const validTeamIds = new Set(DB.teams.map(team => team.id));
@@ -546,7 +547,7 @@ async function boot() {
   DB.teams.forEach(team => window.LAQPDatabaseSearch.prepare(team.displayName));
   DB.leagues.forEach(league => window.LAQPDatabaseSearch.prepare(league.name));
   DB.loaded = true;
-  buildSidebar();
+  buildDirectoryLinks();
   restoreNavState();
 }
 
@@ -562,7 +563,7 @@ function _stateToUrl(state) {
   const directoryViews = new Set(['players', 'teams', 'leagues']);
   const basePath = directoryViews.has(state && state.view) && typeof laqpDatabaseUrl === 'function'
     ? laqpDatabaseUrl(state.view)
-    : (typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : window.location.pathname);
+    : (typeof laqpPageUrl === 'function' ? laqpPageUrl('/spider-patch-db/') : window.location.pathname);
   if (!state || !state.view) return basePath;
   const params = new URLSearchParams();
   if (!directoryViews.has(state.view)) params.set('view', state.view);
@@ -592,9 +593,9 @@ function _urlToState() {
   let view = params.get('view') || document.querySelector('meta[name="laqp-database-view"]')?.content;
   if (!view) {
     const path = window.location.pathname.replace(/\/+$/, '/').toLowerCase();
-    if (path.endsWith('/database/players/')) view = 'players';
-    if (path.endsWith('/database/teams/')) view = 'teams';
-    if (path.endsWith('/database/leagues/')) view = 'leagues';
+    if (path.endsWith('/database/players/') || path.endsWith('/spider-patch-db/players/')) view = 'players';
+    if (path.endsWith('/database/teams/') || path.endsWith('/spider-patch-db/teams/')) view = 'teams';
+    if (path.endsWith('/database/leagues/') || path.endsWith('/spider-patch-db/competitions/')) view = 'leagues';
   }
   if (!view) return null;
   const state = { view };
@@ -707,79 +708,39 @@ function restoreNavState() {
   _applyNavState(state);
 }
 
-// ─── Sidebar ──────────────────────────────────────────────────────────────────
+// Directory links are only shown outside the home view.
 
-function buildSidebar() {
-  const sidebar = document.getElementById('sidebar');
-  if (!sidebar) return;
-
-  sidebar.innerHTML = `
-    <div class="sidebar-nav-section">
-      <button type="button" class="sidebar-nav-header db-sidebar-btn" id="nav-header-inicio" onclick="showDatabaseHome()">
-        <span class="sidebar-nav-title">${t('common.home')}</span>
-      </button>
-    </div>
-    <div class="sidebar-nav-section">
-      <button type="button" class="sidebar-nav-header db-sidebar-btn" id="nav-header-ligas" onclick="showLeaguesView()">
-        <span class="sidebar-nav-title">${t('common.leagues')}</span>
-      </button>
-    </div>
-    <div class="sidebar-nav-section">
-      <button type="button" class="sidebar-nav-header db-sidebar-btn" id="nav-header-equipos" onclick="showTeamsView()">
-        <span class="sidebar-nav-title">${t('common.teams')}</span>
-      </button>
-    </div>
-    <div class="sidebar-nav-section">
-      <button type="button" class="sidebar-nav-header db-sidebar-btn" id="nav-header-jugadores" onclick="showAllPlayersFromSidebar()">
-        <span class="sidebar-nav-title">${t('common.players')}</span>
-      </button>
-    </div>`;
-
-}
-
-/**
- * Toggle the expand/collapse state of a league's team list in the sidebar.
- */
-function toggleSidebarLeague(leagueId) {
-  const hdr = document.getElementById('sidebar-league-hdr-' + leagueId);
-  const list = document.getElementById('sidebar-teams-' + leagueId);
-  if (!hdr || !list) return;
-  const open = hdr.classList.toggle('open');
-  list.classList.toggle('open', open);
-}
-
-/**
- * Filter the leagues shown in the sidebar by name.
- */
-function filterSidebarLeagues(query) {
-  const q = normalizeText(query).trim();
-  document.querySelectorAll('#sidebar-leagues-list .sidebar-league').forEach(item => {
-    const name = item.dataset.leagueName || '';
-    item.style.display = (!q || name.includes(q)) ? '' : 'none';
-  });
-}
-
-function _setActiveSidebarNav(viewName) {
-  ['nav-header-inicio', 'nav-header-ligas', 'nav-header-equipos', 'nav-header-jugadores'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.remove('active');
-  });
-  const map = {
-    home: 'nav-header-inicio',
-    leagues: 'nav-header-ligas',
-    leagueTeams: 'nav-header-ligas',
-    teams: 'nav-header-equipos',
-    players: 'nav-header-jugadores',
-  };
-  const targetId = map[viewName];
-  if (targetId) {
-    const el = document.getElementById(targetId);
-    if (el) el.classList.add('active');
+function buildDirectoryLinks() {
+  const main = document.querySelector('#layout #main');
+  if (!main || main.querySelector('.sp-directory-links')) return;
+  // One bar: four equal section links plus the miniface selector at the end.
+  const bar = document.createElement('div');
+  bar.className = 'sp-directory-bar';
+  const links = document.createElement('nav');
+  links.className = 'sp-directory-links';
+  links.setAttribute('aria-label', t('common.database'));
+  const minifaceHost = document.createElement('div');
+  minifaceHost.className = 'sp-directory-tools';
+  minifaceHost.setAttribute('data-miniface-control-host', '');
+  const existingControl = main.querySelector(':scope > .miniface-mode-control');
+  if (existingControl) minifaceHost.append(existingControl);
+  bar.append(links, minifaceHost);
+  for (const [view,label] of [['','common.home'],['players','common.players'],['teams','common.teams'],['leagues','common.competitions']]) {
+    const link = document.createElement('a');
+    link.dataset.directory = view || 'home';
+    link.href = laqpDatabaseUrl(view);
+    link.textContent = t(label);
+    links.append(link);
   }
+  main.prepend(bar);
 }
 
-function showAllPlayersFromSidebar() {
-  showAllPlayers();
+function markDirectory(view) {
+  const active = view === 'leagueTeams' ? 'leagues' : view;
+  document.querySelectorAll('.sp-directory-links a').forEach(link => {
+    if (link.dataset.directory === active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
 }
 
 function filterAllPlayers(query) {
@@ -818,7 +779,7 @@ function renderLeagueGridCard(league) {
 
 /** Internal: render the leagues grid without saving nav state. */
 function _showLeaguesViewInternal() {
-  _setActiveSidebarNav('leagues');
+  markDirectory('leagues');
   _leaguesForGrid = DB.leagues.slice();
   hideAllViews();
   const view = document.getElementById('leagues-view');
@@ -826,10 +787,9 @@ function _showLeaguesViewInternal() {
   const cardsHtml = DB.leagues.map(renderLeagueGridCard).join('');
 
   view.innerHTML = `
-    ${renderBreadcrumbTrail([{ label: t('common.home'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('index.html') : 'index.html' }, { label: t('common.database'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html' }, { label: t('common.leagues') }])}
     <div class="view-header">
       <div>
-        <div class="view-title">${t('common.leagues')}</div>
+        <h1 class="view-title">${t('common.leagues')}</h1>
         <div class="view-subtitle" id="leagues-grid-subtitle">${t('db.leaguesAvailable', { count: DB.leagues.length })}</div>
       </div>
     </div>
@@ -879,7 +839,7 @@ function showLeagueTeamsView(leagueId) {
 
 /** Internal: render a league's teams without saving nav state. */
 function _showLeagueTeamsViewInternal(leagueId) {
-  _setActiveSidebarNav('leagueTeams');
+  markDirectory('leagueTeams');
   const league = DB.leagues.find(l => l.id === leagueId);
   if (!league) return;
 
@@ -893,7 +853,6 @@ function _showLeagueTeamsViewInternal(leagueId) {
   const cardsHtml = leagueTeams.map(renderTeamGridCard).join('');
 
   view.innerHTML = `
-    ${renderBreadcrumbTrail([{ label: t('common.home'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('index.html') : 'index.html' }, { label: t('common.database'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html' }, { label: t('common.leagues'), href: `${typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html'}?view=leagues` }, { label: league.name }])}
     <div class="view-header">
       <img class="grid-card-img" style="width:48px;height:48px;object-fit:contain"
         src="img/leagues/${leagueId}.webp"
@@ -1012,7 +971,7 @@ function _buildTeamFiltersPanel() {
   const panelOpen = _teamFiltersOpen || _hasActiveTeamFilters();
 
   return `
-    <div class="adv-filter-panel team-filter-panel"><div class="db-context-search"><label for="team-flt-name">Buscar equipos</label><input type="search" id="team-flt-name" placeholder="Buscar equipos..." value="${escapeHtml(_teamFilters.name)}" oninput="onTeamFilterChange()" autocomplete="off"></div>
+    <div class="adv-filter-panel team-filter-panel"><div class="db-context-search"><label for="team-flt-name">${t('spdb.searchTeams')}</label><input type="search" id="team-flt-name" placeholder="${escapeHtml(t('spdb.searchTeamsPlaceholder'))}" value="${escapeHtml(_teamFilters.name)}" oninput="onTeamFilterChange()" autocomplete="off"></div>
       <div class="filter-panel-head">
         <div>
           <div class="filter-panel-title">${t('filters.teamTitle')}</div>
@@ -1068,12 +1027,12 @@ function _applyTeamFilters() {
 
     return true;
   });
-  if (name) _teamsFilteredList = window.LAQPDatabaseSearch.rank(_teamsFilteredList, _teamFilters.name, team => team.displayName);
+  if (name) _teamsFilteredList = window.LAQPDatabaseSearch.rank(_teamsFilteredList, _teamFilters.name, team => team.searchNames);
 }
 
 /** Internal: render teams grid without saving nav state. */
 function _showTeamsViewInternal() {
-  _setActiveSidebarNav('teams');
+  markDirectory('teams');
   _teamsForGrid = DB.teams.slice();
   _applyTeamFilters();
   _teamsGridPage = 1;
@@ -1083,10 +1042,9 @@ function _showTeamsViewInternal() {
   const view = document.getElementById('teams-grid-view');
   view.classList.add('active');
   view.innerHTML = `
-    ${renderBreadcrumbTrail([{ label: t('common.home'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('index.html') : 'index.html' }, { label: t('common.database'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html' }, { label: t('common.teams') }])}
     <div class="view-header">
       <div>
-        <div class="view-title">${t('common.teams')}</div>
+        <h1 class="view-title">${t('common.teams')}</h1>
         <div class="view-subtitle" id="teams-grid-subtitle">${t('db.teamCount', { count: _teamsFilteredList.length })}</div>
       </div>
     </div>
@@ -1250,7 +1208,7 @@ function showError(message) {
 }
 
 function showHomeLegacy() {
-  _setActiveSidebarNav('home');
+  markDirectory('home');
   hideAllViews();
   document.getElementById('home-view').classList.add('active');
 
@@ -1280,7 +1238,7 @@ function showHomeLegacy() {
       const safeTName = (t.displayName || '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;')
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      return `<a class="home-team-crest" href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(t.id, t.displayName) : `team.html?id=${t.id.replace(/"/g, '&quot;')}`}" title="${safeTName}">
+      return `<a class="home-team-crest" href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(t.id, t.slugName) : `team.html?id=${t.id.replace(/"/g, '&quot;')}`}" title="${safeTName}">
         <img src="img/teams/${t.id}.webp"
           loading="lazy"
           onerror="this.onerror=null;this.src='img/teams/default.webp'"
@@ -1319,16 +1277,16 @@ function setDbText(id, value) {
 
 function getHomePlayers(limit = 5) {
   const teamsInLeaguesSet = _getTeamsInLeagues();
-  const seen = new Set();
-  return DB.players
+  // One entry per player, preferring the club over the national team (type '2').
+  const byPlayer = new Map();
+  DB.players
     .filter(player => player && player.ID && player._team && player._team.type !== '1' && teamsInLeaguesSet.has(player._team.id))
-    .slice()
+    .forEach(player => {
+      const old = byPlayer.get(player.ID);
+      if (!old || (old._team.type === '2' && player._team.type !== '2')) byPlayer.set(player.ID, player);
+    });
+  return [...byPlayer.values()]
     .sort((a, b) => (parseInt(b.Overall, 10) || 0) - (parseInt(a.Overall, 10) || 0))
-    .filter(player => {
-      if (seen.has(player.ID)) return false;
-      seen.add(player.ID);
-      return true;
-    })
     .slice(0, limit);
 }
 
@@ -1357,7 +1315,7 @@ function renderHomePlayerItem(player) {
           ${nationality}
         </small>
       </span>
-      <span class="db-player-pos">${position}</span>
+      <span class="db-player-pos" style="${positionBadgeStyle(player.Position)}">${position}</span>
       <span class="db-player-ovr" style="background:${ovrColor};color:${statTextColor(ovrColor)}">${escapeHtml(ovr)}</span>
       <span class="db-player-team" title="${teamName}">
         <img src="img/teams/${teamId}.webp" loading="lazy" onerror="this.onerror=null;this.src='img/teams/default.webp'" alt="${teamName}">
@@ -1365,7 +1323,7 @@ function renderHomePlayerItem(player) {
     </button>`;
 }
 
-function getFeaturedTeams(limit = 6) {
+function getFeaturedTeams(limit = 5) {
   const teamsInLeaguesSet = _getTeamsInLeagues();
   return DB.teams
     .filter(team => team && teamsInLeaguesSet.has(team.id))
@@ -1468,12 +1426,12 @@ function runHomeDatabaseSearch(value) {
 }
 
 function showHome() {
-  _setActiveSidebarNav('home');
+  markDirectory('home');
   hideAllViews();
   const homeView = document.getElementById('home-view');
   if (!homeView) return;
   if (!homeView.children.length) {
-    window.location.href = typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html';
+    window.location.href = typeof laqpPageUrl === 'function' ? laqpPageUrl('/spider-patch-db/') : '/spider-patch-db/';
     return;
   }
   homeView.classList.add('active');
@@ -1481,8 +1439,27 @@ function showHome() {
   const favCount = getFavoritesCount();
   setDbText('stat-favorites', formatDbNumber(favCount));
 
+  const homePlayers = getHomePlayers(DB.players.length);
+  setupHomeSuggestions(homeView);
+  const cards = document.getElementById('sp-faces-list');
+  if (cards) {
+    const picks = homePlayers.filter(window.LAQPEditedFaces.isEdited).slice(0, 6);
+    cards.parentElement.hidden = !picks.length;
+    cards.innerHTML = picks.map(p => {
+      const team = p._team;
+      return `<a href="${escapeHtml(laqpPlayerUrl(p.ID,team.id,p.Name))}">
+        <img class="sp-portrait" src="${LAQPMinifaces.sourceFor(p.ID)}" data-player-id="${p.ID}" alt="" onerror="handleMinifaceError(this,'${p.ID}')">
+        <strong>${escapeHtml(p.Name)}</strong>
+        <small><img src="img/teams/${team.id}.webp" alt="" width="22" height="22" onerror="this.onerror=null;this.src='img/teams/default.webp'">${escapeHtml(team.displayName)}</small></a>`;
+    }).join('');
+    document.getElementById('sp-all-faces').onclick = () => {
+      Object.keys(_advFilters).forEach(k => { _advFilters[k] = ''; });
+      _advFilters.faceEdited = 'yes';
+      showAllPlayers(true);
+    };
+  }
   const latestPlayers = document.getElementById('db-latest-players');
-  if (latestPlayers) latestPlayers.innerHTML = getHomePlayers().map(renderHomePlayerItem).join('');
+  if (latestPlayers) latestPlayers.innerHTML = homePlayers.slice(0,5).map(renderHomePlayerItem).join('');
 
   const featuredTeams = document.getElementById('db-featured-teams');
   if (featuredTeams) featuredTeams.innerHTML = getFeaturedTeams().map(renderHomeTeamItem).join('');
@@ -1959,7 +1936,7 @@ function _buildPlayerTableHead() {
     <thead>
       <tr>
         <th></th><th class="desktop-stat"></th>${th('name', t('common.name'))}${th('nationality', t('common.nationalityShort'))}${th('position', t('common.positionShort'))}
-        ${th('team', t('common.teams'), 'mobile-team-col')}${th('ovr', 'OVR')}${th('rit', 'RIT', 'desktop-stat')}${th('dri', 'DRI', 'desktop-stat')}${th('tir', 'TIR', 'desktop-stat')}${th('pas', 'PAS', 'desktop-stat')}${th('fis', 'FIS', 'desktop-stat')}${th('def', 'DEF', 'desktop-stat')}
+        ${th('team', t('common.teams'), 'mobile-team-col')}${th('ovr', 'OVR')}${th('rit', i18nLookup('radar', 'RIT', 'RIT'), 'desktop-stat')}${th('dri', i18nLookup('radar', 'DRI', 'DRI'), 'desktop-stat')}${th('tir', i18nLookup('radar', 'TIR', 'TIR'), 'desktop-stat')}${th('pas', i18nLookup('radar', 'PAS', 'PAS'), 'desktop-stat')}${th('fis', i18nLookup('radar', 'FIS', 'FIS'), 'desktop-stat')}${th('def', i18nLookup('radar', 'DEF', 'DEF'), 'desktop-stat')}
         <th class="fav-col"></th>
       </tr>
     </thead>`;
@@ -2062,7 +2039,7 @@ function _buildFilterPanel() {
   const nationalities = [...new Set(basePlayers.map(p => p.Nationality || '').filter(Boolean))];
   const clubTeams = DB.teams
     .filter(t => t.type !== '2' && t.players.length > 0)
-    .sort((a, b) => a.displayName.localeCompare(b.displayName, 'es'));
+    .sort((a, b) => a.displayName.localeCompare(b.displayName, getCurrentLanguage()));
 
   const f = _advFilters;
   const clubOptions = clubTeams.map(t =>
@@ -2094,7 +2071,7 @@ function _buildFilterPanel() {
 
   return `
     <div class="adv-filter-panel" id="adv-filter-panel">
-      <div class="db-context-search"><label for="flt-name">Buscar jugadores</label><input type="search" id="flt-name" placeholder="Buscar jugadores..." value="${escapeHtml(f.name)}" oninput="onAdvFilterChange()" autocomplete="off"></div>
+      <div class="db-context-search"><label for="flt-name">${t('db.searchPlayers')}</label><input type="search" id="flt-name" placeholder="${escapeHtml(t('search.players'))}" value="${escapeHtml(f.name)}" oninput="onAdvFilterChange()" autocomplete="off"></div>
       <div class="filter-panel-head">
         <div>
           <div class="filter-panel-title">${t('filters.playerTitle')}</div>
@@ -2320,7 +2297,7 @@ function toggleSpecialPlayers() {
 
 /** Internal: render all-players view without saving nav state. */
 function _showAllPlayersInternal(resetPage) {
-  _setActiveSidebarNav('players');
+  markDirectory('players');
 
   hideAllViews();
   const view = document.getElementById('players-view');
@@ -2334,10 +2311,9 @@ function _showAllPlayersInternal(resetPage) {
 
   // Render skeleton: header + filter panel + table + pagination placeholder
   view.innerHTML = `
-    ${renderBreadcrumbTrail([{ label: t('common.home'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('index.html') : 'index.html' }, { label: t('common.database'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html' }, { label: t('common.players') }])}
     <div class="view-header">
       <div>
-        <div class="view-title">${t('db.allPlayers')}</div>
+        <h1 class="view-title">${t('db.allPlayers')}</h1>
         <div class="view-subtitle" id="all-players-subtitle">${t('db.playersPage', { count: total, page: 1, pages: Math.ceil(total / PLAYERS_PAGE_SIZE) || 1 })}</div>
       </div>
       <div class="view-header-actions">
@@ -2391,7 +2367,7 @@ let currentTeam = null;
 function selectTeam(teamId) {
   const team = DB.teams.find(t => t.id === String(teamId));
   window.location.href = typeof laqpTeamUrl === 'function'
-    ? laqpTeamUrl(teamId, team && team.displayName)
+    ? laqpTeamUrl(teamId, team && team.slugName)
     : `team.html?id=${encodeURIComponent(teamId)}`;
 }
 
@@ -2405,13 +2381,13 @@ function renderPlayersList(team) {
 
   view.innerHTML = `
     <div class="view-header">
-      <a href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(team.id, team.displayName) : `team.html?id=${team.id}`}">
+      <a href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(team.id, team.slugName) : `team.html?id=${team.id}`}">
         <img class="team-crest" src="img/teams/${team.id}.webp"
           onerror="this.onerror=null;this.src='img/teams/default.webp'"
           alt="${team.displayName}" title="${t('db.viewSquad')}">
       </a>
       <div>
-        <a class="view-title-link" href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(team.id, team.displayName) : `team.html?id=${team.id}`}">${team.displayName}</a>
+        <a class="view-title-link" href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(team.id, team.slugName) : `team.html?id=${team.id}`}">${team.displayName}</a>
         <div class="view-subtitle">${typeLabel}</div>
       </div>
     </div>
@@ -2424,12 +2400,12 @@ function renderPlayersList(team) {
           <th>${t('common.nationalityShort')}</th>
           <th>${t('common.positionShort')}</th>
           <th>OVR</th>
-          <th>RIT</th>
-          <th>DRI</th>
-          <th>TIR</th>
-          <th>PAS</th>
-          <th>FIS</th>
-          <th>DEF</th>
+          <th>${i18nLookup('radar', 'RIT', 'RIT')}</th>
+          <th>${i18nLookup('radar', 'DRI', 'DRI')}</th>
+          <th>${i18nLookup('radar', 'TIR', 'TIR')}</th>
+          <th>${i18nLookup('radar', 'PAS', 'PAS')}</th>
+          <th>${i18nLookup('radar', 'FIS', 'FIS')}</th>
+          <th>${i18nLookup('radar', 'DEF', 'DEF')}</th>
           <th class="fav-col"></th>
         </tr>
       </thead>
@@ -2459,7 +2435,7 @@ function renderPlayerRow(player, team) {
         alt="${player.Name}">
     </td>
     <td class="team-crest-cell desktop-stat">
-      <a href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(team.id, team.displayName) : `team.html?id=${team.id}`}" onclick="event.stopPropagation()">
+      <a href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(team.id, team.slugName) : `team.html?id=${team.id}`}" onclick="event.stopPropagation()">
         <img class="player-row-team-crest"
           src="img/teams/${team.id}.webp"
           loading="lazy"
@@ -2603,7 +2579,7 @@ function renderPlayerProfile(player, team) {
           </div>
           <div class="player-info-row">
             <span class="info-label">${t('common.team')}</span>
-            <a href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(team.id, team.displayName) : `team.html?id=${team.id}`}" class="team-crest-link">
+            <a href="${typeof laqpTeamUrl === 'function' ? laqpTeamUrl(team.id, team.slugName) : `team.html?id=${team.id}`}" class="team-crest-link">
               <img class="team-crest-sm"
                 src="img/teams/${team.id}.webp"
                 onerror="this.onerror=null;this.src='img/teams/default.webp'"
@@ -2711,7 +2687,7 @@ function drawRadar(canvasId, attrs) {
     i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
   }
   ctx.closePath();
-    ctx.fillStyle = 'rgba(33, 212, 194, 0.22)';
+    ctx.fillStyle = 'rgba(48, 223, 196, 0.22)';
   ctx.fill();
   ctx.strokeStyle = '#e74c3c';
   ctx.lineWidth = 2;
@@ -2743,7 +2719,7 @@ function drawRadar(canvasId, attrs) {
     ctx.font = 'bold 11px "Segoe UI", sans-serif';
     ctx.fillStyle = '#eaeaea';
     ctx.textBaseline = 'middle';
-    ctx.fillText(labels[i], lx, ly - 6);
+    ctx.fillText(i18nLookup('radar', labels[i], labels[i]), lx, ly - 6);
 
     ctx.font = 'bold 12px "Segoe UI", sans-serif';
     ctx.fillStyle = '#e74c3c';
@@ -2787,7 +2763,7 @@ function toggleFavoriteFromBtn(btn, playerId, teamId) {
 
 /** Internal: render the favorites view without pushing nav state. */
 function _showFavoritesViewInternal() {
-  _setActiveSidebarNav('favorites');
+  markDirectory('favorites');
   hideAllViews();
   const view = document.getElementById('favorites-view');
   if (!view) return;
@@ -2796,7 +2772,6 @@ function _showFavoritesViewInternal() {
   const favs = getFavorites();
   if (!favs.length) {
     view.innerHTML = `
-      ${renderBreadcrumbTrail([{ label: t('common.home'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('index.html') : 'index.html' }, { label: t('common.database'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html' }, { label: t('common.favorites') }])}
       <div class="view-header">
         <div class="view-title">${t('favorites.emptyTitle')}</div>
       </div>
@@ -2822,7 +2797,6 @@ function _showFavoritesViewInternal() {
   const rowsHtml = playerEntries.map(p => renderPlayerRow(p, p._team)).join('');
 
   view.innerHTML = `
-    ${renderBreadcrumbTrail([{ label: t('common.home'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('index.html') : 'index.html' }, { label: t('common.database'), href: typeof laqpPageUrl === 'function' ? laqpPageUrl('database.html') : 'database.html' }, { label: t('common.favorites') }])}
     <div class="view-header">
       <div>
         <div class="view-title">${t('favorites.emptyTitle')}</div>
@@ -2838,7 +2812,7 @@ function _showFavoritesViewInternal() {
         <thead>
           <tr>
             <th></th><th></th><th>Nombre</th><th>Nac</th><th>Pos</th>
-            <th>OVR</th><th>RIT</th><th>DRI</th><th>TIR</th><th>PAS</th><th>FIS</th><th>DEF</th>
+            <th>OVR</th>${['RIT', 'DRI', 'TIR', 'PAS', 'FIS', 'DEF'].map(key => `<th>${i18nLookup('radar', key, key)}</th>`).join('')}
             <th class="fav-col"></th>
           </tr>
         </thead>
@@ -2889,7 +2863,66 @@ function runSearch(query) {
 let _generalQuery = '', _generalPage = 1, _generalType = 'all', _generalResults = [], _generalCandidates = null;
 function runGeneralSearch(query, save = true, page = 1) {
   _generalQuery = String(query || '').trim(); _generalPage = page; _generalType = 'all';
-  const engine = window.LAQPDatabaseSearch, prepared = engine.prepare(_generalQuery);
+  _generalResults = findGeneralMatches(_generalQuery);
+  hideAllViews(); document.getElementById('search-view').classList.add('active');
+  if (save) saveNavState({view:'search',query:_generalQuery,page:_generalPage});
+  renderGeneralResults();
+}
+
+function setupHomeSuggestions(homeView) {
+  const host = homeView.querySelector('.db-home-search');
+  if (!host || host.querySelector('.sp-suggestions')) return;
+  const icons = [
+    '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>',
+    '<path d="M12 2 3 5v6q0 6 9 11 9-5 9-11V5Z"/>',
+    '<path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v6m-5 0h10"/>'
+  ];
+  homeView.querySelectorAll('.db-stat-tile').forEach((tile,i) => {
+    if (icons[i]) tile.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke-width="1.8" aria-hidden="true">${icons[i]}</svg>`);
+  });
+  const extras = homeView.querySelector('.db-explore-links');
+  if (extras) {
+    extras.append(homeView.querySelector('.db-stat-gold'));
+    homeView.querySelector('.db-dashboard').append(extras);
+  }
+  const title = homeView.querySelector('.db-hero-copy h1');
+  if (title?.textContent.trim() === 'Spider Patch DB') {
+    const mark = document.createElement('span');
+    mark.style.color = 'var(--sp-orange)';
+    mark.textContent = 'DB';
+    title.replaceChildren('Spider Patch ',mark);
+  }
+  const input = host.querySelector('input');
+  input.setAttribute('aria-label', t('db.searchEverything'));
+  const results = document.createElement('div');
+  results.className = 'sp-suggestions';
+  results.hidden = true;
+  host.append(results);
+  let timer;
+  const dismiss = () => { clearTimeout(timer); results.hidden = true; };
+  input.addEventListener('input', () => {
+    dismiss();
+    const value = input.value.trim();
+    if (value.length < 2) return;
+    timer = setTimeout(() => {
+      results.innerHTML = findGeneralMatches(value).slice(0,5).map(generalResultMarkup).join('');
+      results.hidden = !results.children.length;
+    },180);
+  });
+  host.addEventListener('focusout', e => { if (!host.contains(e.relatedTarget)) dismiss(); });
+  host.addEventListener('keydown', e => {
+    if (e.key === 'Enter') dismiss();
+    if (e.key === 'Escape') { dismiss(); input.focus(); }
+    if (results.hidden || !['ArrowDown','ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const options = [input,...results.children];
+    const i = options.indexOf(e.target);
+    options[(i+options.length+(e.key==='ArrowDown'?1:-1))%options.length].focus();
+  });
+}
+
+function findGeneralMatches(query) {
+  const engine = window.LAQPDatabaseSearch, prepared = engine.prepare(query);
   if (!_generalCandidates) {
     const seen = new Map();
     for (const player of DB.players) {
@@ -2897,19 +2930,17 @@ function runGeneralSearch(query, save = true, page = 1) {
       if (!old || (old._team.type === '2' && player._team.type !== '2')) seen.set(player.ID, player);
     }
     _generalCandidates = [
-      ...[...seen.values()].map(p => ({type:'player',label:'Jugador',name:p.Name,faceBadge:window.LAQPEditedFaces.playerBadge(p),context:p._team.displayName,id:p.ID,url:laqpPlayerUrl(p.ID,p._team.id,p.Name),player:p})),
-      ...DB.teams.map(team => ({type:'team',label:'Equipo',name:team.displayName,faceBadge:window.LAQPEditedFaces.badge(window.LAQPEditedFaces.full(team.players),true),context:(team.players?.length || 0)+' jugadores',id:team.id,url:laqpTeamUrl(team.id,team.displayName)})),
-      ...DB.leagues.map(league => ({type:'league',label:'Liga',name:league.name,faceBadge:window.LAQPEditedFaces.badge(window.LAQPEditedFaces.fullLeague(league,DB.teams),true),context:(league.teamIds?.length || 0)+' equipos',id:league.id,url:laqpLeagueUrl(league.id,league.name)})),
-    ].map(item => ({...item, prepared:engine.prepare(item.name)}));
+      ...[...seen.values()].map(p => ({type:'player',label:t('common.player'),name:p.Name,faceBadge:window.LAQPEditedFaces.playerBadge(p),context:p._team.displayName,id:p.ID,url:laqpPlayerUrl(p.ID,p._team.id,p.Name),player:p})),
+      ...DB.teams.map(team => ({type:'team',label:t('common.team'),name:team.displayName,names:team.searchNames,faceBadge:window.LAQPEditedFaces.badge(window.LAQPEditedFaces.full(team.players),true),context:t('team.players',{count:team.players?.length || 0}),id:team.id,url:laqpTeamUrl(team.id, team.slugName)})),
+      ...DB.leagues.map(league => ({type:'league',label:t('common.competition'),name:league.name,faceBadge:window.LAQPEditedFaces.badge(window.LAQPEditedFaces.fullLeague(league,DB.teams),true),context:t('db.teamCount',{count:league.teamIds?.length || 0}),id:league.id,url:laqpLeagueUrl(league.id,league.name)})),
+    ].map(item => ({...item, prepared:[].concat(item.names || item.name).map(engine.prepare)}));
     _generalCandidates = [...new Map(_generalCandidates.map(item => [item.type + ':' + item.id,item])).values()];
   }
-  _generalResults = _generalCandidates.map(item => ({...item,score:engine.score(item.prepared,prepared)}))
-    .filter(item => item.score > 0).sort((a,b) => b.score-a.score || a.name.localeCompare(b.name,'es') || a.type.localeCompare(b.type));
-  hideAllViews(); document.getElementById('search-view').classList.add('active');
-  if (save) saveNavState({view:'search',query:_generalQuery,page:_generalPage});
-  renderGeneralResults();
+  return _generalCandidates.map(item => ({item,score:Math.max(...item.prepared.map(name => engine.score(name,prepared)))}))
+    .filter(item => item.score > 0).sort((a,b) => b.score-a.score || a.item.name.localeCompare(b.item.name, document.documentElement.lang) || a.item.type.localeCompare(b.item.type))
+    .map(match => match.item);
 }
-const GENERAL_SEARCH_TYPES = [['all','Todos'],['player','Jugadores'],['team','Equipos'],['league','Ligas']];
+const GENERAL_SEARCH_TYPES = [['all','common.allMasc'],['player','common.players'],['team','common.teams'],['league','common.competitions']];
 function generalResultThumb(item) {
   const alt = escapeHtml(item.name);
   if (item.type === 'player') return '<img class="db-search-face" src="'+LAQPMinifaces.sourceFor(item.id)+'" data-player-id="'+escapeHtml(item.id)+'" loading="lazy" onerror="handleMinifaceError(this)" alt="'+alt+'">';
@@ -2921,7 +2952,7 @@ function generalResultMarkup(item) {
   let meta = '';
   if (p) {
     const ovr = p.Overall || '-', color = statColor(ovr);
-    meta = '<span class="db-search-meta"><span class="db-search-pos">'+escapeHtml(translatePosition(p.Position) || p.Position || '-')+'</span>'+
+    meta = '<span class="db-search-meta"><span class="db-search-pos" style="'+positionBadgeStyle(p.Position)+'">'+escapeHtml(translatePosition(p.Position) || p.Position || '-')+'</span>'+
       '<span class="db-search-ovr" style="background:'+color+';color:'+statTextColor(color)+'">'+escapeHtml(ovr)+'</span></span>';
   }
   const context = p
@@ -2938,17 +2969,17 @@ function renderGeneralResults() {
   _generalResults.forEach(item => { counts[item.type] = (counts[item.type] || 0) + 1; });
   const results = _generalType === 'all' ? _generalResults : _generalResults.filter(item => item.type === _generalType);
   const total = _generalResults.length;
-  view.innerHTML = '<header class="db-search-head"><div><h1 class="view-title">Resultados de búsqueda</h1>'+
-    '<p class="db-search-query">'+total+' '+(total === 1 ? 'resultado' : 'resultados')+' para <strong>“'+escapeHtml(_generalQuery)+'”</strong></p></div>'+
-    '<button type="button" class="db-search-return" onclick="showDatabaseHome()">← Volver al inicio</button></header>'+
+  view.innerHTML = '<header class="db-search-head"><div><h1 class="view-title">'+escapeHtml(t('common.results'))+'</h1>'+
+    '<p class="db-search-query">'+t('common.resultsCount',{count:total})+' · <strong>“'+escapeHtml(_generalQuery)+'”</strong></p></div>'+
+    '<button type="button" class="db-search-return" onclick="showDatabaseHome()">'+escapeHtml(t('common.home'))+'</button></header>'+
     '<form class="db-search-refine" role="search" onsubmit="event.preventDefault();runGeneralSearch(this.q.value)">'+
     '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'+
-    '<input name="q" type="search" value="'+escapeHtml(_generalQuery)+'" placeholder="Buscar jugador, equipo o liga..." aria-label="Buscar jugador, equipo o liga" autocomplete="off">'+
-    '<button type="submit">Buscar</button></form>'+
-    (total ? '<div class="db-search-filters" role="group" aria-label="Filtrar resultados">'+GENERAL_SEARCH_TYPES.filter(([key]) => counts[key]).map(([key,label]) =>
-      '<button type="button" aria-pressed="'+(key === _generalType)+'" onclick="setGeneralSearchType(\''+key+'\')">'+label+' <span>'+counts[key]+'</span></button>').join('')+'</div>' : '')+
+    '<input name="q" type="search" value="'+escapeHtml(_generalQuery)+'" placeholder="'+escapeHtml(t('db.searchEverything'))+'" aria-label="'+escapeHtml(t('db.searchEverything'))+'" autocomplete="off">'+
+    '<button type="submit">'+t('common.search')+'</button></form>'+
+    (total ? '<div class="db-search-filters" role="group" aria-label="'+escapeHtml(t('common.results'))+'">'+GENERAL_SEARCH_TYPES.filter(([key]) => counts[key]).map(([key,label]) =>
+      '<button type="button" aria-pressed="'+(key === _generalType)+'" onclick="setGeneralSearchType(\''+key+'\')">'+t(label)+' <span>'+counts[key]+'</span></button>').join('')+'</div>' : '')+
     '<div class="db-search-results">'+results.slice(start,start+60).map(generalResultMarkup).join('')+'</div>'+
-    (total ? _buildPaginationControls(results.length,_generalPage,60,'goToGeneralSearchPage') : '<p class="db-search-empty" role="status">No encontramos coincidencias por nombre. Probá otra consulta.</p>');
+    (total ? _buildPaginationControls(results.length,_generalPage,60,'goToGeneralSearchPage') : '<p class="db-search-empty" role="status">'+escapeHtml(t('team.noFilterResults'))+'</p>');
 }
 function setGeneralSearchType(type) {
   _generalType = type; _generalPage = 1; renderGeneralResults();

@@ -1,0 +1,298 @@
+[
+[
+"Perfil de usuario | LAqP.website",
+"User profile | LAqP.website",
+"Perfil de usuário | LAqP.website",
+"Profilo utente | LAqP.website",
+"ملف المستخدم | LAqP.website",
+"js"
+],
+[
+"Perfil público de usuario en LAqP.website.",
+"Public user profile on LAqP.website.",
+"Perfil público de usuário no LAqP.website.",
+"Profilo pubblico dell’utente su LAqP.website.",
+"ملف المستخدم العام في LAqP.website.",
+"js"
+],
+[
+"Cargando perfil…",
+"Loading profile…",
+"Carregando perfil…",
+"Caricamento profilo…",
+"جارٍ تحميل الملف…",
+"js"
+],
+[
+"Estamos buscando la información pública de este usuario.",
+"We are looking for this user's public information.",
+"Estamos buscando as informações públicas deste usuário.",
+"Stiamo cercando le informazioni pubbliche di questo utente.",
+"نبحث عن المعلومات العامة لهذا المستخدم.",
+"js"
+],
+[
+"{0} amigos",
+"{0} friends",
+"{0} amigos",
+"{0} amici",
+"الأصدقاء: {0}",
+"js"
+],
+[
+"1 amigo",
+"1 friend",
+"1 amigo",
+"1 amico",
+"صديق واحد",
+"js"
+],
+[
+"Alineaciones",
+"Lineups",
+"Escalações",
+"Formazioni",
+"التشكيلات",
+"js"
+],
+[
+"Amigos",
+"Friends",
+"Amigos",
+"Amici",
+"الأصدقاء",
+"js"
+],
+[
+"Contá en pocas palabras de qué cuadro sos y qué te gusta del fútbol.",
+"Say in a few words which team you support and what you love about football.",
+"Conte em poucas palavras para que time você torce e do que gosta no futebol.",
+"Racconta in poche parole per chi tifi e cosa ami del calcio.",
+"اكتب بكلمات قليلة أي فريق تشجّع وما الذي تحبه في كرة القدم.",
+"js"
+],
+[
+"Copiá el enlace del perfil:",
+"Copy the profile link:",
+"Copie o link do perfil:",
+"Copia il link del profilo:",
+"انسخ رابط الملف الشخصي:",
+"js"
+],
+[
+"Editar perfil",
+"Edit profile",
+"Editar perfil",
+"Modifica profilo",
+"تعديل الملف الشخصي",
+"js"
+],
+[
+"Esta persona prefiere no mostrar su actividad.",
+"This person prefers not to show their activity.",
+"Esta pessoa prefere não mostrar sua atividade.",
+"Questa persona preferisce non mostrare la sua attività.",
+"يفضّل هذا الشخص عدم إظهار نشاطه.",
+"js"
+],
+[
+"Hincha de",
+"Supports",
+"Torce para",
+"Tifa per",
+"يشجّع",
+"js"
+],
+[
+"Miembro desde {0}",
+"Member since {0}",
+"Membro desde {0}",
+"Membro da {0}",
+"عضو منذ {0}",
+"js"
+],
+[
+"Selección",
+"National team",
+"Seleção",
+"Nazionale",
+"المنتخب",
+"js"
+],
+[
+"Todavía no escribió su biografía.",
+"No bio yet.",
+"Ainda não escreveu sua biografia.",
+"Non ha ancora scritto la biografia.",
+"لم يكتب نبذته بعد.",
+"js"
+],
+[
+"Ver más",
+"See more",
+"Ver mais",
+"Vedi altro",
+"عرض المزيد",
+"js"
+],
+[
+"Ver más comentarios",
+"See more comments",
+"Ver mais comentários",
+"Vedi altri commenti",
+"عرض المزيد من التعليقات",
+"js"
+],
+[
+"Últimos comentarios",
+"Latest comments",
+"Últimos comentários",
+"Ultimi commenti",
+"أحدث التعليقات",
+"js"
+],
+[
+"Todavía no publicaste comentarios.",
+"You have not posted any comments yet.",
+"Você ainda não publicou comentários.",
+"Non hai ancora pubblicato commenti.",
+"لم تنشر تعليقات بعد.",
+"js"
+],
+[
+"Jugadores favoritos",
+"Favourite players",
+"Jogadores favoritos",
+"Giocatori preferiti",
+"اللاعبون المفضلون",
+"js"
+],
+[
+"Equipos favoritos",
+"Favourite teams",
+"Times favoritos",
+"Squadre preferite",
+"الفرق المفضلة",
+"js"
+],
+[
+"DTs favoritos",
+"Favourite managers",
+"Treinadores favoritos",
+"Allenatori preferiti",
+"المدربون المفضلون",
+"js"
+],
+[
+"Tácticas guardadas",
+"Saved tactics",
+"Táticas salvas",
+"Tattiche salvate",
+"الخطط المحفوظة",
+"js"
+],
+[
+"Miembro de LAqP",
+"LAqP member",
+"Membro da LAqP",
+"Membro di LAqP",
+"عضو في LAqP",
+"js"
+],
+[
+"Publicación",
+"Post",
+"Publicação",
+"Pubblicazione",
+"منشور",
+"js"
+],
+[
+"Compartir perfil",
+"Share profile",
+"Compartilhar perfil",
+"Condividi profilo",
+"مشاركة الملف",
+"js"
+],
+[
+"Todavía no publicó comentarios.",
+"Has not posted any comments yet.",
+"Ainda não publicou comentários.",
+"Non ha ancora pubblicato commenti.",
+"لم ينشر تعليقات بعد.",
+"js"
+],
+[
+"Perfil inválido",
+"Invalid profile",
+"Perfil inválido",
+"Profilo non valido",
+"ملف غير صالح",
+"js"
+],
+[
+"El enlace de perfil no contiene un identificador válido.",
+"The profile link does not contain a valid identifier.",
+"O link do perfil não contém um identificador válido.",
+"Il link del profilo non contiene un identificatore valido.",
+"رابط الملف لا يحتوي على معرّف صالح.",
+"js"
+],
+[
+"No encontramos este perfil.",
+"We could not find this profile.",
+"Não encontramos este perfil.",
+"Non abbiamo trovato questo profilo.",
+"لم نجد هذا الملف.",
+"js"
+],
+[
+"Es posible que la cuenta ya no exista o que el enlace sea incorrecto.",
+"The account may no longer exist or the link may be wrong.",
+"A conta pode não existir mais ou o link pode estar errado.",
+"L’account potrebbe non esistere più o il link potrebbe essere errato.",
+"ربما لم يعد الحساب موجوداً أو أن الرابط غير صحيح.",
+"js"
+],
+[
+"Jugador",
+"Player",
+"Jogador",
+"Giocatore",
+"لاعب",
+"js"
+],
+[
+"Equipo",
+"Team",
+"Time",
+"Squadra",
+"فريق",
+"js"
+],
+[
+"Táctica",
+"Tactic",
+"Tática",
+"Tattica",
+"خطة",
+"js"
+],
+[
+"Descarga",
+"Download",
+"Download",
+"Download",
+"تنزيل",
+"js"
+],
+[
+"DT",
+"Manager",
+"Treinador",
+"Allenatore",
+"مدرب",
+"js"
+]
+]

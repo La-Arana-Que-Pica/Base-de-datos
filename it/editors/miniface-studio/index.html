@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr" data-page-language="it" data-page-locales="es,en,pt,it,ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creare minifaces per PES 2018 online: Miniface Studio (DDS e CPK) | LAqP</title>
+  <meta name="description" content="Crea minifaces per PES 2018 online e gratis: incolla un’immagine, inquadrala con il modello e convertila in DDS 128 × 128 o scarica un CPK pronto da installare.">
+  <link rel="canonical" href="https://laqp.website/it/editors/miniface-studio/">
+  <link rel="alternate" hreflang="es" href="https://laqp.website/editors/miniface-studio/">
+  <link rel="alternate" hreflang="en" href="https://laqp.website/en/editors/miniface-studio/">
+  <link rel="alternate" hreflang="pt" href="https://laqp.website/pt/editors/miniface-studio/">
+  <link rel="alternate" hreflang="it" href="https://laqp.website/it/editors/miniface-studio/">
+  <link rel="alternate" hreflang="ar" href="https://laqp.website/ar/editors/miniface-studio/">
+  <link rel="alternate" hreflang="x-default" href="https://laqp.website/editors/miniface-studio/">
+  <meta property="og:title" content="Miniface Studio · Creare minifaces per PES 2018 | LAqP">
+  <meta property="og:description" content="Miniface maker per PES 2018: importa, inquadra ed esporta minifaces in DDS 128 × 128 o in un CPK pronto per il gioco.">
+  <meta property="og:url" content="https://laqp.website/it/editors/miniface-studio/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="LAqP">
+  <meta property="og:image" content="https://laqp.website/assets/images/social/minifaces.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Miniface Studio · Creare minifaces per PES 2018 | LAqP">
+  <meta name="twitter:description" content="Miniface maker per PES 2018: importa, inquadra ed esporta minifaces in DDS 128 × 128 o in un CPK pronto per il gioco.">
+  <meta name="twitter:image" content="https://laqp.website/assets/images/social/minifaces.jpg">
+  <link rel="icon" href="/assets/images/portada/logo-96.webp" type="image/webp">
+  <link rel="stylesheet" href="/css/style.css?v=20261004c">
+  <link rel="stylesheet" href="/css/miniface-studio.css?v=20261222">
+  <link rel="stylesheet" href="/css/editor-docs.css?v=20261222">
+  <link rel="preload" href="/img/miniface-studio/rostro-referencia.png" as="image">
+  <script defer src="/js/consent-mode.js?v=20261113-ga4"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Miniface Studio", "softwareVersion": "1.0", "alternateName": "PES 2018 miniface maker", "url": "https://laqp.website/it/editors/miniface-studio/", "description": "Editor online di minifaces per PES 2018: importazione dagli appunti o da file, modello di inquadratura, conversione in DDS DXT5 da 128 × 128 e creazione del CPK.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "it", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Recorte automático de fondo", "Encuadre automático del rostro", "Carpetas para organizar proyectos", "Lectura de EDIT00000000 para organizar por equipos", "Proyectos con guardado automático y exportación", "Pegar imágenes desde el portapapeles", "Plantilla de encuadre con guías", "Conversión a DDS DXT5 128 × 128", "Exportación de varias minifaces en un CPK", "Modo uso personal con exportación PNG, WebP y JPG por carpetas"], "publisher": {"@type": "Organization", "name": "LAqP", "url": "https://laqp.website/it/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Le immagini vengono caricate su un server?", "acceptedAnswer": {"@type": "Answer", "text": "No. La modifica, la conversione in DDS e la creazione del CPK avvengono nel tuo browser. Nulla viene inviato a LAqP o a servizi esterni."}}, {"@type": "Question", "name": "Servono Photoshop o CRI Packed File Maker?", "acceptedAnswer": {"@type": "Answer", "text": "No. Il modello di inquadratura è integrato nell’editor e il CPK viene generato direttamente con la stessa struttura creata da CRI Packed File Maker."}}, {"@type": "Question", "name": "Posso creare le minifaces di un’intera squadra con il mio EDIT00000000?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Nella scheda EDIT importa il tuo EDIT00000000: vengono letti i club, le rose e gli ID reali e, scegliendo un giocatore, nome e ID si compilano da soli. Il file viene solo letto nel tuo browser; non viene mai modificato né caricato."}}, {"@type": "Question", "name": "Posso salvare il lavoro e continuare su un altro computer?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. Il progetto si salva automaticamente nel browser e puoi esportarlo come file .laqpmf con le immagini originali, le regolazioni e gli ID. Importandolo su un altro computer si unisce a ciò che hai già, senza cancellare nulla."}}, {"@type": "Question", "name": "Va bene per fare minifaces per SoFIFA, Football Manager o FIFA?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. In modalità uso personale non servono né EDIT né ID: scegli il nome del file e la cartella che vuoi ed esporta in PNG, WebP o JPG, una alla volta o tutte insieme in uno ZIP organizzato per cartelle."}}, {"@type": "Question", "name": "Può rimuovere lo sfondo dalla foto di un giocatore?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. «Rimuovi sfondo» ritaglia il giocatore con un modello per ritratti (MODNet), direttamente nel tuo browser. Conserva l’immagine originale così puoi ripristinarla, e funziona meglio con foto frontali di un solo giocatore."}}, {"@type": "Question", "name": "Può inquadrare la miniface automaticamente?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. «Inquadra automaticamente» rileva il volto con MediaPipe nel tuo browser e regola posizione e scala secondo le proporzioni delle minifaces di LAqP, facendo attenzione a non tagliare i capelli. Funziona meglio con PNG a sfondo trasparente, anche con figure intere, e puoi sempre correggere a mano o tornare all’inquadratura precedente."}}, {"@type": "Question", "name": "Perché la miniface non compare nel gioco?", "acceptedAnswer": {"@type": "Answer", "text": "Controlla che l’ID sia quello del giocatore nel tuo PES 2018, che il CPK sia aggiunto in DpFileList e che nessun altro CPK con la stessa miniface abbia la priorità sul tuo."}}]}</script>
+  <script src="/js/i18n/pages/comun.it.js?v=20261221d"></script>
+  <script src="/js/i18n/pages/miniface.it.js?v=20261223"></script>
+  <script src="/js/page-i18n.js?v=20261221d"></script>
+  <script defer src="/js/site.js"></script>
+  <script type="module" src="/js/miniface-studio/app.js?v=20261222"></script>
+  <link rel="stylesheet" href="/css/download-donation.css?v=20261113-ga4">
+<link rel="stylesheet" href="/css/site-navigation.css?v=20261222" data-site-navigation>
+</head>
+<body class="miniface-studio-body" data-mode="pes2018">
+  <a class="ms-skip" href="#miniface-studio">Vai all’editor</a>
+  <header id="header" class="site-header-v2"><a href="/it/" class="header-logo-link" aria-label="Vai alla home di LAqP"><img class="logo" src="/assets/images/portada/logo-96.webp" alt="" width="47" height="47"><span class="header-title"><bdi>LAqP</bdi></span></a><nav class="header-nav" id="site-main-nav" aria-label="Menu" data-nav-static><a href="/it/spider-patch/" class="header-nav-link">Spider Patch</a><details class="site-nav-group" data-nav-group="explore"><summary>Esplora<svg aria-hidden="true" class="site-icon site-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="site-nav-panel"><div class="site-nav-column"><small>Esplora</small><a href="/it/spider-patch-db/" class="header-nav-link">Spider Patch DB</a><a href="/it/managers/" class="header-nav-link">Allenatori</a><a href="/it/tactics/" class="header-nav-link">Tattiche storiche</a></div></div></details><details class="site-nav-group" data-nav-group="tools"><summary class="active">Strumenti<svg aria-hidden="true" class="site-icon site-icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><div class="site-nav-panel site-nav-columns"><div class="site-nav-column"><small>Strumenti</small><a href="/it/tools/football-lineup-builder/" class="header-nav-link">Crea formazioni</a><a href="/it/tools/scouting-master-league/" class="header-nav-link">Scouting Master League</a><a href="/it/tools/pes-2018-rating-calculator/" class="header-nav-link">Calcolatore overall</a></div><div class="site-nav-column"><small>Editor</small><a href="/it/editors/miniface-studio/" class="header-nav-link active" aria-current="page">Miniface Studio</a><a href="/it/editors/kit-color-studio/" class="header-nav-link">Kit Color Studio</a><a href="/it/editors/soundtrack-maker/" class="header-nav-link">Soundtrack Maker</a></div></div></details><a href="/it/games/" class="header-nav-link">Giochi</a><a href="/it/guides/" class="header-nav-link">Guide</a><div class="site-nav-mobile"><a class="header-nav-link site-account-fallback" href="/it/account/">Profilo</a></div></nav><button type="button" class="site-search-button" aria-label="Cerca in LAqP" aria-haspopup="dialog"><svg aria-hidden="true" class="site-icon site-icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0"/></svg></button><a class="site-account-pill" href="/it/account/"><svg aria-hidden="true" class="site-icon site-icon-account" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 7 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg><span>Profilo</span></a><button type="button" class="header-menu-toggle" aria-label="Apri menu" aria-controls="site-main-nav" aria-expanded="false"><svg aria-hidden="true" class="site-icon site-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="site-icon site-icon-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19L19 5"/></svg></button></header>
+
+  <main id="miniface-studio" class="ms-main" tabindex="-1">
+    <header class="ms-hero">
+      <h1>Miniface Studio: creatore di minifaces per PES 2018 <span class="editor-version">V1.0</span></h1>
+      <div class="ms-modebar">
+        <div class="ms-mode-switch" role="radiogroup" aria-label="Modalità d’uso">
+          <button type="button" role="radio" aria-checked="true" data-mode="pes2018"><span class="ms-mode-dot" aria-hidden="true"></span>Modalità PES 2018</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="personal" tabindex="-1"><span class="ms-mode-dot" aria-hidden="true"></span>Modalità uso personale</button>
+        </div>
+        <p id="ms-mode-desc" class="ms-sr-only" aria-live="polite">ID dell’EDIT · DDS 128 × 128 · CPK pronto per il gioco</p>
+      </div>
+    </header>
+
+    <section class="ms-app" aria-labelledby="ms-app-title">
+      <h2 id="ms-app-title" class="ms-sr-only">Editor di minifaces</h2>
+      <section class="ms-collection" aria-labelledby="ms-collection-title">
+        <div class="ms-collection-head">
+          <h3 id="ms-collection-title">Raccolta <span id="ms-collection-count">0</span></h3>
+          <button type="button" class="ms-button ms-button-small" data-action="open" title="Aggiunge le immagini scelte come nuovi giocatori"><span class="ms-ico" aria-hidden="true">＋</span>File</button>
+        </div>
+        <input type="search" id="ms-coll-search" class="ms-search ms-search-small" placeholder="Cerca in tutta la raccolta…" autocomplete="off" spellcheck="false" aria-label="Cerca in tutta la raccolta">
+        <nav class="ms-crumbs" id="ms-crumbs" aria-label="Cartella attuale"></nav>
+        <p class="ms-collection-summary" id="ms-collection-summary">Ogni immagine aggiunta compare qui.</p>
+        <div class="ms-coll-scroll" id="ms-coll-scroll">
+          <ul class="ms-coll-folders" id="ms-coll-folders" aria-label="Campionati, squadre e cartelle"></ul>
+          <ul class="ms-thumbs" id="ms-thumbs" aria-label="Minifaces della raccolta">
+            <li class="ms-thumb-add"><button type="button" data-action="new-player" aria-label="Nuovo giocatore: poi incolla l’immagine con Ctrl + V" title="Nuovo giocatore vuoto; incolla l’immagine con Ctrl + V"><span aria-hidden="true">+</span><small>Nuovo</small></button></li>
+          </ul>
+        </div>
+        <div class="ms-nav" role="group" aria-label="Scorri le minifaces">
+          <button type="button" class="ms-icon-button" data-action="prev" aria-label="Miniface precedente" title="Precedente (Pag ↑)" disabled>‹</button>
+          <button type="button" class="ms-button ms-button-ghost" data-action="next-pending" title="Prossima in sospeso (Pag ↓)" disabled>Avanti ›</button>
+          <button type="button" class="ms-button ms-button-ghost" data-action="skip" disabled><span class="ms-swap" data-show="0"><span>Salta</span><span>Ripristina</span></span></button>
+        </div>
+      </section>
+      <div class="ms-app-grid">
+        <div class="ms-workbench">
+          <div class="ms-toolbar" role="toolbar" aria-label="Immagine e inquadratura">
+            <div class="ms-tool-group">
+              <button type="button" class="ms-button ms-button-primary" data-action="paste" title="Incolla l’immagine degli appunti su questo giocatore (Ctrl + V). Se ne aveva già una, la sostituisce."><span class="ms-ico" aria-hidden="true">⧉</span>Incolla</button>
+              <button type="button" class="ms-button" data-action="replace-file" title="Scegli un file per questo giocatore. Se aveva già un’immagine, la sostituisce."><span class="ms-ico" aria-hidden="true">⇪</span>Da file</button>
+            </div>
+            <div class="ms-tool-group">
+              <button type="button" class="ms-button ms-button-auto" data-action="remove-bg" title="Rimuove lo sfondo dietro il giocatore" disabled><span class="ms-ico" aria-hidden="true">◐</span><span class="ms-swap" data-show="0"><span>Rimuovi sfondo</span><span>Ripristina sfondo</span></span></button>
+              <button type="button" class="ms-button ms-button-auto" data-action="auto-frame" title="Rileva il volto e propone l’inquadratura" disabled><span class="ms-ico" aria-hidden="true">✦</span>Inquadra</button>
+              <button type="button" class="ms-icon-button" data-action="undo-frame" aria-label="Torna all’inquadratura precedente" title="Torna all’inquadratura precedente" disabled>↶</button>
+            </div>
+            <div class="ms-tool-group">
+              <button type="button" class="ms-button ms-button-ghost" data-action="center" disabled>Centra</button>
+              <button type="button" class="ms-button ms-button-ghost" data-action="reset" disabled>Reimposta</button>
+            </div>
+          </div>
+          <div class="ms-toolbar ms-toolbar-zoom" role="toolbar" aria-label="Scala">
+            <div class="ms-tool-group ms-zoom">
+              <label for="ms-zoom">Scala</label>
+              <button type="button" class="ms-icon-button ms-step" data-action="zoom-out-10" aria-label="Riduci del 10%" title="Riduci del 10% (Maiusc + −)">−10</button>
+              <button type="button" class="ms-icon-button ms-step" data-action="zoom-out" aria-label="Riduci dell’1%" title="Riduci dell’1% (−)">−1</button>
+              <input type="range" id="ms-zoom" min="10" max="500" step="1" value="100" disabled>
+              <button type="button" class="ms-icon-button ms-step" data-action="zoom-in" aria-label="Ingrandisci dell’1%" title="Ingrandisci dell’1% (+)">+1</button>
+              <button type="button" class="ms-icon-button ms-step" data-action="zoom-in-10" aria-label="Ingrandisci del 10%" title="Ingrandisci del 10% (Maiusc + +)">+10</button>
+              <output id="ms-zoom-value" for="ms-zoom">100%</output>
+            </div>
+            <label class="ms-switch ms-switch-inline" title="Se è spento, la rotella scorre solo la pagina"><input type="checkbox" id="ms-wheel-zoom"><span>Scala con la rotella</span></label>
+          </div>
+
+          <div class="ms-canvas-area">
+            <div class="ms-stage" id="ms-stage" tabindex="0" aria-label="Area di modifica. Trascina per spostare l’immagine o usa le frecce della tastiera. Più e meno cambiano la scala." aria-describedby="ms-stage-help">
+              <canvas id="ms-canvas" aria-hidden="true"></canvas>
+              <div class="ms-frame" aria-hidden="true">
+                <img class="ms-ref-face" id="ms-ref-face" src="/img/miniface-studio/rostro-referencia.png" alt="" width="360" height="360" hidden>
+                <div class="ms-ref-guides" id="ms-ref-guides" hidden></div>
+                <div class="ms-ref-center" id="ms-ref-center" hidden></div>
+              </div>
+              <div class="ms-empty" id="ms-empty">
+                <p class="ms-empty-title">Incolla una miniface con <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
+                <p>Oppure trascina qui le immagini. Puoi aggiungerne più di una alla volta.</p>
+                <div class="ms-empty-actions">
+                  <button type="button" class="ms-button ms-button-primary" data-action="paste">Incolla dagli appunti</button>
+                  <button type="button" class="ms-button" data-action="open">Scegli i file</button>
+                </div>
+                <p class="ms-empty-formats">PNG, WebP, JPG o GIF (primo fotogramma). La trasparenza si conserva.</p>
+              </div>
+              <div class="ms-drop" id="ms-drop" hidden><span>Rilascia per aggiungere alla raccolta</span></div>
+            </div>
+            <p id="ms-stage-help" class="ms-sr-only">Il quadrato è esattamente l’area che viene esportata.</p>
+          </div>
+          <div class="ms-statusbar">
+            <p class="ms-status" id="ms-status" role="status" aria-live="polite"></p>
+            <p class="ms-source"><span id="ms-source" aria-live="polite">Nessuna immagine caricata.</span> <button type="button" class="ms-link" data-action="undo-replace" disabled>Annulla sostituzione</button></p>
+          </div>
+          <input type="file" id="ms-file" class="ms-sr-only" tabindex="-1" aria-label="Scegli le immagini" multiple>
+          <input type="file" id="ms-file-one" class="ms-sr-only" tabindex="-1" aria-label="Scegli l’immagine di questo giocatore">
+        </div>
+
+        <aside class="ms-inspector" aria-label="Opzioni della miniface">
+          <div class="ms-tabs" role="tablist" aria-label="Pannelli">
+            <button type="button" role="tab" id="ms-tab-btn-mini" aria-controls="ms-tab-mini" aria-selected="true">Miniface</button>
+            <button type="button" role="tab" id="ms-tab-btn-team" aria-controls="ms-tab-team" aria-selected="false" tabindex="-1" data-mode-only="pes2018">EDIT <span class="ms-tab-badge" id="ms-team-badge" hidden></span></button>
+            <button type="button" role="tab" id="ms-tab-btn-project" aria-controls="ms-tab-project" aria-selected="false" tabindex="-1">Progetto <span class="ms-tab-dot" id="ms-save-dot" aria-hidden="true"></span></button>
+          </div>
+
+          <div class="ms-tab-panel" role="tabpanel" id="ms-tab-mini" aria-labelledby="ms-tab-btn-mini">
+          <section class="ms-panel-section ms-player" aria-labelledby="ms-pes-title">
+            <h3 id="ms-pes-title"><span data-mode-only="pes2018">Giocatore <small>DDS 128 × 128</small></span><span data-mode-only="personal">Miniface <small>immagine libera</small></span></h3>
+            <p class="ms-player-name" id="ms-player-name">Nessun nome assegnato</p>
+            <div class="ms-pes-grid">
+              <div class="ms-field" data-mode-only="pes2018">
+                <label for="ms-player-id">ID del giocatore <span class="ms-label-hint"><kbd>Invio</kbd> passa alla prossima</span></label>
+                <input type="text" id="ms-player-id" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="10" placeholder="Es.: 12345" aria-describedby="ms-player-id-msg">
+                <p class="ms-field-msg" id="ms-player-id-msg">File: <code id="ms-file-name">player_ID.dds</code></p>
+              </div>
+              <div class="ms-personal-fields" data-mode-only="personal">
+                <div class="ms-field">
+                  <label for="ms-file-base">Nome del file <span class="ms-label-hint"><kbd>Invio</kbd> passa alla prossima</span></label>
+                  <div class="ms-input-suffix"><input type="text" id="ms-file-base" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Es.: Messi"><span id="ms-file-ext">.png</span></div>
+                </div>
+                <div class="ms-field">
+                  <label for="ms-folder">Cartella o raccolta</label>
+                  <input type="text" id="ms-folder" class="ms-search" list="ms-folder-list" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Es.: Argentina/River (facoltativo)">
+                  <datalist id="ms-folder-list"></datalist>
+                </div>
+              </div>
+              <figure class="ms-preview">
+                <canvas id="ms-preview" width="128" height="128" aria-label="Anteprima a 128 × 128 px"></canvas>
+                <figcaption>Risultato finale</figcaption>
+              </figure>
+            </div>
+            <div class="ms-row" data-mode-only="pes2018">
+              <button type="button" class="ms-button ms-button-primary" data-action="export-dds" disabled>DDS</button>
+              <button type="button" class="ms-button" data-action="export-cpk" disabled>CPK</button>
+              <button type="button" class="ms-button" data-action="export-zip" title="ZIP con le cartelle del gioco" disabled>ZIP</button>
+            </div>
+            <div class="ms-row ms-png-row" data-mode-only="pes2018">
+              <button type="button" class="ms-button" data-action="export-png" disabled>Scarica PNG</button>
+              <label class="ms-size-field" title="Lato dell’immagine quadrata, in pixel"><input type="number" id="ms-png-size" min="16" max="4096" step="1" value="360" aria-label="Dimensione del PNG in pixel (sempre quadrato)"><span>px</span></label>
+            </div>
+            <div class="ms-format-row" data-mode-only="personal">
+              <label class="ms-select"><span>Formato</span><select id="ms-format"><option value="png">PNG</option><option value="webp">WebP</option><option value="jpeg">JPG</option></select></label>
+              <label class="ms-select"><span>Dimensione (px)</span><input type="number" id="ms-size" min="16" max="4096" step="1" value="360" title="Lato dell’immagine quadrata, in pixel"></label>
+              <label class="ms-select ms-select-color" id="ms-bg-wrap" hidden><span>Sfondo</span><input type="color" id="ms-bg" value="#ffffff" aria-label="Colore di sfondo per JPG"></label>
+            </div>
+            <div class="ms-row" data-mode-only="personal">
+              <button type="button" class="ms-button ms-button-primary" data-action="export-image" disabled>Scarica immagine</button>
+            </div>
+          </section>
+
+          <section class="ms-panel-section" aria-labelledby="ms-auto-title">
+            <h3 id="ms-auto-title">All’importazione</h3>
+            <label class="ms-switch"><input type="checkbox" id="ms-bg-on-import"><span>Rimuovi lo sfondo</span></label>
+            <label class="ms-switch"><input type="checkbox" id="ms-auto-on-import"><span>Inquadra automaticamente</span></label>
+          </section>
+
+          <section class="ms-panel-section" aria-labelledby="ms-refs-title">
+            <h3 id="ms-refs-title">Riferimenti <small>non vengono esportati</small></h3>
+            <label class="ms-switch"><input type="checkbox" id="ms-show-face"><span>Volto di riferimento</span></label>
+            <label class="ms-switch"><input type="checkbox" id="ms-show-guides"><span>Linee guida</span><i class="ms-swatch ms-swatch-green" aria-hidden="true"></i></label>
+            <label class="ms-switch"><input type="checkbox" id="ms-show-center"><span>Linea centrale verticale</span><i class="ms-swatch ms-swatch-center" aria-hidden="true"></i></label>
+          </section>
+
+          <section class="ms-panel-section ms-pack" aria-labelledby="ms-pack-title" data-mode-only="pes2018">
+            <h3 id="ms-pack-title">Esporta tutta la raccolta</h3>
+            <div class="ms-field">
+              <label for="ms-cpk-name" class="ms-sr-only">Nome del CPK</label>
+              <div class="ms-input-suffix"><input type="text" id="ms-cpk-name" autocomplete="off" spellcheck="false" maxlength="31" value="LAqP_Minifaces" aria-label="Nome del CPK" aria-describedby="ms-cpk-name-hint"><span>.cpk</span></div>
+              <p class="ms-hint" id="ms-cpk-name-hint">Fino a 31 caratteri (35 con «.cpk»). Se lo rinomini con un nome più lungo, DpFileList Generator lo salva male e il gioco non parte.</p>
+            </div>
+            <div class="ms-row">
+              <button type="button" class="ms-button ms-button-primary" data-action="export-all" title="Copialo nella cartella download e aggiungilo con DpFileList Generator. I giocatori senza immagine non vengono inclusi." disabled>Esporta tutte (CPK)</button>
+              <button type="button" class="ms-button" data-action="export-all-zip" title="I giocatori senza immagine non vengono inclusi." disabled>In ZIP</button>
+            </div>
+          </section>
+
+          <section class="ms-panel-section ms-pack" aria-labelledby="ms-pack-personal-title" data-mode-only="personal">
+            <h3 id="ms-pack-personal-title">Esporta raccolta <small>ZIP per cartelle</small></h3>
+            <label class="ms-select ms-select-block"><span>Cosa esportare</span><select id="ms-scope"><option value="">Tutte le cartelle</option></select></label>
+            <button type="button" class="ms-button ms-button-primary ms-button-block" data-action="export-personal-zip" disabled>Esporta tutte (ZIP)</button>
+          </section>
+          </div>
+
+          <div class="ms-tab-panel" role="tabpanel" id="ms-tab-team" aria-labelledby="ms-tab-btn-team" hidden>
+            <section class="ms-panel-section" aria-labelledby="ms-team-title">
+              <h3 id="ms-team-title">EDIT00000000 <small>sola lettura</small></h3>
+              <button type="button" class="ms-button ms-button-block" data-action="open-edit"><span class="ms-ico" aria-hidden="true">⇪</span>Importa EDIT00000000</button>
+              <input type="file" id="ms-edit-file" class="ms-sr-only" tabindex="-1" aria-label="Scegli EDIT00000000">
+              <p class="ms-hint" id="ms-edit-info">Viene letto nel tuo browser e <strong>non viene mai modificato né caricato</strong>. Si trova in <code>Documenti\KONAMI\Pro Evolution Soccer 2018\save</code>.</p>
+              <div class="ms-subtabs" role="tablist" aria-label="Cerca nell’EDIT">
+                <button type="button" role="tab" id="ms-sub-league" aria-controls="ms-view-league" aria-selected="true">Campionati</button>
+                <button type="button" role="tab" id="ms-sub-club" aria-controls="ms-view-club" aria-selected="false" tabindex="-1">Club</button>
+                <button type="button" role="tab" id="ms-sub-player" aria-controls="ms-view-player" aria-selected="false" tabindex="-1">Giocatori</button>
+              </div>
+              <div class="ms-subview" role="tabpanel" id="ms-view-league" aria-labelledby="ms-sub-league">
+                <p class="ms-hint ms-subview-empty" id="ms-league-empty">Importa il tuo EDIT per vedere i campionati.</p>
+                <ul class="ms-club-results" id="ms-league-list" aria-label="Campionati" hidden></ul>
+                <div id="ms-league-detail" hidden>
+                  <p class="ms-crumb"><button type="button" class="ms-link" data-action="leagues-back">‹ Campionati</button> <strong id="ms-league-name"></strong></p>
+                  <ul class="ms-club-results" id="ms-league-clubs" aria-label="Club del campionato"></ul>
+                </div>
+              </div>
+              <div class="ms-subview" role="tabpanel" id="ms-view-club" aria-labelledby="ms-sub-club" hidden>
+                <div class="ms-field">
+                  <label for="ms-club-search">Club</label>
+                  <input type="search" id="ms-club-search" class="ms-search" placeholder="Cerca club…" autocomplete="off" spellcheck="false" aria-controls="ms-club-results" disabled>
+                </div>
+                <ul class="ms-club-results" id="ms-club-results" role="listbox" aria-label="Club" hidden></ul>
+              </div>
+              <div class="ms-subview" role="tabpanel" id="ms-view-player" aria-labelledby="ms-sub-player" hidden>
+                <div class="ms-field">
+                  <label for="ms-player-global">Giocatore</label>
+                  <input type="search" id="ms-player-global" class="ms-search" placeholder="Nome, nome sulla maglia o ID…" autocomplete="off" spellcheck="false" aria-controls="ms-player-results" disabled>
+                </div>
+                <ul class="ms-squad" id="ms-player-results" aria-label="Giocatori trovati"></ul>
+              </div>
+            </section>
+            <section class="ms-panel-section ms-team-view" id="ms-team-view" aria-labelledby="ms-team-name" hidden>
+              <div class="ms-team-head">
+                <h3 id="ms-team-name">—</h3>
+                <span class="ms-team-progress" id="ms-team-progress"></span>
+              </div>
+              <div class="ms-progress" aria-hidden="true"><span id="ms-team-bar"></span></div>
+              <div class="ms-squad-tools">
+                <label class="ms-check-all"><input type="checkbox" id="ms-select-all"><span>Seleziona tutti</span></label>
+                <button type="button" class="ms-button ms-button-primary" data-action="add-selected" disabled>Aggiungi selezionati</button>
+              </div>
+              <p class="ms-links"><button type="button" class="ms-link" data-action="add-squad">Aggiungi tutta la rosa</button><span aria-hidden="true">·</span><button type="button" class="ms-link" data-action="close-team">Chiudi squadra</button></p>
+              <input type="search" id="ms-player-search" class="ms-search" placeholder="Cerca giocatore, ID o ruolo (es.: P)…" autocomplete="off" spellcheck="false" aria-label="Cerca giocatore">
+              <ul class="ms-squad" id="ms-squad" aria-label="Rosa"></ul>
+            </section>
+          </div>
+
+          <div class="ms-tab-panel" role="tabpanel" id="ms-tab-project" aria-labelledby="ms-tab-btn-project" hidden>
+            <section class="ms-panel-section" aria-labelledby="ms-project-title">
+              <h3 id="ms-project-title">Progetto</h3>
+              <p class="ms-hint" id="ms-project-status">Salvataggio automatico in questo browser.</p>
+              <dl class="ms-stats">
+                <div class="is-done"><dt>Completate</dt><dd id="ms-count-done">0</dd></div>
+                <div class="is-pending"><dt>In sospeso</dt><dd id="ms-count-pending">0</dd></div>
+                <div class="is-skipped"><dt>Saltate</dt><dd id="ms-count-skipped">0</dd></div>
+              </dl>
+              <div class="ms-row">
+                <button type="button" class="ms-button ms-button-primary" data-action="export-project">Esporta progetto</button>
+                <button type="button" class="ms-button" data-action="import-project">Importa e unisci</button>
+              </div>
+              <input type="file" id="ms-project-file" class="ms-sr-only" tabindex="-1" accept=".laqpmf,.zip" aria-label="Scegli progetto">
+              <p class="ms-hint">Il file <code>.laqpmf</code> contiene le immagini originali, le regolazioni, gli ID, le squadre e le cartelle: serve per continuare su un altro computer. L’importazione unisce senza cancellare ciò che hai già.</p>
+              <p class="ms-links"><button type="button" class="ms-link ms-link-danger" data-action="new-project">Nuovo progetto (svuota raccolta)</button></p>
+            </section>
+            <section class="ms-panel-section" aria-labelledby="ms-folders-title">
+              <h3 id="ms-folders-title">Cartelle <small>per organizzare il progetto</small></h3>
+              <form class="ms-folder-new" id="ms-folder-new-form">
+                <input type="text" id="ms-folder-new" class="ms-search" placeholder="Nuova cartella (es.: Argentina/River)" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Nome della nuova cartella">
+                <button type="submit" class="ms-button">Crea</button>
+              </form>
+              <ul class="ms-folders" id="ms-folders" aria-label="Cartelle del progetto"></ul>
+              <div class="ms-folder-move">
+                <label class="ms-select ms-select-block"><span>Sposta la miniface attiva in</span><select id="ms-move-target"></select></label>
+                <button type="button" class="ms-button" data-action="move-active" disabled>Sposta</button>
+              </div>
+              <p class="ms-links" data-mode-only="pes2018"><button type="button" class="ms-link" data-action="folders-by-team">Organizza automaticamente per campionato e squadra</button></p>
+              <p class="ms-hint">Tocca una cartella per vedere solo le sue minifaces. Puoi anche trascinare le miniature della raccolta su una cartella. <span data-mode-only="pes2018">In PES 2018 le cartelle servono solo a organizzare: il CPK usa sempre <code>common/render/symbol/player/</code>.</span><span data-mode-only="personal">Nell’uso personale, lo ZIP rispetta queste cartelle.</span></p>
+            </section>
+          </div>
+
+        </aside>
+      </div>
+
+    </section>
+    <noscript><p class="ms-noscript">Attiva JavaScript per usare Miniface Studio.</p></noscript>
+
+    <div class="editor-docs">
+      <section aria-labelledby="como-crear">
+        <h2 id="como-crear">Come fare minifaces per PES 2018</h2>
+        <ol>
+          <li><strong>Copia l’immagine del giocatore.</strong> Su SoFIFA o su qualsiasi sito, fai clic destro sul volto e scegli «Copia immagine». Va bene anche un file PNG, WebP, JPG o GIF.</li>
+          <li><strong>Incollala nell’editor.</strong> Premi <kbd>Ctrl</kbd> + <kbd>V</kbd>. Se l’immagine ha già lo sfondo trasparente, resta com’è.</li>
+          <li><strong>Inquadrala.</strong> Trascinala per spostarla e usa il controllo della scala (a passi dell’1% o del 10%). Se preferisci la rotella del mouse, attivala accanto alla scala. Il volto di riferimento, le linee guida e la linea centrale mostrano la posizione usata dalle minifaces di LAqP.</li>
+          <li><strong>Scrivi l’ID del giocatore.</strong> È il numero che identifica il giocatore in PES 2018; il file prende automaticamente il nome <code>player_ID.dds</code>.</li>
+          <li><strong>Passa alla prossima.</strong> Premi <kbd>Invio</kbd> o «Avanti» e incolla l’immagine successiva. L’incolla agisce sempre sul giocatore che stai modificando; per aggiungerne uno nuovo usa «Nuovo» o «File».</li>
+          <li><strong>Esporta.</strong> Scarica un singolo DDS o tutte insieme in un unico CPK. In modalità uso personale puoi esportare anche in PNG, WebP e JPG per SoFIFA, Football Manager o le tue grafiche.</li>
+        </ol>
+        <p>Vuoi preparare le foto con Photoshop o GIMP? Segui la guida <a href="/it/guides/create-minifaces-pes-2018/">come creare minifaces per PES 2018</a>.</p>
+      </section>
+
+      <section aria-labelledby="instalar-cpk">
+        <h2 id="instalar-cpk">Come installare il CPK delle minifaces in PES 2018</h2>
+        <ol>
+          <li>Copia il file <code>.cpk</code> nella cartella <code>download</code> del gioco, per esempio <code>Pro Evolution Soccer 2018\download</code>.</li>
+          <li>Apri DpFileList Generator, aggiungi il CPK alla lista e salva il file <code>DpFileList.bin</code>. Il nome del file può avere al massimo 35 caratteri compreso «.cpk»: con un nome più lungo PES 2018 non parte.</li>
+          <li>Avvia PES 2018: le minifaces sostituiscono quelle del giocatore con lo stesso ID.</li>
+        </ol>
+        <p>Se un’altra patch include la stessa miniface, il risultato dipende dall’ordine dei CPK in DpFileList. Per capire la differenza tra installare con CPK o con Sider, leggi la guida <a href="/it/guides/cpk-vs-sider-pes-2018/">CPK vs Sider in PES 2018</a>.</p>
+      </section>
+
+      <section aria-labelledby="formato">
+        <h2 id="formato">Formato delle minifaces di PES 2018</h2>
+        <p>Miniface Studio converte le immagini nello stesso formato delle minifaces originali del gioco, verificato con file che funzionano in PES 2018:</p>
+        <dl>
+          <div><dt>Risoluzione</dt><dd>128 × 128 pixel</dd></div>
+          <div><dt>Formato</dt><dd>DDS con compressione DXT5 (BC3) e canale alfa, senza mipmap</dd></div>
+          <div><dt>Nome</dt><dd><code>player_ID.dds</code></dd></div>
+          <div><dt>Percorso interno</dt><dd><code>common/render/symbol/player/</code></dd></div>
+          <div><dt>CPK</dt><dd>Modalità per nome file, allineamento di 512 byte, compatibile con CRI Packed File Maker</dd></div>
+          <div><dt>Rosa</dt><dd>Area di modifica di 360 × 360 con guide a Y = 28 e Y = 312</dd></div>
+        </dl>
+      </section>
+
+      <section class="is-wide" aria-labelledby="preguntas">
+        <h2 id="preguntas">Domande frequenti</h2>
+        <details>
+          <summary>Le immagini vengono caricate su un server?</summary>
+          <p>No. La modifica, la conversione in DDS e la creazione del CPK avvengono nel tuo browser. Nulla viene inviato a LAqP o a servizi esterni.</p>
+        </details>
+        <details>
+          <summary>Servono Photoshop o CRI Packed File Maker?</summary>
+          <p>No. Il modello di inquadratura è integrato nell’editor e il CPK viene generato direttamente con la stessa struttura creata da CRI Packed File Maker.</p>
+        </details>
+        <details>
+          <summary>Posso creare le minifaces di un’intera squadra con il mio EDIT00000000?</summary>
+          <p>Sì. Nella scheda EDIT importa il tuo EDIT00000000: vengono letti i club, le rose e gli ID reali e, scegliendo un giocatore, nome e ID si compilano da soli. Il file viene solo letto nel tuo browser; non viene mai modificato né caricato.</p>
+        </details>
+        <details>
+          <summary>Posso salvare il lavoro e continuare su un altro computer?</summary>
+          <p>Sì. Il progetto si salva automaticamente nel browser e puoi esportarlo come file .laqpmf con le immagini originali, le regolazioni e gli ID. Importandolo su un altro computer si unisce a ciò che hai già, senza cancellare nulla.</p>
+        </details>
+        <details>
+          <summary>Va bene per fare minifaces per SoFIFA, Football Manager o FIFA?</summary>
+          <p>Sì. In modalità uso personale non servono né EDIT né ID: scegli il nome del file e la cartella che vuoi ed esporta in PNG, WebP o JPG, una alla volta o tutte insieme in uno ZIP organizzato per cartelle.</p>
+        </details>
+        <details>
+          <summary>Può rimuovere lo sfondo dalla foto di un giocatore?</summary>
+          <p>Sì. «Rimuovi sfondo» ritaglia il giocatore con un modello per ritratti (MODNet), direttamente nel tuo browser. Conserva l’immagine originale così puoi ripristinarla, e funziona meglio con foto frontali di un solo giocatore.</p>
+        </details>
+        <details>
+          <summary>Può inquadrare la miniface automaticamente?</summary>
+          <p>Sì. «Inquadra automaticamente» rileva il volto con MediaPipe nel tuo browser e regola posizione e scala secondo le proporzioni delle minifaces di LAqP, facendo attenzione a non tagliare i capelli. Funziona meglio con PNG a sfondo trasparente, anche con figure intere, e puoi sempre correggere a mano o tornare all’inquadratura precedente.</p>
+        </details>
+        <details>
+          <summary>Perché la miniface non compare nel gioco?</summary>
+          <p>Controlla che l’ID sia quello del giocatore nel tuo PES 2018, che il CPK sia aggiunto in DpFileList e che nessun altro CPK con la stessa miniface abbia la priorità sul tuo.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+<footer class="site-footer" id="site-footer"><section class="laqp-support-strip" id="apoyar-laqp" aria-labelledby="laqp-support-strip-title"><div class="laqp-support-strip-copy"><h2 class="laqp-support-strip-title" id="laqp-support-strip-title">Aiutaci a far crescere LAqP <span aria-hidden="true">❤️</span></h2><p class="laqp-support-strip-body">Dietro ogni patch, strumento e aggiornamento ci sono molte ore di lavoro. Se ti piace quello che facciamo, il tuo sostegno ci aiuta a continuare a creare contenuti gratuiti per tutti.</p></div><a class="laqp-support-strip-cta" href="/it/support/">Voglio sostenere il progetto</a></section><div class="site-footer-inner"><a class="site-footer-brand" href="/it/" aria-label="Home di LAqP"><img src="/assets/images/portada/logo-96.webp" alt="" width="40" height="40" loading="lazy"><bdi>LAqP</bdi></a><nav class="site-footer-links" aria-label="Informazioni sul sito"><a href="/it/about/">Informazioni su LAqP</a><a href="/it/contact/">Contatti</a><a href="/it/faq/">Aiuto</a><a href="/it/legal/privacy-policy/">Privacy</a><a href="/it/legal/cookies/">Cookie</a><a href="/it/legal/terms/">Termini</a><a href="/it/legal/dmca/">DMCA</a></nav><nav class="site-footer-social" aria-label="Social"><a href="https://www.youtube.com/@L.A.q.P" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/laaranapicante/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@laaraniapicante" target="_blank" rel="noopener noreferrer">TikTok</a></nav><nav class="site-footer-languages" aria-label="Lingua"><a href="/editors/miniface-studio/" hreflang="es" lang="es" data-laqp-language="es">Español</a><a href="/en/editors/miniface-studio/" hreflang="en" lang="en" data-laqp-language="en">English</a><a href="/pt/editors/miniface-studio/" hreflang="pt" lang="pt" data-laqp-language="pt">Português</a><a href="/it/editors/miniface-studio/" hreflang="it" lang="it" data-laqp-language="it" aria-current="true">Italiano</a><a href="/ar/editors/miniface-studio/" hreflang="ar" lang="ar" data-laqp-language="ar">العربية</a></nav></div></footer>
+</body>
+</html>

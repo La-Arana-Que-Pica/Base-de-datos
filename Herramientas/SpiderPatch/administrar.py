@@ -7,6 +7,7 @@ import argparse, base64, copy, hashlib, json, mimetypes, re, secrets, sys, threa
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'Generadores'))
 from model import only_published, ROOT, ContentError, load_working, save_working, validate, paths, read, atomic, backup_root, stamp, json_text
 from spider_patch import render_outputs, publish
+from externo import salidas
 WEB=Path(__file__).parent/'web'
 
 class Application:
@@ -42,7 +43,7 @@ class Application:
         return {'model':load_working(self.root),'published_revision':read(paths(self.root)[1]).get('revision'),'root':str(self.root)}
     def preview_model(self,model,focus=None):
         outputs=render_outputs(model,self.root,preview=True,focus=focus)
-        stage=self.root/'Herramientas/Salidas/Spider-Patch/vista-previa'/stamp()
+        stage=salidas(self.root)/'Spider-Patch/vista-previa'/stamp()
         for name,content in outputs.items():atomic(stage/name,content)
         self.preview=stage;self.last_preview_model=copy.deepcopy(model)
         base=stage.parent.resolve()
@@ -52,7 +53,7 @@ class Application:
             if resolved.is_relative_to(base) and resolved!=base:
                 import shutil
                 shutil.rmtree(resolved)
-        return {'url':'/downloads.html?preview='+stage.name,'files':len(outputs)}
+        return {'url':'/spider-patch/?preview='+stage.name,'files':len(outputs)}
     def images(self,query=''):
         images=[];base=self.root/'assets/images'
         for p in sorted(base.rglob('*')):
@@ -130,15 +131,15 @@ class Handler(BaseHTTPRequestHandler):
             first=relative.split('/')[0]
             if first in {'en','pt','ar','it'}:
                 rest=relative.split('/',1)[1] if '/' in relative else ''
-                if rest!='downloads.html' and not rest.startswith(('option-files/','download/')):return self.error('Archivo no disponible.',404)
-                first='option-files'
-            if first not in {'assets','img','css','js','database','option-files','download','guia'} and not (relative.endswith('.html') and '/' not in relative):return self.error('Archivo no disponible.',404)
+                if rest!='downloads.html' and not rest.startswith(('spider-patch/','option-files/','download/')):return self.error('Archivo no disponible.',404)
+                first='spider-patch'
+            if first not in {'assets','img','css','js','database','spider-patch','soundtracks','option-files','download','guia'} and not (relative.endswith('.html') and '/' not in relative):return self.error('Archivo no disponible.',404)
             if route.endswith('/'):relative+='index.html'
             candidates=[]
             if self.app.preview:candidates.append(self.app.preview/relative)
             candidates.append(self.app.root/relative)
             if relative.startswith('assets/images/spider-patch/'):candidates.append(self.app.root/'Herramientas/Recursos/Spider-Patch/imagenes'/Path(relative).name)
-            p=next((p for p in candidates if p.is_file() and (p.resolve().is_relative_to(self.app.root))),None)
+            p=next((p for p in candidates if p.is_file() and (p.resolve().is_relative_to(self.app.root) or self.app.preview and p.resolve().is_relative_to(self.app.preview.resolve()))),None)
             if not p or p.suffix.lower() not in {'.html','.css','.js','.json','.csv','.png','.jpg','.jpeg','.webp','.svg','.gif','.avif','.woff','.woff2','.ico'}:return self.error('Archivo no disponible.',404)
             return self.serve_bytes(p.read_bytes(),(mimetypes.guess_type(p)[0] or 'application/octet-stream')+('; charset=utf-8' if p.suffix in {'.html','.css','.js','.json','.csv'} else ''))
         except (ContentError,ValueError,OSError) as ex:self.error(ex)

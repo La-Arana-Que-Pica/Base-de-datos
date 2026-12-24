@@ -1,0 +1,45 @@
+{
+ "River Plate/local.png": [
+  "EBEBEB",
+  "C8102E",
+  "141414",
+  "EBEBEB"
+ ],
+ "River Plate/visitante.png": [
+  "141414",
+  "141414",
+  "141414",
+  "141414"
+ ],
+ "River Plate/arquero.png": [
+  "28AA5A",
+  "28AA5A",
+  "28AA5A",
+  "28AA5A"
+ ],
+ "Racing/local.png": [
+  "6EB4E6",
+  "F5F5F5",
+  "141414",
+  "F5F5F5"
+ ],
+ "Racing/visitante.png": [
+  "1E3C8C",
+  "1E3C8C",
+  "F0F0F0",
+  "C81E28"
+ ],
+ "Independiente/local.png": [
+  "C8141E",
+  "C8141E",
+  "FAFAFA",
+  "C8141E"
+ ],
+ "Racing/local_back.png": "dorsal:F8D014",
+ "kit-suelto.png": [
+  "1E3C8C",
+  "1E3C8C",
+  "F0F0F0",
+  "C81E28"
+ ]
+}

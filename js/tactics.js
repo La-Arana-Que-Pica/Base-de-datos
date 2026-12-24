@@ -3,7 +3,7 @@
 const TACTICS_CSV_PATH = 'database/tacticas.csv';
 const TACTICS_METADATA_PATH = 'database/tacticas-metadata.csv';
 const TACTICS_TEAMS_PATH = 'database/tacticas/teams';
-const TACTICS_FALLBACK_COVER = 'assets/images/home-banner-main-2.png';
+const TACTICS_FALLBACK_COVER = 'assets/images/home-banner-main-2.webp';
 const TACTICS_FALLBACK_BADGE = 'img/teams/default.webp';
 const TACTICS_FALLBACK_PLAYER = 'img/players/default.webp';
 const TACTICS_PAGE_SIZE = 6;
@@ -176,6 +176,7 @@ function requestedTacticId() {
   const queryId = params.get('id');
   if (queryId) return queryId;
   const parts = window.location.pathname.split('/').filter(Boolean);
+  if (/^(?:en|pt|it|ar)$/.test(parts[0] || '')) parts.shift();
   if ((parts[0] || '').toLowerCase() === 'tactics' && parts[1]) {
     return decodeURIComponent(parts[1]);
   }
@@ -550,7 +551,7 @@ function prepareTacticFilterData(tactic) {
       tactic.equipo, tactic.apodo, tactic.temporada, tactic.entrenador, tactic.pais,
       tacticFormation(tactic), tactic.descripcion, tactic.estilo, tactic.claves,
       ...tacticAdvancedInstructions(tactic).map(item => item.value),
-    ].filter(Boolean).join(' ')),
+    ].filter(Boolean).flatMap(value => window.laqpT ? [value, window.laqpT(value)] : [value]).join(' ')),
   };
   return tactic;
 }
@@ -948,7 +949,6 @@ function bindTacticFilters() {
 async function renderTacticsIndex() {
   const target = document.querySelector('#tactics-content');
   target.innerHTML = `
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><span>Tácticas</span></nav>
     <section class="history-tactics-hero">
       <div class="history-tactics-hero-copy">
         <span class="history-kicker">Fútbol histórico en PES 2018</span>
@@ -1013,7 +1013,7 @@ function renderTacticDetail(tactic) {
     <section class="history-related">
       <div class="history-list-heading">
         <div><span class="history-kicker">Seguí explorando</span><h2>Otras tácticas</h2></div>
-        <a href="tactics.html">Ver todas</a>
+        <a href="/tactics/">Ver todas</a>
       </div>
       <div class="history-related-grid">
         ${related.map(item => `<a href="${tacticsUrl(item.id)}">${tacticImage(item.escudo, item.equipo, 'history-related-badge', TACTICS_FALLBACK_BADGE)}<span><strong>${tacticsEscape(item.equipo)}</strong><small>${tacticsEscape(item.temporada)} · ${tacticsEscape(tacticFormation(item))}</small></span></a>`).join('')}
@@ -1022,7 +1022,7 @@ function renderTacticDetail(tactic) {
   document.title = `${tactic.equipo} ${tactic.temporada} - Táctica PES 2018 | LAqP`;
 
   target.innerHTML = `
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><a href="tactics.html">Tácticas</a><span>${tacticsEscape(tactic.equipo)}</span></nav>
+    ${target.querySelector('.laqp-back')?.outerHTML || ''}
     <section class="history-detail-hero">
       ${tacticImage(tactic.portada, `${tactic.equipo} ${tactic.temporada}`, 'history-detail-cover', TACTICS_FALLBACK_COVER)}
       <div class="history-detail-shade"></div>

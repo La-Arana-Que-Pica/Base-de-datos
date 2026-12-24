@@ -206,14 +206,14 @@ Archivos HTML revisados: ${files.length}
 ${issues.length ? `## Hallazgos\n\n| Archivo | Prioridad | Detalle |\n| --- | --- | --- |\n${issues.map(([file, priority, detail]) => `| ${file} | ${priority} | ${detail.replace(/\|/g, '\\|')} |`).join('\n')}\n` : 'No se encontraron errores bloqueantes en las comprobaciones automaticas.\n'}
 `;
 
-  const reportPath = path.join(ROOT, 'Desarrollo', 'Documentacion', 'reports', 'VALIDATION_REPORT.md');
+  const reportPath = path.resolve(ROOT, '../../LAqP-externo', 'Desarrollo', 'Documentacion', 'reports', 'VALIDATION_REPORT.md');
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
   fs.writeFileSync(reportPath, report, 'utf8');
   if (issues.some(issue => issue[1] === 'Alta')) {
-    console.error(`Validacion con ${issues.length} hallazgos. Revisar Desarrollo/Documentacion/reports/VALIDATION_REPORT.md.`);
+    console.error(`Validacion con ${issues.length} hallazgos. Revisar LAqP-externo/Desarrollo/Documentacion/reports/VALIDATION_REPORT.md.`);
     process.exit(1);
   }
-  console.log(`Validacion finalizada: ${issues.length} hallazgos no bloqueantes. Ver Desarrollo/Documentacion/reports/VALIDATION_REPORT.md.`);
+  console.log(`Validacion finalizada: ${issues.length} hallazgos no bloqueantes. Ver LAqP-externo/Desarrollo/Documentacion/reports/VALIDATION_REPORT.md.`);
 }
 
 main();

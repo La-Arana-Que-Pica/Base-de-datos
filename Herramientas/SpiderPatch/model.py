@@ -3,8 +3,10 @@ from pathlib import Path
 from datetime import datetime, date, timezone
 from urllib.parse import urlsplit, parse_qs
 from html import escape
-import copy, csv, hashlib, json, os, re, shutil, uuid
+import copy, csv, hashlib, json, os, re, shutil, sys, uuid
 from dom import parse, Node
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'Generadores'))
+from externo import salidas
 
 ROOT=Path(__file__).resolve().parents[2]
 SCHEMA=1
@@ -17,7 +19,7 @@ def paths(root=ROOT):
     return base/'contenido.json',base/'publicado.json'
 def read(path): return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 def stamp(): return datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-def backup_root(root=ROOT):return Path(root)/'Herramientas/Salidas/Spider-Patch/respaldos'
+def backup_root(root=ROOT):return salidas(root)/'Spider-Patch/respaldos'
 def atomic(path, data):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
@@ -213,94 +215,7 @@ def validate(model, root=ROOT, publishing=False, previous=None):
     return model
 
 def import_current(root=ROOT):
-    root=Path(root);source,snapshot=paths(root)
-    if source.exists():return read(source)
-    template_dir=root/'Herramientas/Generadores/templates/spider-patch';template_dir.mkdir(parents=True,exist_ok=True)
-    hub=parse((root/'downloads.html').read_text(encoding='utf-8-sig'))
-    legacy_json=read(root/'database/option-files.json');legacy_by={e['id']:e for e in legacy_json}
-    with (root/'database/descargas.csv').open(encoding='utf-8-sig',newline='') as stream:rows=list(csv.DictReader(stream,delimiter=';'))
-    # A full, immutable initial archive is also kept for exact recovery, not used as another source.
-    archive=backup_root(root)/(stamp()+'-importacion')
-    public_paths=[root/'downloads.html',root/'index.html',root/'sitemap.xml',root/'database/option-files.json',root/'database/descargas.csv',root/'database/tutoriales.csv',root/'js/option-files.js',*root.glob('option-files/**/index.html'),*root.glob('download/*/index.html')]
-    for f in public_paths:
-        if f.exists():
-            dest=archive/f.relative_to(root);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(f,dest)
-    model={'schema_version':SCHEMA,'revision':1,'product':{'name':'Spider Patch','signature':'by LAqP.','tagline':hub.find(cls='sp-hero').find(tag='p').text,'hero_image':'/assets/images/home-banner-main-2.webp','seo':{}},'seasons':[],'versions':[],'identities':{},'legacy':{'option_files':legacy_json,'downloads':rows,'tutorials':(root/'database/tutoriales.csv').read_text(encoding='utf-8-sig')}}
-    model['product']['seo']={'title':hub.find(tag='title').text,'description':hub.find(tag='meta',attr={'name':'description'}).attrs['content'],'image':hub.find(tag='meta',attr={'property':'og:image'}).attrs['content']}
-    groups={};seasons=set()
-    for row in rows:
-        legacy=legacy_by.get(row['id'],{});slug=legacy.get('slug')
-        if not slug:slug='pes-2018-option-file-2026-v3-'+('pc' if row['plataforma']=='PC' else 'ps4-ps5')
-        doc=parse((root/'option-files'/slug/'index.html').read_text(encoding='utf-8-sig'));art=doc.find(cls='sp-publication')
-        season=art.attrs['data-season'];number=art.attrs.get('data-release') or 'Complemento';kind='addon' if not art.attrs.get('data-release') else 'release';key='sp-'+season+'-'+number.lower()
-        if season not in seasons:model['seasons'].append({'id':season,'title':'Temporada '+season,'status':'published'});seasons.add(season)
-        heading=doc.find(tag='h1');platform_node=heading.find(tag='span');heading_text=heading.text
-        if platform_node:heading_text=heading_text[:heading_text.rfind(platform_node.text)].strip()
-        card=hub.find(id=row['id']);cover=doc.find(cls='sp-lean-header-cover').find(tag='img').attrs['src'];published_at=art.attrs['data-published']
-        if key not in groups:
-            summary=hub.find(cls='sp-latest-summary').text if number=='V3' else (card.parent.parent.find(tag='p').text if card and card.tag=='a' and card.parent and card.parent.parent.find(tag='p') else row['descripcion'])
-            v={'id':key,'season_id':season,'version':number,'kind':kind,'title':heading_text,'summary':summary,'cover':cover,'status':'published','published_at':published_at,'updated_at':'','download_note':hub.find(cls='sp-package-note').text if number=='V3' else '', 'editions':[]};groups[key]=v;model['versions'].append(v)
-        current=groups[key]
-        entry=hub.find(id='version-'+season+'-'+number.lower()) if kind!='addon' else hub.find(id=row['id'])
-        if entry and entry.find(tag='h3'):
-            current['archive_title']=entry.find(tag='h3').text
-            if entry.find(cls='sp-version-body') and entry.find(cls='sp-version-body').find(tag='p'):current['summary']=entry.find(cls='sp-version-body').find(tag='p').text
-        if number=='V3':
-            current['date_line']=hub.find(cls='sp-compact-date').inner
-            current['coverage']=hub.find(cls='sp-compact-date').text.split('Temporada ')[-1]
-            current['home_description']=parse((root/'index.html').read_text(encoding='utf-8-sig')).find(cls='sp-home-description').text.replace(current['title'],'{version}')
-        h=doc.find(cls='sp-publication-header');blocks=[]
-        body=doc.find(cls='of-article-body')
-        for n in body.children:
-            if not n.tag:continue
-            block=n.clone();title=block.find(tag='h2');block_title=title.text if title else ''
-            if title:title.remove()
-            ordered=block.find(tag='ol');unordered=block.find(tag='ul')
-            block_type='instructions' if ordered else ('list' if unordered else 'text')
-            blocks.append({'id':block.attrs.get('id') or 'block-'+uuid.uuid4().hex[:8],'type':block_type,'title':block_title,'html':block.inner,'variant':'normal'})
-        support=doc.find(cls='sp-lean-support')
-        if support:
-            block=support.clone();summ=block.find(tag='summary');label=summ.text;summ.remove();blocks.append({'id':'support','type':'html','title':label,'html':block.inner,'variant':'disclosure'})
-        files=[]
-        for li in doc.find(cls='sp-files').all(tag='li'):
-            a=li.find(tag='a');files.append({'id':'file-'+uuid.uuid4().hex[:12],'name':li.find(tag='strong').text,'url':a.attrs['href'],'size':'','mirrors':[]})
-        tutorial=None
-        for a in doc.all(tag='a'):
-            if 'youtube.com/watch' in a.attrs.get('href','') and a.parent and a.parent.attrs.get('id')=='instalacion':
-                u=urlsplit(a.attrs['href']);raw=parse_qs(u.query).get('t',['0'])[0].rstrip('s');tutorial={'url':a.attrs['href'],'start_seconds':int(raw)};a.remove()
-        # The imported editorial block already includes the same link: detach it into structured tutorial data.
-        if tutorial:
-            for b in blocks:
-                if b['id']=='instalacion':
-                    tree=parse(b['html'])
-                    for a in tree.all(tag='a'):
-                        if a.attrs.get('href')==tutorial['url']:a.remove()
-                    b['html']=tree.render()
-        actual_tutorial = bool(tutorial)
-        if not tutorial and legacy.get('tutorial','').startswith('https://www.youtube.com'):
-            tutorial={'url':legacy['tutorial'],'start_seconds':0}
-        # Older verified tutorials were removed from the visual articles; recover their original associations.
-        if not tutorial and kind!='addon':
-            vid={'V1':'NdUNRvEeXhs','V2':'aMjJ3fx5aM4','V5':'3HkpYyyUnxU'}.get(number)
-            if vid:tutorial={'url':'https://www.youtube.com/watch?v='+vid,'start_seconds':0}
-        if tutorial:tutorial['show_in_article']=actual_tutorial
-        seo={}
-        for field,name in [('description','description'),('image','og:image')]:
-            n=doc.find(tag='meta',attr={'name':name}) or doc.find(tag='meta',attr={'property':name});seo[field]=n.attrs['content'] if n else ''
-        seo['title']=doc.find(tag='title').text
-        graph=doc.find(tag='script',attr={'type':'application/ld+json'})
-        e={'id':row['id'],'slug':slug,'comments_id':slug,'platform':'pc' if row['plataforma']=='PC' else ('all' if kind=='addon' else 'playstation'),'platforms':row['plataforma'].split('/'),'status':'published','heading':heading_text,'description':h.find(cls='sp-deck').text,'cover':cover,'cover_alt':doc.find(cls='sp-lean-header-cover').find(tag='img').attrs.get('alt',''),'seo':seo,'schema':json.loads(graph.inner),'tutorial':tutorial,'blocks':blocks,'download_intro': (doc.find(cls='sp-download-panel').find(tag='p').text if doc.find(cls='sp-download-panel').find(tag='p') and doc.find(cls='sp-download-panel').find(tag='p').attrs.get('class')!='sp-external-note' else ''),'downloads':[{'id':row['id']+'-package','name':'Complemento de kits' if kind=='addon' else 'Paquete completo','kind':'addon' if kind=='addon' else 'complete','status':'published','compatibility':legacy.get('compatibility','') or ('Temporada 2025; comprobar la base según las instrucciones del complemento.' if kind=='addon' else ''),'requires':[],'install_before':[],'instructions':'','warnings':'','image':'','files':files}], 'rating_html':doc.find(cls='sp-rating').render(),'hub_aliases':[n.attrs['id'] for n in card.all(tag='span') if 'id' in n.attrs] if card else [],'legacy':{'csv':row,'json':legacy}}
-        model['identities'][e['id']]={'slug':slug,'comments_id':slug,'title':heading_text,'platform':e['platform']};groups[key]['editions'].append(e)
-    # Save only one layout source per view; all editorial content lives in the model.
-    for name,node in [('latest',hub.find(cls='sp-featured')),('platform-card',hub.find(cls='sp-platform-card')),('archive-entry',hub.find(cls='sp-version-entry')),('extra-entry',hub.find(id='of_pes2018_complemento'))]:atomic(template_dir/(name+'.html'),node.render())
-    hub.find(cls='sp-featured').replace('{{LATEST}}');hub.find(cls='sp-compact-archive').replace('{{ARCHIVE}}');atomic(template_dir/'hub.html',hub.render())
-    article_path=root/'option-files/pes-2018-option-file-2026-v3-pc/index.html';doc=parse(article_path.read_text(encoding='utf-8-sig'))
-    doc.find(cls='of-article-body').html('{{BLOCKS}}');doc.find(cls='sp-files').html('{{FILES}}');atomic(template_dir/'article.html',doc.render())
-    parts_path=root/'option-files/pes-2018-option-file-2026-v3-pc/descargar/index.html';doc=parse(parts_path.read_text(encoding='utf-8-sig'));doc.find(cls='sp-files').html('{{FILES}}');atomic(template_dir/'parts.html',doc.render())
-    promo=parse((root/'index.html').read_text(encoding='utf-8-sig')).find(id='featured-of-section');atomic(template_dir/'home.html',promo.render())
-    validate(model,root,publishing=True)
-    atomic(source,json_text(model));atomic(snapshot,json_text(only_published(model)))
-    return model
+    raise ContentError('Falta contenido.json de Spider Patch: restauralo desde la carpeta externa (LAqP-externo/Salidas/…/Spider-Patch/respaldos).')
 
 def load_working(root=ROOT):
     source,_=paths(root)

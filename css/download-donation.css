@@ -8,9 +8,9 @@
   max-height: min(75vh, 75dvh);
   overflow: auto;
   padding: 16px;
-  border: 1px solid #345965;
+  border: 1px solid var(--laqp-graphite-500, #4f4f4f);
   border-radius: 14px;
-  background: #0b1a23;
+  background: var(--laqp-graphite-900, #161616);
   color: #e7f3f6;
   box-shadow: 0 12px 32px #0007;
   font: 0.875rem/1.5 Inter, system-ui, sans-serif;
@@ -31,9 +31,9 @@
   box-sizing: border-box;
   min-height: 44px;
   padding: 4px 10px;
-  border: 1px solid #345965;
+  border: 1px solid var(--laqp-graphite-500, #4f4f4f);
   border-radius: 8px;
-  background: #132b35;
+  background: var(--laqp-graphite-750, #292929);
   color: #dcfffa;
   font: inherit;
   text-decoration: none;
@@ -48,8 +48,8 @@
   font-size: 1.4rem;
   cursor: pointer;
 }
-.download-donation :is(a, button):hover { background: #1e424e; }
-.download-donation :is(a, button):focus-visible { outline: 2px solid #5ee6d0; outline-offset: 2px; }
+.download-donation :is(a, button):hover { background: var(--laqp-graphite-600, #393939); }
+.download-donation :is(a, button):focus-visible { outline: 2px solid #61efd8; outline-offset: 2px; }
 .download-donation-status {
   position: absolute;
   width: 1px;

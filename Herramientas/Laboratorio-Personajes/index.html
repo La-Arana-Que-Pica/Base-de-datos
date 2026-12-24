@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Laboratorio de personajes · Shootout Cup</title>
+<style>
+  :root { --bg:#0d1726; --panel:#14233a; --ink:#e9f0ff; --muted:#9fb2d0; --accent:#ffd23f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 "Segoe UI", system-ui, sans-serif; }
+  header { padding:18px 16px 6px; max-width:1400px; margin:auto; }
+  h1 { margin:0 0 4px; font-size:1.5rem; } h2 { margin:26px 0 10px; font-size:1.15rem; color:var(--accent); }
+  p.lead { margin:0; color:var(--muted); }
+  main { max-width:1400px; margin:auto; padding:0 16px 40px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  .card { background:var(--panel); border-radius:14px; padding:10px; border:1px solid #ffffff1a; }
+  .card h3 { margin:0; font-size:1rem; display:flex; justify-content:space-between; gap:8px; align-items:center; }
+  .card small { color:var(--muted); display:block; min-height:2.6em; }
+  .badge { font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:2px 7px; border-radius:999px; white-space:nowrap; }
+  .scan { background:#2bd96b33; color:#7dffb2; } .editor { background:#36e2ff26; color:#8deaff; }
+  canvas { display:block; width:100%; height:auto; border-radius:10px; background:linear-gradient(#3d6f9e,#9bc4e2 70%,#4f8a3c 70%); }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  select, button { font:inherit; padding:6px 10px; border-radius:8px; border:1px solid #ffffff33; background:#1d3352; color:var(--ink); }
+  button { cursor:pointer; background:#2459c9; border-color:transparent; font-weight:700; }
+  .stage { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .stage figure { margin:0; } .stage figcaption { color:var(--muted); font-size:.85rem; margin:4px 0; }
+  .stage canvas { aspect-ratio:16/9; background:#000; }
+  @media (max-width:760px) { .stage { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratorio de personajes cartoon</h1>
+  <p class="lead">Prototipo de la etapa B. No reemplaza nada del juego. Frente y espalda salen de la misma descripción; las caras escaneadas se interpretan desde sus archivos y las del editor desde sus parámetros.</p>
+</header>
+<main>
+  <h2>En el estadio, a escala real</h2>
+  <div class="row">
+    <label>Pateador <select id="kicker"></select></label>
+    <label>Arquero <select id="keeper"></select></label>
+    <button id="animar" type="button">Animar remate</button>
+  </div>
+  <div class="stage">
+    <figure><figcaption>Personajes actuales</figcaption><canvas id="stage-old" width="960" height="540"></canvas></figure>
+    <figure><figcaption>Prototipo cartoon</figcaption><canvas id="stage-new" width="960" height="540"></canvas></figure>
+  </div>
+  <h2>Expresiones</h2>
+  <div class="row"><label>Jugador <select id="expr-player"></select></label></div>
+  <canvas id="expr" width="1200" height="230"></canvas>
+  <h2>Galería: frente y espalda</h2>
+  <div class="grid" id="gallery"></div>
+</main>
+<script type="module" src="./lab.js"></script>
+</body>
+</html>

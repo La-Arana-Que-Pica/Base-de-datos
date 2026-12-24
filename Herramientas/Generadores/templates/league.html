@@ -23,27 +23,23 @@
   <link rel="icon" href="img/logo.webp" type="image/webp">
 </head>
 <body class="database-product">
-  <header id="header">
-    <a href="/index.html" class="header-logo-link"><img class="logo" width="64" height="64" src="img/logo.webp" alt="Logo LAqP"></a>
-    <div class="header-title">PES 2018 Actualizado <span>Ligas y plantillas</span></div>
-    <nav class="header-nav" aria-label="Menú principal"><a class="header-nav-link" href="/downloads.html">Spider Patch</a><a class="header-nav-link" href="/database.html">Base de datos</a><a class="header-nav-link" href="/alineaciones.html">Creador de alineaciones</a><a class="header-nav-link" href="/miniface-studio.html">Miniface Studio</a><a class="header-nav-link" href="/guias.html">Guías</a></nav>
-  </header>
+  <header id="header" class="site-header-v2"></header>
   <main id="league-page">
     <div id="loading-overlay" class="js-hydration-loader" style="display:none"><div class="spinner"></div><span class="loading-message" data-i18n="loading.league">Cargando liga...</span></div>
     <div id="league-content">
       <div class="js-prerender-fallback">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="common.home">Inicio</a><a href="database.html" data-i18n="common.database">Base de datos</a><span>{{LEAGUE_NAME}}</span></nav>
+        <div class="breadcrumb-row"><a class="back-btn spdb-back" href="spider-patch-db/competitions/" data-spdb-back data-i18n="common.back">Volver</a></div>
         <article class="league-static-detail">
           <header class="league-hero db-hero">
             <img src="{{LEAGUE_IMAGE_PATH}}" alt="Logo de {{LEAGUE_NAME}}" width="120" height="120" loading="eager" onerror="this.onerror=null;this.src='img/leagues/default.webp'">
             <div>
-              <p class="db-eyebrow" data-i18n="league.databaseLeague">Base de datos · Liga</p>
+              <p class="db-eyebrow" data-i18n="db.leagueKicker">Competición</p>
               <h1>{{LEAGUE_NAME}}</h1>{{FULL_FACES_BADGE}}
               <div class="db-hero-summary">{{LEAGUE_SUMMARY}}</div>
             </div>
           </header>
           <section class="db-section league-clubs">
-            <div class="db-section-heading"><h2 data-i18n="common.teams">Equipos</h2><span>{{TEAM_COUNT}} <span data-i18n="league.clubs">clubes</span></span></div>
+            <div class="db-section-heading"><h2 data-i18n="common.teams">Equipos</h2><span>{{TEAM_COUNT}} <span data-i18n="common.teams">equipos</span></span></div>
             <div class="db-club-grid">{{TEAM_CARDS}}</div>
           </section>
         </article>

@@ -471,11 +471,6 @@ function downloadDetailHtml(baseHtml, item) {
   html = setMeta(html, 'description', `${pageTitle}: detalles, plataforma, compatibilidad, recomendaciones de instalacion y enlaces de descarga para actualizar PES 2018.`);
   html = setMeta(html, 'canonical', `${SITE_URL}${downloadUrl(item)}`);
   return replaceMarked(html, 'DOWNLOADS', `
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="index.html">Inicio</a>
-        <a href="downloads.html">Option Files</a>
-        <span>${htmlText(pageTitle)}</span>
-      </nav>
       <article class="download-detail-page of-detail-page">
         <div class="download-detail-hero of-detail-hero">
           <div class="download-detail-media of-detail-media">
@@ -489,7 +484,7 @@ function downloadDetailHtml(baseHtml, item) {
             </div>
             <h1>${htmlText(pageTitle)}</h1>
             <p>${htmlText(item.descripcion)}</p>
-            <div class="download-detail-actions">${renderDownloadButtons(item)}<a class="download-btn download-btn-secondary" href="tutorials.html">Tutoriales</a></div>
+            <div class="download-detail-actions">${renderDownloadButtons(item)}<a class="download-btn download-btn-secondary" href="/guides/">Tutoriales</a></div>
           </div>
         </div>
         <div class="download-editorial">
@@ -518,10 +513,6 @@ function renderDownloads(data) {
           <div class="download-cards-grid">${items.map(renderDownloadCard).join('')}</div>
         </section>`).join('');
   html = replaceMarked(html, 'DOWNLOADS', `
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="index.html">Inicio</a>
-        <span>Option Files</span>
-      </nav>
       <section class="content-hub-hero of-hero">
         <div class="guides-hero-icon" aria-hidden="true">OF</div>
         <div class="guides-hero-copy">
@@ -550,35 +541,33 @@ function articleUrl(guide) {
 function renderSitemap(data) {
   const urls = new Set([
     '/',
-    '/database.html',
-    '/alineaciones.html',
-    '/downloads.html',
-    '/tutorials.html',
-    '/guias.html',
-    '/rankings.html',
-    '/tactics.html',
-    '/calculadora-medias.html',
-    '/tier-list.html',
-    '/entretenimiento.html',
-    '/ahorcado-futbolero.html',
-    '/kit-color-studio.html',
-    '/acerca-de.html',
-    '/contact.html',
-    '/faq.html',
-    '/privacy-policy.html',
-    '/cookies.html',
-    '/terms.html',
-    '/dmca.html',
-    '/database/players/',
-    '/database/teams/',
-    '/database/leagues/',
+    '/tools/football-lineup-builder/',
+    '/guides/',
+    '/guides/',
+    '/tools/scouting-master-league/',
+    '/tactics/',
+    '/tools/pes-2018-rating-calculator/',
+    '/games/tier-list/',
+    '/games/',
+    '/games/hangman/',
+    '/editors/kit-color-studio/',
+    '/about/',
+    '/support/',
+    '/en/support/',
+    '/pt/support/',
+    '/it/support/',
+    '/ar/support/',
+    '/contact/',
+    '/faq/',
+    '/legal/privacy-policy/',
+    '/legal/cookies/',
+    '/legal/terms/',
+    '/legal/dmca/',
   ]);
-  data.downloads.forEach(item => item.slug && urls.add('/option-files/' + encodeURIComponent(item.slug) + '/'));
+  // Spider Patch (hub, ediciones, Face Packs y soundtracks en 5 idiomas) va en sitemap-spider-patch.xml (generador Python).
   data.guides.forEach(guide => guide.id && urls.add(articleUrl(guide)));
   data.tactics.forEach(tactic => tactic.id && urls.add(tacticUrl(tactic)));
-  data.leagues.forEach(league => league.league_id && urls.add(leagueUrl(league)));
-  data.publishedTeams.forEach(team => urls.add(teamUrl(team)));
-  data.publishedPlayers.forEach(({ player, team }) => urls.add(playerUrl(player, team)));
+  // Las URLs de Spider Patch DB van en sitemap-spider-patch-db*.xml (generador Python).
   const today = new Date().toISOString().slice(0, 10);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...urls].map(url => `  <url><loc>${SITE_URL}${escapeHtml(url)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
   write('sitemap.xml', xml);
@@ -606,12 +595,12 @@ function renderDatabaseListPagesLegacy(data) {
 </head>
 <body class="database-product">
   <header id="header">
-    <a href="/index.html" class="header-logo-link"><img class="logo" src="img/logo.webp" alt="Logo LAqP"></a>
+    <a href="/" class="header-logo-link"><img class="logo" src="img/logo.webp" alt="Logo LAqP"></a>
     <div class="header-title">PES 2018 Actualizado <span>Base de datos</span></div>
     <nav class="header-nav" aria-label="Menu principal">
-      <a href="downloads.html" class="header-nav-link">Option Files</a>
-      <a href="tutorials.html" class="header-nav-link">Tutoriales</a>
-      <a href="database.html" class="header-nav-link active">Base de datos</a>
+      <a href="/spider-patch/" class="header-nav-link">Option Files</a>
+      <a href="/guides/" class="header-nav-link">Tutoriales</a>
+      <a href="/spider-patch-db/" class="header-nav-link active">Base de datos</a>
     </nav>
   </header>
   <div id="layout">
@@ -622,7 +611,6 @@ function renderDatabaseListPagesLegacy(data) {
         <span class="loading-message" data-i18n="loading.database">Cargando base de datos...</span>
       </div>
       <div class="js-prerender-fallback">
-        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><a href="database.html">Base de datos</a><span>${escapeHtml(title)}</span></nav>
         <section class="guides-library-panel">
           <h1>${escapeHtml(title)}</h1>
           <p>${escapeHtml(description)}</p>
@@ -718,12 +706,12 @@ function renderDatabaseListPages(data) {
 </head>
 <body class="database-product">
   <header id="header">
-    <a href="/index.html" class="header-logo-link"><img class="logo" src="img/logo.webp" alt="Logo LAqP"></a>
+    <a href="/" class="header-logo-link"><img class="logo" src="img/logo.webp" alt="Logo LAqP"></a>
     <div class="header-title">PES 2018 Actualizado <span>Base de datos</span></div>
     <nav class="header-nav" aria-label="Menu principal">
-      <a href="downloads.html" class="header-nav-link">Option Files</a>
-      <a href="tutorials.html" class="header-nav-link">Tutoriales</a>
-      <a href="database.html" class="header-nav-link active">Base de datos</a>
+      <a href="/spider-patch/" class="header-nav-link">Option Files</a>
+      <a href="/guides/" class="header-nav-link">Tutoriales</a>
+      <a href="/spider-patch-db/" class="header-nav-link active">Base de datos</a>
     </nav>
   </header>
   <div id="layout">
@@ -757,7 +745,6 @@ function renderDatabaseListPages(data) {
   };
 
   const renderPlayersBody = () => `
-    <div class="breadcrumb-row"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><a href="database.html">Base de datos</a><span>Jugadores</span></nav></div>
     <div class="view-header">
       <div>
         <h1 class="view-title">Jugadores</h1>
@@ -810,7 +797,6 @@ function renderDatabaseListPages(data) {
   };
 
   const renderTeamsBody = () => `
-    <div class="breadcrumb-row"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><a href="database.html">Base de datos</a><span>Equipos</span></nav></div>
     <div class="view-header">
       <div>
         <h1 class="view-title">Equipos</h1>
@@ -834,7 +820,6 @@ function renderDatabaseListPages(data) {
   };
 
   const renderLeaguesBody = () => `
-    <div class="breadcrumb-row"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><a href="database.html">Base de datos</a><span>Ligas</span></nav></div>
     <div class="view-header">
       <div>
         <h1 class="view-title">Ligas</h1>
@@ -933,14 +918,10 @@ function renderNewsCard(item) {
 }
 
 function renderNews(data) {
-  let html = read('news.html');
+  let html = read('news/index.html');
   const items = newsItems(data);
   html = html.replace(/<div id="loading-overlay"[^>]*>/, '<div id="loading-overlay" style="display:none">');
   html = replaceBlockBefore(html, '<div id="news-content"', '\n  </main>', `<div id="news-content">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="index.html">Inicio</a>
-      <span>Novedades</span>
-    </nav>
     <div class="page-section-header">
       <h1 class="page-section-title">Novedades</h1>
       <p class="page-section-subtitle">Actualizaciones de PES 2018: descargas, tutoriales, plantillas, stats y cambios importantes de la base de datos.</p>
@@ -949,7 +930,7 @@ function renderNews(data) {
       ${items.map(renderNewsCard).join('')}
     </div>
   </div>`);
-  write('news.html', html);
+  write('news/index.html', html);
 }
 
 function tacticSeasonStart(tactic) {
@@ -1019,7 +1000,7 @@ function renderTacticCardStatic(tactic) {
   return `
     <article class="history-tactic-card">
       <div class="history-tactic-cover">
-        <img class="history-tactic-cover-image" src="${escapeAttr(tactic.portada || 'assets/images/home-banner-main-2.png')}" alt="${attrText(`${tactic.equipo} ${tactic.temporada}`)}" loading="lazy" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.png'">
+        <img class="history-tactic-cover-image" src="${escapeAttr(tactic.portada || 'assets/images/home-banner-main-2.webp')}" alt="${attrText(`${tactic.equipo} ${tactic.temporada}`)}" loading="lazy" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.webp'">
         <div class="history-tactic-cover-shade"></div>
         <img class="history-tactic-badge" src="${escapeAttr(tactic.escudo || 'img/teams/default.webp')}" alt="${attrText(tactic.equipo)}" loading="lazy" onerror="this.onerror=null;this.src='img/teams/default.webp'">
       </div>
@@ -1046,7 +1027,7 @@ function renderPopularTacticStatic(tactic) {
   return `
     <article class="history-popular-card">
       <div class="history-tactic-cover">
-        <img class="history-tactic-cover-image" src="${escapeAttr(tactic.portada || 'assets/images/home-banner-main-2.png')}" alt="${attrText(`${tactic.equipo} ${tactic.temporada}`)}" loading="lazy" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.png'">
+        <img class="history-tactic-cover-image" src="${escapeAttr(tactic.portada || 'assets/images/home-banner-main-2.webp')}" alt="${attrText(`${tactic.equipo} ${tactic.temporada}`)}" loading="lazy" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.webp'">
         <div class="history-tactic-cover-shade"></div>
         <img class="history-tactic-badge" src="${escapeAttr(tactic.escudo || 'img/teams/default.webp')}" alt="${attrText(tactic.equipo)}" loading="lazy" onerror="this.onerror=null;this.src='img/teams/default.webp'">
       </div>
@@ -1082,7 +1063,6 @@ function renderTacticsIndexContent(data) {
   const tactics = sortedTactics(data);
   const popular = tactics.slice(0, 4);
   return `
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><span>Tacticas</span></nav>
     <section class="history-tactics-hero">
       <div class="history-tactics-hero-copy">
         <span class="history-kicker">Futbol historico en PES 2018</span>
@@ -1106,9 +1086,8 @@ function renderTacticDetailContent(tactic, allTactics) {
   const keys = tacticList(tactic.claves);
   const related = allTactics.filter(item => item.id !== tactic.id).slice(0, 3);
   return `
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Inicio</a><a href="tactics.html">Tacticas</a><span>${htmlText(tactic.equipo)}</span></nav>
     <section class="history-detail-hero">
-      <img class="history-detail-cover" src="${escapeAttr(tactic.portada || 'assets/images/home-banner-main-2.png')}" alt="${attrText(`${tactic.equipo} ${tactic.temporada}`)}" loading="eager" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.png'">
+      <img class="history-detail-cover" src="${escapeAttr(tactic.portada || 'assets/images/home-banner-main-2.webp')}" alt="${attrText(`${tactic.equipo} ${tactic.temporada}`)}" loading="eager" onerror="this.onerror=null;this.src='assets/images/home-banner-main-2.webp'">
       <div class="history-detail-shade"></div>
       <div class="history-detail-copy">
         <img class="history-detail-badge" src="${escapeAttr(tactic.escudo || 'img/teams/default.webp')}" alt="${attrText(tactic.equipo)}" loading="eager" onerror="this.onerror=null;this.src='img/teams/default.webp'">
@@ -1133,7 +1112,7 @@ function renderTacticDetailContent(tactic, allTactics) {
           ${renderTacticAdvancedStatic(tactic)}
         </article>
         <section class="history-related">
-          <div class="history-list-heading"><div><span class="history-kicker">Segui explorando</span><h2>Otras tacticas</h2></div><a href="tactics.html">Ver todas</a></div>
+          <div class="history-list-heading"><div><span class="history-kicker">Segui explorando</span><h2>Otras tacticas</h2></div><a href="/tactics/">Ver todas</a></div>
           <div class="history-related-grid">${related.map(item => `<a href="${tacticUrl(item)}"><img class="history-related-badge" src="${escapeAttr(item.escudo || 'img/teams/default.webp')}" alt="${attrText(item.equipo)}" loading="lazy" onerror="this.onerror=null;this.src='img/teams/default.webp'"><span><strong>${htmlText(item.equipo)}</strong><small>${htmlText(item.temporada)} - ${htmlText(tacticFormation(item))}</small></span></a>`).join('')}</div>
         </section>
       </div>
@@ -1141,10 +1120,10 @@ function renderTacticDetailContent(tactic, allTactics) {
 }
 
 function renderTactics(data) {
-  let html = read('tactics.html');
+  let html = read('tactics/index.html');
   html = html.replace(/<div id="tactics-loading"[^>]*>/, '<div id="tactics-loading" class="tactics-loading" style="display:none">');
   html = replaceBlockBefore(html, '<div id="tactics-content"', '\n  </main>', `<div id="tactics-content" class="js-prerender-fallback">${renderTacticsIndexContent(data)}</div>`);
-  write('tactics.html', html);
+  write('tactics/index.html', html);
 
   const allTactics = sortedTactics(data);
   allTactics.forEach(tactic => {
@@ -1175,9 +1154,9 @@ Fecha de auditoria: ${new Date().toISOString().slice(0, 10)}
 | Media | El sitemap no se generaba desde las fuentes de datos actuales. | sitemap.xml | El build genera sitemap con secciones principales, guias, descargas y fichas con datos. |
 | Media | robots.txt debia dejar claro que CSS, JS, CSV, JSON e imagenes son rastreables. | robots.txt | Se actualizo robots.txt para permitir contenido publico y Mediapartners-Google. |
 | Media | No habia comando unico documentado para generar la version publicable. | package.json, README.md | Se agregaron npm run build y npm run validate-site con documentacion. |
-| Media | Faltaba validacion automatica de H1, metadatos, enlaces e imagenes sin alt. | Herramientas/Mantenimiento/validate-site.js | Se agrego validador que produce Desarrollo/Documentacion/reports/VALIDATION_REPORT.md. |
-| Media | Las paginas shell heredadas de jugador, equipo, liga y novedades pueden quedar vacias si se indexan directamente. | player.html, team.html, league.html, news.html | Se mantienen como rutas de soporte, pero deben quedar con noindex, follow; las URLs indexables son las paginas estaticas canonicas. |
-| Baja | Algunas herramientas siguen siendo principalmente interactivas y tienen margen para mas contenido estatico. | rankings.html, tactics.html, calculadora-medias.html, database/DTs/ | Documentado como mejora futura; no se desactivo ninguna herramienta. |
+| Media | Faltaba validacion automatica de H1, metadatos, enlaces e imagenes sin alt. | Herramientas/Mantenimiento/validate-site.js | Se agrego validador que produce LAqP-externo/Desarrollo/Documentacion/reports/VALIDATION_REPORT.md. |
+| Media | Las paginas shell heredadas de jugador, equipo, liga y novedades pueden quedar vacias si se indexan directamente. | player.html, team.html, league.html, news/index.html | Se mantienen como rutas de soporte, pero deben quedar con noindex, follow; las URLs indexables son las paginas estaticas canonicas. |
+| Baja | Algunas herramientas siguen siendo principalmente interactivas y tienen margen para mas contenido estatico. | tools/scouting-master-league/index.html, tactics/index.html, tools/pes-2018-rating-calculator/index.html, database/DTs/ | Documentado como mejora futura; no se desactivo ninguna herramienta. |
 
 ## Fuentes de datos detectadas
 
@@ -1216,7 +1195,7 @@ Fecha de auditoria: ${new Date().toISOString().slice(0, 10)}
 - Tutoriales detectados: ${data.tutorials.length}
 - Guias escritas detectadas: ${data.guides.length}
 `;
-  write('Desarrollo/Documentacion/reports/ADSENSE_AUDIT.md', content);
+  write('../../LAqP-externo/Desarrollo/Documentacion/reports/ADSENSE_AUDIT.md', content);
 }
 
 function buildGuides() {
@@ -1234,17 +1213,23 @@ function buildSpiderPatch() {
   execFileSync(process.env.LAQP_PYTHON || process.env.PYTHON || 'python', args, { stdio: 'inherit', windowsHide: true });
 }
 
+// Página de apoyo en 5 idiomas, con los enlaces de database/community.json.
+function buildSupportPage() {
+  if (process.argv.includes('--output')) return;
+  execFileSync(process.env.LAQP_PYTHON || process.env.PYTHON || 'python', [path.join(ROOT, 'Herramientas/Generadores/support_page.py')], { stdio: 'inherit', windowsHide: true });
+}
+
 function main() {
   if (process.argv.includes('--spider-patch-only')) { buildSpiderPatch(); return; }
   if (process.argv.includes('--guides-only')) { buildGuides(); return; }
   const data = loadData();
-  // Spider Patch homepage content is owned by the shared Python renderer.
-  renderDatabase(data);
-  // Guías y tutoriales comparten el renderizador Python del build principal.
+  // Spider Patch DB (portada, listados, fichas en 5 idiomas, redirecciones de
+  // database.html, /database/<vista>/, /player/, /team/, /league/ y sus sitemaps)
+  // la genera solo build-database-pages.js -> generador Python. No reescribir aquí.
   // Legacy download rendering is intentionally not invoked.
-  renderDatabaseListPages(data);
   renderNews(data);
   renderTactics(data);
+  buildSupportPage();
   renderSitemap(data);
   writeAudit(data);
   execFileSync(process.execPath, [path.join(__dirname, 'build-database-pages.js')], { stdio: 'inherit' });

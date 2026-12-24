@@ -1,0 +1,16 @@
+{
+  "_info": "Curaduría del plantel del Ahorcado Futbolero. Inclusión positiva: sólo entran equipos de tipo 0 (club) o 2 (selección) que pertenezcan a una competición de allowedCompetitions. La denegación tiene prioridad: tipos, IDs, competiciones y nombres de deniedTeamNamePattern quedan fuera aunque cambien de etiqueta. Una competición nueva queda fuera hasta agregarla aquí tras validar que es real. nationalCompetitions separa las selecciones de los clubes en los filtros.",
+  "rulesVersion": 2,
+  "allowedTeamTypes": [0, 2],
+  "allowedCompetitions": ["146", "210", "9004", "1000", "236", "30", "147", "1001", "208", "68", "144", "9010", "9003", "9005", "204", "31", "9008", "9009", "9007", "9001", "9006", "215", "32", "29"],
+  "nationalCompetitions": ["9001", "9006", "9007", "9008", "9009"],
+  "deniedCompetitions": ["9002"],
+  "deniedTeamIds": ["2703", "2704"],
+  "deniedTeamNamePattern": "\\b(metegol|halcones dorados|once|o11ce)\\b",
+  "levels": [
+    { "id": "easy", "min": 82, "max": 99, "base": 100, "versus": 1 },
+    { "id": "medium", "min": 75, "max": 81, "base": 180, "versus": 2 },
+    { "id": "hard", "min": 68, "max": 74, "base": 280, "versus": 3 },
+    { "id": "impossible", "min": 40, "max": 67, "base": 400, "versus": 4 }
+  ]
+}

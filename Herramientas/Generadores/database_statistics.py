@@ -24,14 +24,29 @@ def render_statistics(source, stats):
     return source
 
 
+# Portada de Spider Patch DB (español; los idiomas se generan desde ella). La portada general
+# (Herramientas/Generadores/portada.py) no muestra estadísticas desde el diseño aprobado de 2026-12.
+STATISTIC_PAGES = ('spider-patch-db/index.html',)
+
+
+def _statistics_source(project_root, output_root, name):
+    target = output_root / name
+    if target.is_file():
+        return target
+    if name == 'spider-patch-db/index.html':
+        from pathlib import Path
+        return Path(__file__).resolve().parent / 'templates' / 'spider-patch-db' / 'hub.html'
+    return project_root / name
+
+
 def synchronize_statistics(project_root, output_root, data, write):
     stats = calculate_statistics(data)
-    for name in ('index.html', 'database.html'):
+    for name in STATISTIC_PAGES:
         target = output_root / name
-        source = (target if target.is_file() else project_root / name).read_text(encoding='utf-8-sig')
+        source = _statistics_source(project_root, output_root, name).read_text(encoding='utf-8-sig')
         source = render_statistics(source, stats)
         # The explanatory note counts memberships, not distinct people.
-        if name == 'database.html':
+        if name == 'spider-patch-db/index.html':
             import json
             params = {key: stats[key] for key in ('memberships', 'teams', 'leagues')}
             source = re.sub(r'(data-i18n="db.staticCount" data-i18n-params=\')[^\']*(\'>)[^<]*',
@@ -44,7 +59,7 @@ def synchronize_statistics(project_root, output_root, data, write):
 
 def validate_statistics(root, data):
     stats = calculate_statistics(data)
-    for name in ('index.html', 'database.html'):
+    for name in STATISTIC_PAGES:
         source = (root / name).read_text(encoding='utf-8-sig')
         if render_statistics(source, stats) != source:
             raise ValueError(f'Estadísticas desactualizadas en {name}; regenerar la web.')

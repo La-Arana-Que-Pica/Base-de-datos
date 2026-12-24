@@ -58,7 +58,7 @@ async function run() {
       }
       if (![base, 'https://laqp.website'].includes(url.origin)) return route.fulfill({ status: 200, body: '' });
       if (url.pathname === '/fixture') return route.fulfill({ contentType: 'text/html', body: fixture });
-      const file = path.join(root, decodeURIComponent(url.pathname));
+      const file = path.join(root, decodeURIComponent(url.pathname), url.pathname.endsWith('/') ? 'index.html' : '');
       const body = await fs.readFile(file).catch(() => null);
       return route.fulfill(body ? { body, contentType: mime[path.extname(file)] || 'application/octet-stream' } : { status: 204 });
     });
@@ -109,13 +109,13 @@ async function run() {
     await page.locator('#other').click();
     console.log('Orden de activación, foco, cierre y eventos de analítica OK.');
 
-    await page.goto(base + '/tier-list.html#tier-list');
+    await page.goto(base + '/games/tier-list/#juegos');
     const previousShownAt = await page.evaluate(key => {
       const previous = localStorage.getItem(key);
       localStorage.removeItem(key);
       return previous;
     }, key);
-    await page.locator('.lr-menu summary').click();
+    await page.locator('#tl-menu summary').click();
     const backup = await downloadFrom(page.locator('#backup'));
     assert.equal(backup.suggestedFilename(), 'laqp-tier-list.json');
     assert.equal(await page.locator(notice).count(), 0);
@@ -124,7 +124,7 @@ async function run() {
     await page.evaluate(({ key, previousShownAt }) => localStorage.setItem(key, previousShownAt), { key, previousShownAt });
     console.log('Copia JSON de Tier List fuera de la invitación OK.');
 
-    await page.goto(base + '/kit-color-studio.html');
+    await page.goto(base + '/editors/kit-color-studio/');
     await page.waitForFunction(() => window.kcs?.state.project);
     await page.locator('#kcs-file').setInputFiles(path.join(__dirname, 'fixtures/kit-color-studio/kit-suelto.png'));
     await page.waitForFunction(() => {
@@ -135,7 +135,7 @@ async function run() {
     assert.match(kit.suggestedFilename(), /\.laqpkits$/);
     assert.equal(await page.locator(notice).count(), 0);
 
-    await page.goto(base + '/soundtrack-maker.html');
+    await page.goto(base + '/editors/soundtrack-maker/');
     const project = await page.evaluate(async () => {
       const { saveProject } = await import('/js/soundtrack-maker/project.js');
       const file = new File(['audio de prueba'], 'pista.mp3', { type: 'audio/mpeg' });
@@ -150,7 +150,7 @@ async function run() {
     assert.equal(await page.evaluate(() => window.lastGeneratedFile.slice(0, 8).text()), 'LAQPST01');
     assert.equal(await page.locator(notice).count(), 0);
 
-    await page.goto(base + '/miniface-studio.html');
+    await page.goto(base + '/editors/miniface-studio/');
     await page.locator('[data-mode="personal"]').click();
     await page.locator('#ms-file').setInputFiles(path.join(root, 'img/logo.webp'));
     await page.evaluate(({ key, days30 }) => {
@@ -194,7 +194,7 @@ async function run() {
     await database.addInitScript(() => {
       localStorage.setItem('laqp_database_donation_active_ms', String(20 * 60_000 - 20_000));
     });
-    await database.goto(base + '/database.html');
+    await database.goto(base + '/spider-patch-db/');
     await database.bringToFront();
     await database.waitForFunction(() => document.hasFocus());
     const databaseToast = database.getByRole('region', { name: /Te sirve la base de datos/ });
@@ -212,7 +212,7 @@ async function run() {
     assert.deepEqual(googleRequests, []);
 
     const production = await context.newPage();
-    await production.goto('https://laqp.website/cookies.html');
+    await production.goto('https://laqp.website/legal/cookies/');
     const banner = production.getByRole('region', { name: 'Preferencias de analítica' });
     await banner.getByRole('button', { name: 'Rechazar' }).click();
     assert.deepEqual(googleRequests, []);

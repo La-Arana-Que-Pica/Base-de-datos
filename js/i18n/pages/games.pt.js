@@ -1,0 +1,1 @@
+window.LAQP_PAGE_STRINGS={"Ahorcado Futbolero":"Forca Futebolística","Ranking de juegos de fútbol":"Ranking de jogos de futebol","hace {0} h":"há {0} h","hace {0} min":"há {0} min","Jugar":"Jogar","Nuevo":"Novo"};

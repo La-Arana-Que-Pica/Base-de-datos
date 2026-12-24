@@ -11,7 +11,7 @@ create table if not exists public.saved_items (
   item_id text not null,
   created_at timestamptz not null default now(),
   primary key (user_id, item_type, item_id),
-  constraint saved_items_type_check check (item_type in ('player', 'team', 'tactic')),
+  constraint saved_items_type_check check (item_type in ('player', 'team', 'tactic', 'manager')),
   constraint saved_items_id_length check (char_length(item_id) between 1 and 160)
 );
 
