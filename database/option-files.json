@@ -1,5 +1,73 @@
 [
   {
+    "url": "/spider-patch/2026/v5/pc/",
+    "id": "laqp-sp-2026-v5-pc",
+    "slug": "spider-patch-2026-v5-pc",
+    "title": "Spider Patch 2026 V5 — PES 2018",
+    "description": "Spider Patch V5 transforma PES 2018 en una experiencia futbolística actualizada a la temporada 2026/27, incorporando nuevas ligas, equipos, jugadores, plantillas, elementos gráficos, mejoras audiovisuales y correcciones de funcionamiento. Es la versión más completa de Spider Patch hasta el momento.",
+    "version": "V5",
+    "game": "PES 2018",
+    "season": "2026",
+    "date": "2026-12-24",
+    "platforms": [
+      "PC"
+    ],
+    "cover": "/assets/images/spider-patch/spider-patch-2026-v5.webp",
+    "featured": true,
+    "status": "Disponible",
+    "category": "Option File",
+    "download_parts": [
+      {
+        "name": "Parte 1 — Spider_Patch_V5_PC_by_LAqP.part1.rar",
+        "url": "https://sharemods.com/lxmirtw54mdx/Spider_Patch_V5_PC_by_LAqP.part1.rar.html",
+        "size": "2 GB"
+      },
+      {
+        "name": "Parte 2 — Spider_Patch_V5_PC_by_LAqP.part2.rar",
+        "url": "https://sharemods.com/o9ooktw34dqo/Spider_Patch_V5_PC_by_LAqP.part2.rar.html",
+        "size": "2 GB"
+      },
+      {
+        "name": "Parte 3 — Spider_Patch_V5_PC_by_LAqP.part3.rar",
+        "url": "https://sharemods.com/2ig46kkewypz/Spider_Patch_V5_PC_by_LAqP.part3.rar.html",
+        "size": "2 GB"
+      },
+      {
+        "name": "Parte 4 — Spider_Patch_V5_PC_by_LAqP.part4.rar",
+        "url": "https://sharemods.com/wsf3544ito59/Spider_Patch_V5_PC_by_LAqP.part4.rar.html",
+        "size": "842 MB"
+      }
+    ],
+    "tutorial": "https://www.youtube.com/watch?v=3KzENiJh6uE&t=362s"
+  },
+  {
+    "url": "/spider-patch/2026/v5/option-file/",
+    "id": "laqp-sp-2026-v5-ps",
+    "slug": "spider-patch-2026-v5-ps4-ps5",
+    "title": "Spider Patch 2026 V5 — PES 2018",
+    "description": "Spider Patch V5 es un Option File para PES 2018 que actualiza la experiencia futbolística a la temporada 2026/27, incorporando nuevas ligas, cientos de equipos, plantillas actualizadas, jugadores, indumentarias, escudos, tácticas y numerosos detalles.",
+    "version": "V5",
+    "game": "PES 2018",
+    "season": "2026",
+    "date": "2026-12-24",
+    "platforms": [
+      "PS4",
+      "PS5"
+    ],
+    "cover": "/assets/images/spider-patch/spider-patch-2026-v5.webp",
+    "featured": true,
+    "status": "Disponible",
+    "category": "Option File",
+    "download_parts": [
+      {
+        "name": "Spider_Patch_V5_PS4-PS5_by_LAqP.rar",
+        "url": "https://sharemods.com/g5txtca2vl9o/Spider_Patch_V5_PS4-PS5_by_LAqP.rar.html",
+        "size": "640 MB"
+      }
+    ],
+    "tutorial": "https://www.youtube.com/watch?v=3KzENiJh6uE&t=724s"
+  },
+  {
     "url": "/spider-patch/2026/v4/pc/",
     "id": "laqp-sp-2026-v4-pc",
     "slug": "spider-patch-2026-v4-pc",
@@ -13,7 +81,7 @@
       "PC"
     ],
     "cover": "/assets/images/spider-patch/OF-2026-V4-615801b82f4a.webp",
-    "featured": true,
+    "featured": false,
     "status": "Disponible",
     "category": "Option File",
     "download_parts": [
@@ -50,7 +118,7 @@
       "PS5"
     ],
     "cover": "/assets/images/spider-patch/OF-2026-V4-615801b82f4a.webp",
-    "featured": true,
+    "featured": false,
     "status": "Disponible",
     "category": "Option File",
     "download_parts": [

@@ -21,8 +21,8 @@ def fixture(target,import_only=False):
         dest=target/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,dest)
     for directory in ['css','js','assets/images/option-files','Herramientas/Recursos/Spider-Patch/imagenes']:
         shutil.copytree(ROOT/directory,target/directory,dirs_exist_ok=True)
-    for image in ROOT.glob('assets/images/home-banner*'):
-        dest=target/'assets/images'/image.name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(image,dest)
+    for image in [*ROOT.glob('assets/images/home-banner*'),*ROOT.glob('assets/images/spider-patch/spider-patch-2026-v5*.webp')]:
+        dest=target/image.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(image,dest)
     if not import_only:
         shutil.copytree(ROOT/'Herramientas/Generadores/templates/spider-patch',target/'Herramientas/Generadores/templates/spider-patch')
         for p in paths(ROOT):
@@ -94,7 +94,7 @@ class SpiderTests(unittest.TestCase):
             for e in v['editions']:
                 page=a[page_of(v,e)]
                 self.assertIn('data-page-id="'+e['comments_id']+'"',page)
-                self.assertIn('class="sp-article"',page)
+                self.assertRegex(page,'class="(sp-article|sl sl-(pc|ps))"')
         v3=next(v for v in self.model['versions'] if v['id']=='sp-2026-v3')
         self.assertEqual(sorted(e['tutorial']['start_seconds'] for e in v3['editions']),[299,567])
         for e in v3['editions']:

@@ -25,9 +25,9 @@ const server = http.createServer((request, response) => {
     const url = `${lang === 'es' ? '' : `/${lang}`}/spider-patch/face-packs/v2/`;
     await page.goto(base + url);
     if (width === 1360) { titles.add(await page.title()); assert.equal(await page.locator('link[rel=alternate][hreflang]').count(), 6); assert.ok((await page.locator('link[rel=canonical]').getAttribute('href')).endsWith(url)); }
-    const parts = await page.locator('#descarga a').evaluateAll(all => all.map(a => a.href)); assert.equal(await page.locator('#descarga .sp-password-value').innerText(), 'LAqP'); assert.equal(await page.locator('#instalacion .sp-pack-list li').count(), 3);
+    const parts = await page.locator('#descarga a').evaluateAll(all => all.map(a => a.href)); assert.equal(await page.locator('#descarga .sp-password-value').innerText(), 'LAqP'); assert.equal(await page.locator('#instalacion .sp-pack-list li').count(), 4);
     assert.deepEqual(parts.map(href => href.match(/^https:\/\/sharemods\.com\/[a-z0-9]{12}\/Spider_Patch_Facepack_V2\.part(\d)\.rar\.html$/)?.[1]), ['1', '2', '3', '4']); assert.equal(new Set(parts).size, 4);
-    assert.equal(await page.locator('#instalacion ol li').count(), 2);
+    assert.equal(await page.locator('#instalacion ol li').count(), 5);
     if (shots) await page.screenshot({ path: `${shots}/fp-${lang}-${width}.png`, fullPage: true });
     await page.locator('#jugadores').scrollIntoViewIfNeeded(); await page.locator('.sp-players li').first().waitFor();
     const visible = () => page.locator('.sp-players li:not([hidden])').count();
@@ -39,7 +39,7 @@ const server = http.createServer((request, response) => {
     assert.ok((await page.locator('.sp-search-status').innerText()).length > 5); await page.fill('#sp-player-query', '');
     for (const link of await page.locator('.sp-pack-lists a').all()) assert.ok((await page.request.get(base + await link.getAttribute('href'))).ok());
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang} ${width} desborda`);
-    assert.doesNotMatch(await page.locator('main').innerText(), /V5/);
+    assert.equal(await page.locator('.sp-pack-shots img').count(), 2);
     if (shots) await page.locator('#jugadores').screenshot({ path: `${shots}/fp-lista-${lang}-${width}.png` });
     assert.deepEqual(errors, []); await page.close();
   })));

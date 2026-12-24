@@ -2,6 +2,81 @@
   "schema_version": 1,
   "_info": "Datos editoriales de Spider Patch que no forman parte de contenido.json: regiones por versión, avisos por edición, Face Packs y soundtracks. Textos en es, en, pt, it y ar. silent_tracks: pistas silenciosas de relleno que el CPK agrega después de tracks (no son canciones). spotify vacío: sin botón. Estado: published (público) o private (solo vista previa privada). Lo generan Herramientas/Generadores/spider_patch_site.py y spider_patch.py. Un Face Pack con «players» tiene página propia aunque todavía no tenga descarga: files = [{\"url\",\"size\"}], gallery = [{\"src\",\"alt\":{idiomas}}] (WebP 16:9 de 1280×720 en assets/images/spider-patch), requirements e install = {idioma: [pasos]}. Vacíos: la página avisa que están en preparación, sin enlaces.",
   "versions": {
+    "laqp-sp-2026-v5": {
+      "tagline": {
+        "es": "408 equipos, cinco ligas nuevas y la temporada 2026/27 en PES 2018.",
+        "en": "408 teams, five new leagues and the 2026/27 season in PES 2018.",
+        "pt": "408 times, cinco ligas novas e a temporada 2026/27 no PES 2018.",
+        "it": "408 squadre, cinque nuovi campionati e la stagione 2026/27 in PES 2018.",
+        "ar": "‏408 فرق وخمسة دوريات جديدة وموسم 2026/27 في PES 2018."
+      },
+      "regions": [
+        {
+          "id": "europa",
+          "label": {
+            "es": "Europa",
+            "en": "Europe",
+            "pt": "Europa",
+            "it": "Europa",
+            "ar": "أوروبا"
+          },
+          "lines": {
+            "es": [
+              "Inglaterra, España, Italia y Francia, con primera y segunda división",
+              "Alemania · Países Bajos · Portugal"
+            ],
+            "en": [
+              "England, Spain, Italy and France, with first and second divisions",
+              "Germany · Netherlands · Portugal"
+            ],
+            "pt": [
+              "Inglaterra, Espanha, Itália e França, com primeira e segunda divisão",
+              "Alemanha · Países Baixos · Portugal"
+            ],
+            "it": [
+              "Inghilterra, Spagna, Italia e Francia, con prima e seconda divisione",
+              "Germania · Paesi Bassi · Portogallo"
+            ],
+            "ar": [
+              "إنجلترا وإسبانيا وإيطاليا وفرنسا، بالدرجتين الأولى والثانية",
+              "ألمانيا · هولندا · البرتغال"
+            ]
+          }
+        },
+        {
+          "id": "america",
+          "label": {
+            "es": "América y Asia",
+            "en": "Americas and Asia",
+            "pt": "América e Ásia",
+            "it": "America e Asia",
+            "ar": "الأمريكتان وآسيا"
+          },
+          "lines": {
+            "es": [
+              "Argentina · Brasileirão · Chile · Libertadores",
+              "Leagues Cup · Saudi Pro League"
+            ],
+            "en": [
+              "Argentina · Brasileirão · Chile · Libertadores",
+              "Leagues Cup · Saudi Pro League"
+            ],
+            "pt": [
+              "Argentina · Brasileirão · Chile · Libertadores",
+              "Leagues Cup · Saudi Pro League"
+            ],
+            "it": [
+              "Argentina · Brasileirão · Cile · Libertadores",
+              "Leagues Cup · Saudi Pro League"
+            ],
+            "ar": [
+              "الأرجنتين · Brasileirão · تشيلي · ليبرتادوريس",
+              "Leagues Cup · Saudi Pro League"
+            ]
+          }
+        }
+      ]
+    },
     "laqp-sp-2026-v4": {
       "tagline": {
         "es": "Plantillas, uniformes y competiciones para PES 2018.",
@@ -163,52 +238,94 @@
           "url": "https://sharemods.com/n2smzdsbh7wy/Spider_Patch_Facepack_V2.part4.rar.html"
         }
       ],
-      "gallery": [],
+      "gallery": [
+        {
+          "src": "/assets/images/spider-patch/v5/facepack-doue.webp",
+          "alt": {
+            "es": "Primer plano de un jugador del PSG en PES 2018 con el Face Pack V2 activado.",
+            "en": "Close-up of a PSG player in PES 2018 with Face Pack V2 enabled.",
+            "pt": "Close de um jogador do PSG no PES 2018 com o Face Pack V2 ativado.",
+            "it": "Primo piano di un giocatore del PSG in PES 2018 con il Face Pack V2 attivo.",
+            "ar": "لقطة مقرّبة للاعب من باريس سان جيرمان في PES 2018 مع تفعيل Face Pack V2."
+          }
+        },
+        {
+          "src": "/assets/images/spider-patch/v5/facepack-arsenal.webp",
+          "alt": {
+            "es": "Primer plano de un jugador del Arsenal en PES 2018 con el Face Pack V2 activado.",
+            "en": "Close-up of an Arsenal player in PES 2018 with Face Pack V2 enabled.",
+            "pt": "Close de um jogador do Arsenal no PES 2018 com o Face Pack V2 ativado.",
+            "it": "Primo piano di un giocatore dell’Arsenal in PES 2018 con il Face Pack V2 attivo.",
+            "ar": "لقطة مقرّبة للاعب من أرسنال في PES 2018 مع تفعيل Face Pack V2."
+          }
+        }
+      ],
       "requirements": {
         "es": [
-          "Algunas caras sólo se ven con el ejecutable modificado de PES 2018.",
-          "En Spider Patch V4, unos pocos IDs pertenecen a otros jugadores: esas caras pueden no coincidir."
+          "Preparado para Spider Patch V5 en PC: usa el PES2018.exe que viene con el parche.",
+          "No lo recomendamos con otras versiones ni otros parches: con otro ejecutable el juego puede cerrarse o algunas caras pueden no verse.",
+          "Las caras son obra de SmokePatch y de distintos creadores de la comunidad de PES. La Araña Que Pica las reunió, convirtió y preparó para PES 2018."
         ],
         "en": [
-          "Some faces only show up with the modified PES 2018 executable.",
-          "In Spider Patch V4, a few IDs belong to other players, so those faces may not match."
+          "Made ready for Spider Patch V5 on PC: it uses the PES2018.exe included in the patch.",
+          "We don’t recommend it with other versions or patches: with another executable the game may crash or some faces may not show.",
+          "The faces are the work of SmokePatch and several creators from the PES community. La Araña Que Pica gathered, converted and prepared them for PES 2018."
         ],
         "pt": [
-          "Algumas faces só aparecem com o executável modificado do PES 2018.",
-          "No Spider Patch V4, alguns IDs pertencem a outros jogadores: essas faces podem não corresponder."
+          "Preparado para o Spider Patch V5 no PC: usa o PES2018.exe que vem com o patch.",
+          "Não recomendamos com outras versões nem outros patches: com outro executável o jogo pode fechar ou algumas faces podem não aparecer.",
+          "As faces são obra da SmokePatch e de vários criadores da comunidade de PES. La Araña Que Pica as reuniu, converteu e preparou para o PES 2018."
         ],
         "it": [
-          "Alcuni volti si vedono solo con l’eseguibile modificato di PES 2018.",
-          "In Spider Patch V4 alcuni ID appartengono ad altri giocatori: quei volti potrebbero non corrispondere."
+          "Pronto per Spider Patch V5 su PC: usa il PES2018.exe incluso nella patch.",
+          "Non lo consigliamo con altre versioni o altre patch: con un altro eseguibile il gioco può chiudersi o alcuni volti possono non vedersi.",
+          "I volti sono opera di SmokePatch e di vari creatori della comunità di PES. La Araña Que Pica li ha raccolti, convertiti e preparati per PES 2018."
         ],
         "ar": [
-          "بعض الوجوه لا تظهر إلا مع ملف التشغيل المعدّل للعبة PES 2018.",
-          "في Spider Patch V4 تعود بعض المعرّفات القليلة إلى لاعبين آخرين، لذلك قد لا تتطابق وجوههم."
+          "مُعدّ لـ Spider Patch V5 على PC: يستخدم ملف PES2018.exe المرفق مع الباتش.",
+          "لا ننصح به مع إصدارات أو باتشات أخرى: مع ملف تشغيل آخر قد تُغلق اللعبة أو لا تظهر بعض الوجوه.",
+          "الوجوه من عمل SmokePatch وعدة صانعين من مجتمع PES. جمعتها La Araña Que Pica وحوّلتها وأعدّتها لـ PES 2018."
         ]
       },
       "install": {
         "es": [
           "Descargá las cuatro partes y guardalas en la misma carpeta, sin cambiarles el nombre.",
-          "Extraé sólo la parte 1 con la contraseña: las demás se unen solas."
+          "Extraé sólo la parte 1 con la contraseña: las demás se unen solas.",
+          "Copiá «Spider Patch Facepack V2.cpk» a la carpeta download de PES 2018.",
+          "Abrí DpFileList Generator y marcá el Face Pack debajo de Spider_Patch_V5.cpk.",
+          "Tocá «Generate DpFileList.bin» y abrí el juego."
         ],
         "en": [
           "Download all four parts and keep them in the same folder without renaming them.",
-          "Extract part 1 only, using the password: the others are joined automatically."
+          "Extract part 1 only, using the password: the others are joined automatically.",
+          "Copy “Spider Patch Facepack V2.cpk” to the PES 2018 download folder.",
+          "Open DpFileList Generator and tick the Face Pack below Spider_Patch_V5.cpk.",
+          "Click “Generate DpFileList.bin” and start the game."
         ],
         "pt": [
           "Baixe as quatro partes e guarde-as na mesma pasta, sem mudar os nomes.",
-          "Extraia só a parte 1 com a senha: as outras são unidas automaticamente."
+          "Extraia só a parte 1 com a senha: as outras são unidas automaticamente.",
+          "Copie “Spider Patch Facepack V2.cpk” para a pasta download do PES 2018.",
+          "Abra o DpFileList Generator e marque o Face Pack abaixo de Spider_Patch_V5.cpk.",
+          "Clique em “Generate DpFileList.bin” e abra o jogo."
         ],
         "it": [
           "Scarica le quattro parti e tienile nella stessa cartella, senza rinominarle.",
-          "Estrai solo la parte 1 con la password: le altre vengono unite automaticamente."
+          "Estrai solo la parte 1 con la password: le altre vengono unite automaticamente.",
+          "Copia «Spider Patch Facepack V2.cpk» nella cartella download di PES 2018.",
+          "Apri DpFileList Generator e seleziona il Face Pack sotto Spider_Patch_V5.cpk.",
+          "Premi «Generate DpFileList.bin» e avvia il gioco."
         ],
         "ar": [
           "نزّل الأجزاء الأربعة واحفظها في المجلد نفسه دون تغيير أسمائها.",
-          "استخرج الجزء الأول فقط باستخدام كلمة المرور، وستُضم بقية الأجزاء تلقائيًا."
+          "استخرج الجزء الأول فقط باستخدام كلمة المرور، وستُضم بقية الأجزاء تلقائيًا.",
+          "انسخ «Spider Patch Facepack V2.cpk» إلى مجلد download الخاص بـ PES 2018.",
+          "افتح DpFileList Generator وحدّد Face Pack أسفل Spider_Patch_V5.cpk.",
+          "اضغط «Generate DpFileList.bin» ثم شغّل اللعبة."
         ]
       },
-      "password": "LAqP"
+      "password": "LAqP",
+      "version_id": "laqp-sp-2026-v5"
     }
   ],
   "soundtracks": [

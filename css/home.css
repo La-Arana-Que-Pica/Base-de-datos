@@ -75,6 +75,7 @@ body.laqp-home{--t:#30dfc4;--o:#ffb466;--line:#393939;--home-hero:image-set(url(
 .laqp-home .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .laqp-home .deck{display:grid;grid-template-columns:minmax(0,1fr)}
 .laqp-home .deck>a{grid-area:1/1;visibility:hidden;min-width:0}
+.laqp-home .deck.sliding{overflow:hidden;border-radius:18px}
 .laqp-home .rotation:not(.ready) .deck>a:first-child,.laqp-home .deck>a.visible{visibility:visible}
 
 /* Fotografías de las fichas, con espacio estable para todas las variantes. */

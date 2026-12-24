@@ -28,7 +28,7 @@ LANGS = ('es', 'en', 'pt', 'it', 'ar')
 NAMES = {'es': 'Español', 'en': 'English', 'pt': 'Português', 'it': 'Italiano', 'ar': 'العربية'}
 LOCALES = {'es': 'es_AR', 'en': 'en_US', 'pt': 'pt_BR', 'it': 'it_IT', 'ar': 'ar_AR'}
 IMG = '/assets/images/portada/'
-VERSION = '20261223'
+VERSION = '20261224'
 ICONS = {
     'down': 'M6 9l6 6 6-6', 'arrow': 'M4 12h16m-7-7 7 7-7 7', 'download': 'M12 3v11m-5-5 5 5 5-5M4 15v5h16v-5',
     'db': 'M3 6c0-5 18-5 18 0s-18 5-18 0v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0',

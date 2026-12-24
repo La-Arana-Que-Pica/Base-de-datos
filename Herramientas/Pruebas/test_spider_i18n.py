@@ -60,7 +60,7 @@ class I18nTests(unittest.TestCase):
                 self.assertIn('<link rel="canonical" href="https://laqp.website/'+lang+'/'+name.removesuffix('index.html')+'">',loc)
                 self.assertEqual(loc.count('hreflang='),2*len(LANGUAGES)+1)  # head alternates + x-default + footer language links
                 self.assertNotIn('sp-translation-notice',loc)
-            if '2026/v4/' in name and name.count('/')==4:self.assertIn('data-copy-password="LAqP"',page)
+            if any(x in name for x in ('2026/v4/','2026/v5/')) and name.count('/')==4:self.assertIn('data-copy-password="LAqP"',page)
             elif name.count('/')==4:self.assertNotIn('sp-password',page,'histórico sin contraseña confirmada: '+name)
         self.assertFalse(any(k.split('/',1)[1].startswith('download/') for k in out if k.split('/')[0] in LOCALES))
         sitemap=out['sitemap-spider-patch.xml']

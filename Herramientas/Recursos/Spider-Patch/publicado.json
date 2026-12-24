@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 14,
+  "revision": 17,
   "product": {
     "name": "Spider Patch",
     "signature": "by LAqP.",
@@ -89,6 +89,660 @@
     }
   ],
   "versions": [
+    {
+      "id": "laqp-sp-2026-v5",
+      "season_id": "2026",
+      "version": "V5",
+      "kind": "release",
+      "cover": "/assets/images/spider-patch/spider-patch-2026-v5.webp",
+      "status": "published",
+      "published_at": "2026-12-24",
+      "updated_at": "",
+      "date_line": "",
+      "coverage": "2026/27",
+      "title": "Spider Patch 2026 V5 — PES 2018",
+      "archive_title": "Spider Patch 2026 — Versión 5",
+      "summary": "PES 2018 actualizado a la temporada 2026/27: 408 equipos y cinco ligas nuevas, con EFL Championship, LaLiga Hypermotion, Serie BKT, Ligue 2 y Saudi Pro League.",
+      "home_description": "{version} suma cinco ligas y 123 clubes que no estaban en la V4. Son 408 equipos con la temporada 2026/27, para PC, PS4 y PS5.",
+      "download_note": "Elegí la descarga de tu plataforma. En PC, las cuatro partes son obligatorias; el Face Pack V2 es opcional y se baja aparte. PS4 y PS5 usan el mismo archivo.",
+      "translations": {
+        "en": {
+          "title": "Spider Patch 2026 V5 — PES 2018",
+          "archive_title": "Spider Patch 2026 — Version 5",
+          "summary": "PES 2018 updated to the 2026/27 season: 408 teams and five new leagues, with the EFL Championship, LaLiga Hypermotion, Serie BKT, Ligue 2 and the Saudi Pro League.",
+          "home_description": "{version} adds five leagues and 123 clubs that were not in V4. That makes 408 teams with the 2026/27 season, for PC, PS4 and PS5.",
+          "download_note": "Choose the download for your platform. On PC, all four parts are required; Face Pack V2 is optional and downloaded separately. PS4 and PS5 use the same file."
+        },
+        "pt": {
+          "title": "Spider Patch 2026 V5 — PES 2018",
+          "archive_title": "Spider Patch 2026 — Versão 5",
+          "summary": "PES 2018 atualizado para a temporada 2026/27: 408 times e cinco ligas novas, com EFL Championship, LaLiga Hypermotion, Serie BKT, Ligue 2 e Saudi Pro League.",
+          "home_description": "O {version} soma cinco ligas e 123 clubes que não estavam na V4. São 408 times com a temporada 2026/27, para PC, PS4 e PS5.",
+          "download_note": "Escolha o download da sua plataforma. No PC, as quatro partes são obrigatórias; o Face Pack V2 é opcional e baixado à parte. PS4 e PS5 usam o mesmo arquivo."
+        },
+        "it": {
+          "title": "Spider Patch 2026 V5 — PES 2018",
+          "archive_title": "Spider Patch 2026 — Versione 5",
+          "summary": "PES 2018 aggiornato alla stagione 2026/27: 408 squadre e cinque nuovi campionati, con EFL Championship, LaLiga Hypermotion, Serie BKT, Ligue 2 e Saudi Pro League.",
+          "home_description": "{version} aggiunge cinque campionati e 123 club che non c’erano nella V4. In tutto 408 squadre con la stagione 2026/27, per PC, PS4 e PS5.",
+          "download_note": "Scegli il download per la tua piattaforma. Su PC le quattro parti sono obbligatorie; il Face Pack V2 è facoltativo e si scarica a parte. PS4 e PS5 usano lo stesso file."
+        },
+        "ar": {
+          "title": "Spider Patch 2026 V5 — PES 2018",
+          "archive_title": "Spider Patch 2026 — الإصدار 5",
+          "summary": "تحديث PES 2018 لموسم 2026/27: ‏408 فرق وخمسة دوريات جديدة هي EFL Championship وLaLiga Hypermotion وSerie BKT وLigue 2 وSaudi Pro League.",
+          "home_description": "يضيف {version} خمسة دوريات و123 ناديًا لم تكن في V4. المجموع 408 فرق بموسم 2026/27، على PC وPS4 وPS5.",
+          "download_note": "اختر التنزيل المناسب لمنصتك. على PC، الأجزاء الأربعة إلزامية، أما Face Pack V2 فاختياري ويُنزَّل على حدة. يستخدم PS4 وPS5 الملف نفسه."
+        }
+      },
+      "editions": [
+        {
+          "id": "laqp-sp-2026-v5-pc",
+          "slug": "spider-patch-2026-v5-pc",
+          "comments_id": "spider-patch-2026-v5-pc",
+          "platform": "pc",
+          "platforms": [
+            "PC"
+          ],
+          "status": "published",
+          "cover": "/assets/images/spider-patch/spider-patch-2026-v5.webp",
+          "seo": {
+            "image": "",
+            "title": "Spider Patch V5 para PC: PES 2018 actualizado 2026/27 | LAqP",
+            "description": "Descargá Spider Patch V5 para PES 2018 en PC: 408 equipos, cinco ligas nuevas, kits, marcadores y cánticos de la temporada 2026/27. Con guía de instalación.",
+            "translations": {
+              "en": {
+                "title": "Spider Patch V5 for PC: PES 2018 updated to 2026/27 | LAqP",
+                "description": "Download Spider Patch V5 for PES 2018 on PC: 408 teams, five new leagues, kits, scoreboards and chants for the 2026/27 season. Installation guide included."
+              },
+              "pt": {
+                "title": "Spider Patch V5 para PC: PES 2018 atualizado 2026/27 | LAqP",
+                "description": "Baixe o Spider Patch V5 para PES 2018 no PC: 408 times, cinco ligas novas, uniformes, placares e cânticos da temporada 2026/27. Com guia de instalação."
+              },
+              "it": {
+                "title": "Spider Patch V5 per PC: PES 2018 aggiornato 2026/27 | LAqP",
+                "description": "Scarica Spider Patch V5 per PES 2018 su PC: 408 squadre, cinque nuovi campionati, divise, tabelloni e cori della stagione 2026/27. Con guida all’installazione."
+              },
+              "ar": {
+                "title": "Spider Patch V5 للكمبيوتر: PES 2018 محدّث 2026/27 | LAqP",
+                "description": "نزّل Spider Patch V5 للعبة PES 2018 على الكمبيوتر: 408 فريقًا وخمسة دوريات جديدة وأطقم ولوحات نتائج وأهازيج موسم 2026/27، مع دليل التثبيت."
+              }
+            }
+          },
+          "tutorial": {
+            "url": "https://youtu.be/3KzENiJh6uE",
+            "start_seconds": 362,
+            "show_in_article": true
+          },
+          "blocks": [
+            {
+              "id": "pc-novedades",
+              "type": "list",
+              "variant": "normal",
+              "title": "Lo nuevo de la V5",
+              "items": [
+                "28 clubes más del resto de Europa, y la selección de Polonia actualizada.",
+                "Marcadores propios para casi todas las ligas.",
+                "Trofeos reales de la Eurocopa y la Copa Libertadores.",
+                "Música en el estadio durante el entretiempo y al final del partido.",
+                "Generación de caras y minifaces de los jugadores.",
+                "Botines, guantes de arquero y cánticos argentinos.",
+                "Correcciones de errores y de cierres inesperados."
+              ],
+              "translations": {
+                "en": {
+                  "title": "What’s new in V5",
+                  "items": [
+                    "28 more clubs from the rest of Europe, and an updated Poland national team.",
+                    "Dedicated scoreboards for almost every league.",
+                    "Real trophies for the European Championship and Copa Libertadores.",
+                    "Stadium music at half-time and full-time.",
+                    "Player face generation and minifaces.",
+                    "Boots, goalkeeper gloves and Argentine chants.",
+                    "Bug and crash fixes."
+                  ]
+                },
+                "pt": {
+                  "title": "O que há de novo na V5",
+                  "items": [
+                    "Mais 28 clubes do resto da Europa, e a seleção da Polônia atualizada.",
+                    "Placares próprios para quase todas as ligas.",
+                    "Troféus reais da Eurocopa e da Copa Libertadores.",
+                    "Música no estádio no intervalo e no fim da partida.",
+                    "Geração de faces e minifaces dos jogadores.",
+                    "Chuteiras, luvas de goleiro e cânticos argentinos.",
+                    "Correções de erros e de fechamentos inesperados."
+                  ]
+                },
+                "it": {
+                  "title": "Le novità della V5",
+                  "items": [
+                    "Altri 28 club dal resto d’Europa e la nazionale polacca aggiornata.",
+                    "Tabelloni dedicati per quasi tutti i campionati.",
+                    "Trofei reali di Europei e Copa Libertadores.",
+                    "Musica allo stadio all’intervallo e a fine partita.",
+                    "Generazione dei volti e delle miniface dei giocatori.",
+                    "Scarpini, guanti da portiere e cori argentini.",
+                    "Correzioni di errori e chiusure improvvise."
+                  ]
+                },
+                "ar": {
+                  "title": "الجديد في V5",
+                  "items": [
+                    "28 ناديًا إضافيًا من بقية أوروبا، ومنتخب بولندا محدّث.",
+                    "لوحات نتائج خاصة لمعظم الدوريات.",
+                    "كؤوس حقيقية لبطولة أوروبا وكوبا ليبرتادوريس.",
+                    "موسيقى في الملعب بين الشوطين وعند نهاية المباراة.",
+                    "إنشاء وجوه اللاعبين وصورهم المصغّرة.",
+                    "الأحذية وقفازات الحراس والأهازيج الأرجنتينية.",
+                    "إصلاح أخطاء وحالات إغلاق مفاجئ."
+                  ]
+                }
+              }
+            },
+            {
+              "id": "pc-instalacion",
+              "type": "instructions",
+              "variant": "normal",
+              "title": "Instalación paso a paso",
+              "html": "<ol><li>Instalá el juego base</li><li>Descargá las cuatro partes</li><li>Extraé la parte 1</li><li>Hacé una copia de seguridad</li><li>Copiá los archivos al juego</li><li>Reemplazá PES2018.exe</li><li>Copiá la carpeta KONAMI a Documentos</li><li>Alternativa: copiá el EDIT a mano</li><li>Abrí DpFileList Generator</li><li>Marcá los archivos en orden</li><li>Generá DpFileList.bin</li><li>Iniciá PES 2018</li></ol>",
+              "translations": {
+                "en": {
+                  "title": "Step-by-step installation",
+                  "html": "<ol><li>Install the base game</li><li>Download the four parts</li><li>Extract part 1</li><li>Make a backup</li><li>Copy the files to the game</li><li>Replace PES2018.exe</li><li>Copy the KONAMI folder to Documents</li><li>Alternative: copy the EDIT file yourself</li><li>Open DpFileList Generator</li><li>Tick the files in order</li><li>Generate DpFileList.bin</li><li>Launch PES 2018</li></ol>"
+                },
+                "pt": {
+                  "title": "Instalação passo a passo",
+                  "html": "<ol><li>Instale o jogo base</li><li>Baixe as quatro partes</li><li>Extraia a parte 1</li><li>Faça uma cópia de segurança</li><li>Copie os arquivos para o jogo</li><li>Substitua o PES2018.exe</li><li>Copie a pasta KONAMI para Documentos</li><li>Alternativa: copie o EDIT manualmente</li><li>Abra o DpFileList Generator</li><li>Marque os arquivos em ordem</li><li>Gere o DpFileList.bin</li><li>Inicie o PES 2018</li></ol>"
+                },
+                "it": {
+                  "title": "Installazione passo passo",
+                  "html": "<ol><li>Installa il gioco base</li><li>Scarica le quattro parti</li><li>Estrai la parte 1</li><li>Fai una copia di sicurezza</li><li>Copia i file nel gioco</li><li>Sostituisci PES2018.exe</li><li>Copia la cartella KONAMI in Documenti</li><li>Alternativa: copia l’EDIT a mano</li><li>Apri DpFileList Generator</li><li>Seleziona i file in ordine</li><li>Genera DpFileList.bin</li><li>Avvia PES 2018</li></ol>"
+                },
+                "ar": {
+                  "title": "التثبيت خطوة بخطوة",
+                  "html": "<ol><li>ثبّت اللعبة الأساسية</li><li>نزّل الأجزاء الأربعة</li><li>استخرج الجزء الأول</li><li>أنشئ نسخة احتياطية</li><li>انسخ الملفات إلى اللعبة</li><li>استبدل PES2018.exe</li><li>انسخ مجلد KONAMI إلى المستندات</li><li>بديل: انسخ ملف EDIT يدويًا</li><li>افتح DpFileList Generator</li><li>حدّد الملفات بالترتيب</li><li>أنشئ DpFileList.bin</li><li>شغّل PES 2018</li></ol>"
+                }
+              }
+            },
+            {
+              "id": "pc-precauciones",
+              "type": "warning",
+              "variant": "normal",
+              "title": "Antes de empezar",
+              "items": [
+                "No mezcles estos archivos con otro parche ni con otra versión de Spider Patch.",
+                "No cambies el nombre ni el contenido de Spider_Patch_V5.cpk."
+              ],
+              "translations": {
+                "en": {
+                  "title": "Before you start",
+                  "items": [
+                    "Don’t mix these files with another patch or another Spider Patch version.",
+                    "Don’t change the name or contents of Spider_Patch_V5.cpk."
+                  ]
+                },
+                "pt": {
+                  "title": "Antes de começar",
+                  "items": [
+                    "Não misture estes arquivos com outro patch nem com outra versão do Spider Patch.",
+                    "Não mude o nome nem o conteúdo do Spider_Patch_V5.cpk."
+                  ]
+                },
+                "it": {
+                  "title": "Prima di iniziare",
+                  "items": [
+                    "Non mescolare questi file con un’altra patch o un’altra versione di Spider Patch.",
+                    "Non cambiare il nome né il contenuto di Spider_Patch_V5.cpk."
+                  ]
+                },
+                "ar": {
+                  "title": "قبل أن تبدأ",
+                  "items": [
+                    "لا تخلط هذه الملفات مع باتش آخر أو إصدار آخر من Spider Patch.",
+                    "لا تغيّر اسم Spider_Patch_V5.cpk أو محتواه."
+                  ]
+                }
+              }
+            }
+          ],
+          "rating_html": "",
+          "hub_aliases": [],
+          "auto_slug": false,
+          "heading": "Spider Patch 2026 V5 para PC — PES 2018",
+          "description": "Spider Patch V5 transforma PES 2018 en una experiencia futbolística actualizada a la temporada 2026/27, incorporando nuevas ligas, equipos, jugadores, plantillas, elementos gráficos, mejoras audiovisuales y correcciones de funcionamiento. Es la versión más completa de Spider Patch hasta el momento.",
+          "cover_alt": "Miniatura oficial de Spider Patch V5: PES 2018 actualizado, más de 400 equipos, fichajes 26/27, kits, escudos y caras, para PS4, PS5 y PC.",
+          "download_intro": "Las cuatro partes son obligatorias. Guardalas en la misma carpeta y extraé sólo la primera: las demás se unen solas.",
+          "translations": {
+            "en": {
+              "heading": "Spider Patch 2026 V5 for PC — PES 2018",
+              "description": "Spider Patch V5 turns PES 2018 into a football experience updated to the 2026/27 season, with new leagues, teams, players, squads, graphics, audiovisual improvements and fixes. It is the most complete version of Spider Patch so far.",
+              "cover_alt": "Official Spider Patch V5 artwork: updated PES 2018, over 400 teams, 26/27 transfers, kits, crests and faces, for PS4, PS5 and PC.",
+              "download_intro": "All four parts are required. Keep them in the same folder and extract only the first one: the rest are joined automatically."
+            },
+            "pt": {
+              "heading": "Spider Patch 2026 V5 para PC — PES 2018",
+              "description": "O Spider Patch V5 transforma o PES 2018 em uma experiência de futebol atualizada para a temporada 2026/27, com novas ligas, times, jogadores, elencos, elementos gráficos, melhorias audiovisuais e correções. É a versão mais completa do Spider Patch até agora.",
+              "cover_alt": "Arte oficial do Spider Patch V5: PES 2018 atualizado, mais de 400 times, transferências 26/27, uniformes, escudos e faces, para PS4, PS5 e PC.",
+              "download_intro": "As quatro partes são obrigatórias. Guarde-as na mesma pasta e extraia só a primeira: as outras são unidas automaticamente."
+            },
+            "it": {
+              "heading": "Spider Patch 2026 V5 per PC — PES 2018",
+              "description": "Spider Patch V5 trasforma PES 2018 in un’esperienza calcistica aggiornata alla stagione 2026/27, con nuovi campionati, squadre, giocatori, rose, elementi grafici, miglioramenti audiovisivi e correzioni. È la versione più completa di Spider Patch finora.",
+              "cover_alt": "Immagine ufficiale di Spider Patch V5: PES 2018 aggiornato, oltre 400 squadre, trasferimenti 26/27, divise, stemmi e volti, per PS4, PS5 e PC.",
+              "download_intro": "Le quattro parti sono tutte obbligatorie. Tienile nella stessa cartella ed estrai solo la prima: le altre vengono unite automaticamente."
+            },
+            "ar": {
+              "heading": "Spider Patch 2026 V5 على PC — PES 2018",
+              "description": "يحوّل Spider Patch V5 لعبة PES 2018 إلى تجربة كروية محدّثة لموسم 2026/27، بدوريات وفرق ولاعبين وتشكيلات جديدة وعناصر رسومية وتحسينات سمعية وبصرية وإصلاحات. وهو أكمل إصدار من Spider Patch حتى الآن.",
+              "cover_alt": "الصورة الرسمية لـ Spider Patch V5: PES 2018 محدّث، أكثر من 400 فريق، انتقالات 26/27، أطقم وشعارات ووجوه، لأجهزة PS4 وPS5 والكمبيوتر.",
+              "download_intro": "الأجزاء الأربعة إلزامية. احفظها في المجلد نفسه واستخرج الأول فقط، وستُضم البقية تلقائيًا."
+            }
+          },
+          "downloads": [
+            {
+              "id": "laqp-sp-2026-v5-pc-base",
+              "kind": "complete",
+              "status": "published",
+              "requires": [],
+              "install_before": [],
+              "image": "",
+              "password": "LAqP",
+              "files": [
+                {
+                  "id": "v5-pc-parte-1",
+                  "url": "https://sharemods.com/lxmirtw54mdx/Spider_Patch_V5_PC_by_LAqP.part1.rar.html",
+                  "size": "2 GB",
+                  "mirrors": [],
+                  "name": "Parte 1 — Spider_Patch_V5_PC_by_LAqP.part1.rar",
+                  "translations": {
+                    "en": {
+                      "name": "Part 1 — Spider_Patch_V5_PC_by_LAqP.part1.rar"
+                    },
+                    "pt": {
+                      "name": "Parte 1 — Spider_Patch_V5_PC_by_LAqP.part1.rar"
+                    },
+                    "it": {
+                      "name": "Parte 1 — Spider_Patch_V5_PC_by_LAqP.part1.rar"
+                    },
+                    "ar": {
+                      "name": "الجزء 1 — Spider_Patch_V5_PC_by_LAqP.part1.rar"
+                    }
+                  }
+                },
+                {
+                  "id": "v5-pc-parte-2",
+                  "url": "https://sharemods.com/o9ooktw34dqo/Spider_Patch_V5_PC_by_LAqP.part2.rar.html",
+                  "size": "2 GB",
+                  "mirrors": [],
+                  "name": "Parte 2 — Spider_Patch_V5_PC_by_LAqP.part2.rar",
+                  "translations": {
+                    "en": {
+                      "name": "Part 2 — Spider_Patch_V5_PC_by_LAqP.part2.rar"
+                    },
+                    "pt": {
+                      "name": "Parte 2 — Spider_Patch_V5_PC_by_LAqP.part2.rar"
+                    },
+                    "it": {
+                      "name": "Parte 2 — Spider_Patch_V5_PC_by_LAqP.part2.rar"
+                    },
+                    "ar": {
+                      "name": "الجزء 2 — Spider_Patch_V5_PC_by_LAqP.part2.rar"
+                    }
+                  }
+                },
+                {
+                  "id": "v5-pc-parte-3",
+                  "url": "https://sharemods.com/2ig46kkewypz/Spider_Patch_V5_PC_by_LAqP.part3.rar.html",
+                  "size": "2 GB",
+                  "mirrors": [],
+                  "name": "Parte 3 — Spider_Patch_V5_PC_by_LAqP.part3.rar",
+                  "translations": {
+                    "en": {
+                      "name": "Part 3 — Spider_Patch_V5_PC_by_LAqP.part3.rar"
+                    },
+                    "pt": {
+                      "name": "Parte 3 — Spider_Patch_V5_PC_by_LAqP.part3.rar"
+                    },
+                    "it": {
+                      "name": "Parte 3 — Spider_Patch_V5_PC_by_LAqP.part3.rar"
+                    },
+                    "ar": {
+                      "name": "الجزء 3 — Spider_Patch_V5_PC_by_LAqP.part3.rar"
+                    }
+                  }
+                },
+                {
+                  "id": "v5-pc-parte-4",
+                  "url": "https://sharemods.com/wsf3544ito59/Spider_Patch_V5_PC_by_LAqP.part4.rar.html",
+                  "size": "842 MB",
+                  "mirrors": [],
+                  "name": "Parte 4 — Spider_Patch_V5_PC_by_LAqP.part4.rar",
+                  "translations": {
+                    "en": {
+                      "name": "Part 4 — Spider_Patch_V5_PC_by_LAqP.part4.rar"
+                    },
+                    "pt": {
+                      "name": "Parte 4 — Spider_Patch_V5_PC_by_LAqP.part4.rar"
+                    },
+                    "it": {
+                      "name": "Parte 4 — Spider_Patch_V5_PC_by_LAqP.part4.rar"
+                    },
+                    "ar": {
+                      "name": "الجزء 4 — Spider_Patch_V5_PC_by_LAqP.part4.rar"
+                    }
+                  }
+                }
+              ],
+              "name": "Spider Patch 2026 V5 — PC (paquete completo)",
+              "compatibility": "PES 2018 para PC.",
+              "description": "Las cuatro partes son obligatorias. Guardalas en la misma carpeta y extraé sólo la primera: las demás se unen solas.",
+              "warnings": "No mezcles estos archivos con otro parche ni con otra versión de Spider Patch.",
+              "translations": {
+                "en": {
+                  "name": "Spider Patch 2026 V5 — PC (full package)",
+                  "compatibility": "PES 2018 for PC.",
+                  "description": "All four parts are required. Keep them in the same folder and extract only the first one: the rest are joined automatically.",
+                  "warnings": "Don’t mix these files with another patch or another Spider Patch version."
+                },
+                "pt": {
+                  "name": "Spider Patch 2026 V5 — PC (pacote completo)",
+                  "compatibility": "PES 2018 para PC.",
+                  "description": "As quatro partes são obrigatórias. Guarde-as na mesma pasta e extraia só a primeira: as outras são unidas automaticamente.",
+                  "warnings": "Não misture estes arquivos com outro patch nem com outra versão do Spider Patch."
+                },
+                "it": {
+                  "name": "Spider Patch 2026 V5 — PC (pacchetto completo)",
+                  "compatibility": "PES 2018 per PC.",
+                  "description": "Le quattro parti sono tutte obbligatorie. Tienile nella stessa cartella ed estrai solo la prima: le altre vengono unite automaticamente.",
+                  "warnings": "Non mescolare questi file con un’altra patch o un’altra versione di Spider Patch."
+                },
+                "ar": {
+                  "name": "Spider Patch 2026 V5 — PC (الحزمة الكاملة)",
+                  "compatibility": "PES 2018 على PC.",
+                  "description": "الأجزاء الأربعة إلزامية. احفظها في المجلد نفسه واستخرج الأول فقط، وستُضم البقية تلقائيًا.",
+                  "warnings": "لا تخلط هذه الملفات مع باتش آخر أو إصدار آخر من Spider Patch."
+                }
+              },
+              "instructions": ""
+            }
+          ]
+        },
+        {
+          "id": "laqp-sp-2026-v5-ps",
+          "slug": "spider-patch-2026-v5-ps4-ps5",
+          "comments_id": "spider-patch-2026-v5-ps4-ps5",
+          "platform": "playstation",
+          "platforms": [
+            "PS4",
+            "PS5"
+          ],
+          "status": "published",
+          "cover": "/assets/images/spider-patch/spider-patch-2026-v5.webp",
+          "seo": {
+            "image": "",
+            "title": "Spider Patch V5: Option File PES 2018 PS4 y PS5 2026/27 | LAqP",
+            "description": "Descargá el Option File Spider Patch V5 para PES 2018 en PS4 y PS5: 408 equipos, cinco ligas nuevas, fichajes, uniformes y tácticas 2026/27. Con guía de instalación.",
+            "translations": {
+              "en": {
+                "title": "Spider Patch V5: PES 2018 Option File PS4 & PS5 2026/27 | LAqP",
+                "description": "Download the Spider Patch V5 Option File for PES 2018 on PS4 and PS5: 408 teams, five new leagues, transfers, kits and tactics for 2026/27. Installation guide included."
+              },
+              "pt": {
+                "title": "Spider Patch V5: Option File PES 2018 PS4 e PS5 2026/27 | LAqP",
+                "description": "Baixe o Option File Spider Patch V5 para PES 2018 no PS4 e PS5: 408 times, cinco ligas novas, transferências, uniformes e táticas 2026/27. Com guia de instalação."
+              },
+              "it": {
+                "title": "Spider Patch V5: Option File PES 2018 PS4 e PS5 2026/27 | LAqP",
+                "description": "Scarica l’Option File Spider Patch V5 per PES 2018 su PS4 e PS5: 408 squadre, cinque nuovi campionati, trasferimenti, divise e tattiche 2026/27. Con guida all’installazione."
+              },
+              "ar": {
+                "title": "Spider Patch V5: أوبشن فايل PES 2018 لـ PS4 وPS5 | LAqP",
+                "description": "نزّل أوبشن فايل Spider Patch V5 للعبة PES 2018 على PS4 وPS5: 408 فريقًا وخمسة دوريات جديدة وانتقالات وأطقم وخطط موسم 2026/27، مع دليل التثبيت."
+              }
+            }
+          },
+          "tutorial": {
+            "url": "https://youtu.be/3KzENiJh6uE",
+            "start_seconds": 724,
+            "show_in_article": true
+          },
+          "blocks": [
+            {
+              "id": "ps-novedades",
+              "type": "list",
+              "variant": "normal",
+              "title": "Lo nuevo de la V5",
+              "items": [
+                "28 clubes más del resto de Europa.",
+                "Polonia, con plantilla y uniformes actualizados.",
+                "Caras hechas con el editor interno: un proceso mejorado y más jugadores con rostro propio.",
+                "Plantillas, atributos y tácticas revisados."
+              ],
+              "translations": {
+                "en": {
+                  "title": "What’s new in V5",
+                  "items": [
+                    "28 more clubs from the rest of Europe.",
+                    "Poland, with an updated squad and kits.",
+                    "Faces made with the in-game editor: an improved process and more players with their own look.",
+                    "Revised squads, attributes and tactics."
+                  ]
+                },
+                "pt": {
+                  "title": "O que há de novo na V5",
+                  "items": [
+                    "Mais 28 clubes do resto da Europa.",
+                    "Polônia, com elenco e uniformes atualizados.",
+                    "Faces feitas com o editor interno: um processo melhorado e mais jogadores com rosto próprio.",
+                    "Elencos, atributos e táticas revisados."
+                  ]
+                },
+                "it": {
+                  "title": "Le novità della V5",
+                  "items": [
+                    "Altri 28 club dal resto d’Europa.",
+                    "Polonia, con rosa e divise aggiornate.",
+                    "Volti creati con l’editor interno: un processo migliorato e più giocatori con un volto proprio.",
+                    "Rose, attributi e tattiche rivisti."
+                  ]
+                },
+                "ar": {
+                  "title": "الجديد في V5",
+                  "items": [
+                    "28 ناديًا إضافيًا من بقية أوروبا.",
+                    "منتخب بولندا بتشكيلة وأطقم محدّثة.",
+                    "وجوه مصنوعة بمحرّر اللعبة: عملية محسّنة ولاعبون أكثر بملامح خاصة.",
+                    "مراجعة التشكيلات والقدرات والخطط."
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ps-instalacion",
+              "type": "instructions",
+              "variant": "normal",
+              "title": "Instalación paso a paso",
+              "html": "<ol><li>Descargá y extraé el archivo</li><li>Prepará la memoria USB</li><li>Hacé una copia de tus datos</li><li>Borrá todas las imágenes anteriores</li><li>Importá los campeonatos</li><li>Importá los equipos</li><li>Ordená los campeonatos</li><li>Guardá los cambios</li></ol>",
+              "translations": {
+                "en": {
+                  "title": "Step-by-step installation",
+                  "html": "<ol><li>Download and extract the file</li><li>Prepare the USB drive</li><li>Back up your data</li><li>Delete all previous images</li><li>Import the competitions</li><li>Import the teams</li><li>Organise the competitions</li><li>Save the changes</li></ol>"
+                },
+                "pt": {
+                  "title": "Instalação passo a passo",
+                  "html": "<ol><li>Baixe e extraia o arquivo</li><li>Prepare o pendrive</li><li>Faça uma cópia dos seus dados</li><li>Apague todas as imagens anteriores</li><li>Importe os campeonatos</li><li>Importe os times</li><li>Organize os campeonatos</li><li>Salve as mudanças</li></ol>"
+                },
+                "it": {
+                  "title": "Installazione passo passo",
+                  "html": "<ol><li>Scarica ed estrai il file</li><li>Prepara la chiavetta USB</li><li>Fai una copia dei tuoi dati</li><li>Elimina tutte le immagini precedenti</li><li>Importa i campionati</li><li>Importa le squadre</li><li>Organizza i campionati</li><li>Salva le modifiche</li></ol>"
+                },
+                "ar": {
+                  "title": "التثبيت خطوة بخطوة",
+                  "html": "<ol><li>نزّل الملف واستخرجه</li><li>جهّز ذاكرة USB</li><li>انسخ بياناتك احتياطيًا</li><li>احذف كل الصور السابقة</li><li>استورد البطولات</li><li>استورد الفرق</li><li>رتّب البطولات</li><li>احفظ التغييرات</li></ol>"
+                }
+              }
+            },
+            {
+              "id": "ps-precauciones",
+              "type": "warning",
+              "variant": "normal",
+              "title": "Antes de empezar",
+              "items": [
+                "No funciona en consolas liberadas que no puedan iniciar sesión en PSN.",
+                "Si ya tenías otro Option File, borrar sus imágenes es obligatorio, no opcional."
+              ],
+              "translations": {
+                "en": {
+                  "title": "Before you start",
+                  "items": [
+                    "It does not work on jailbroken consoles that cannot sign in to PSN.",
+                    "If you had another Option File, deleting its images is mandatory, not optional."
+                  ]
+                },
+                "pt": {
+                  "title": "Antes de começar",
+                  "items": [
+                    "Não funciona em consoles desbloqueados que não possam iniciar sessão na PSN.",
+                    "Se você já tinha outro Option File, apagar as imagens dele é obrigatório, não opcional."
+                  ]
+                },
+                "it": {
+                  "title": "Prima di iniziare",
+                  "items": [
+                    "Non funziona su console modificate che non possono accedere a PSN.",
+                    "Se avevi un altro Option File, eliminarne le immagini è obbligatorio, non facoltativo."
+                  ]
+                },
+                "ar": {
+                  "title": "قبل أن تبدأ",
+                  "items": [
+                    "لا يعمل على الأجهزة المكسورة الحماية التي لا تستطيع تسجيل الدخول إلى PSN.",
+                    "إن كان لديك أوبشن فايل آخر فحذف صوره إلزامي وليس اختياريًا."
+                  ]
+                }
+              }
+            }
+          ],
+          "rating_html": "",
+          "hub_aliases": [],
+          "auto_slug": false,
+          "heading": "Spider Patch 2026 V5 para PS4 y PS5 — PES 2018",
+          "description": "Spider Patch V5 es un Option File para PES 2018 que actualiza la experiencia futbolística a la temporada 2026/27, incorporando nuevas ligas, cientos de equipos, plantillas actualizadas, jugadores, indumentarias, escudos, tácticas y numerosos detalles.",
+          "cover_alt": "Miniatura oficial de Spider Patch V5: PES 2018 actualizado, más de 400 equipos, fichajes 26/27, kits, escudos y caras, para PS4, PS5 y PC.",
+          "download_intro": "Un solo archivo para las dos consolas. En PS5 se usa con la versión de PS4 de PES 2018, por retrocompatibilidad.",
+          "translations": {
+            "en": {
+              "heading": "Spider Patch 2026 V5 for PS4 and PS5 — PES 2018",
+              "description": "Spider Patch V5 is an Option File for PES 2018 that brings the football experience up to the 2026/27 season, with new leagues, hundreds of teams, updated squads, players, kits, crests, tactics and many details.",
+              "cover_alt": "Official Spider Patch V5 artwork: updated PES 2018, over 400 teams, 26/27 transfers, kits, crests and faces, for PS4, PS5 and PC.",
+              "download_intro": "One file for both consoles. On PS5 it works with the PS4 version of PES 2018 through backward compatibility."
+            },
+            "pt": {
+              "heading": "Spider Patch 2026 V5 para PS4 e PS5 — PES 2018",
+              "description": "O Spider Patch V5 é um Option File para PES 2018 que atualiza a experiência de futebol para a temporada 2026/27, com novas ligas, centenas de times, elencos atualizados, jogadores, uniformes, escudos, táticas e inúmeros detalhes.",
+              "cover_alt": "Arte oficial do Spider Patch V5: PES 2018 atualizado, mais de 400 times, transferências 26/27, uniformes, escudos e faces, para PS4, PS5 e PC.",
+              "download_intro": "Um só arquivo para os dois consoles. No PS5 é usado com a versão de PS4 do PES 2018, por retrocompatibilidade."
+            },
+            "it": {
+              "heading": "Spider Patch 2026 V5 per PS4 e PS5 — PES 2018",
+              "description": "Spider Patch V5 è un Option File per PES 2018 che aggiorna l’esperienza calcistica alla stagione 2026/27, con nuovi campionati, centinaia di squadre, rose aggiornate, giocatori, divise, stemmi, tattiche e tanti dettagli.",
+              "cover_alt": "Immagine ufficiale di Spider Patch V5: PES 2018 aggiornato, oltre 400 squadre, trasferimenti 26/27, divise, stemmi e volti, per PS4, PS5 e PC.",
+              "download_intro": "Un solo file per entrambe le console. Su PS5 si usa con la versione PS4 di PES 2018, tramite retrocompatibilità."
+            },
+            "ar": {
+              "heading": "Spider Patch 2026 V5 على PS4 وPS5 — PES 2018",
+              "description": "Spider Patch V5 أوبشن فايل للعبة PES 2018 يحدّث التجربة الكروية لموسم 2026/27، بدوريات جديدة ومئات الفرق وتشكيلات محدّثة ولاعبين وأطقم وشعارات وخطط وتفاصيل كثيرة.",
+              "cover_alt": "الصورة الرسمية لـ Spider Patch V5: PES 2018 محدّث، أكثر من 400 فريق، انتقالات 26/27، أطقم وشعارات ووجوه، لأجهزة PS4 وPS5 والكمبيوتر.",
+              "download_intro": "ملف واحد للجهازين. على PS5 يعمل مع نسخة PS4 من PES 2018 عبر التوافق مع الإصدارات السابقة."
+            }
+          },
+          "downloads": [
+            {
+              "id": "laqp-sp-2026-v5-ps-base",
+              "kind": "complete",
+              "status": "published",
+              "requires": [],
+              "install_before": [],
+              "image": "",
+              "password": "LAqP",
+              "files": [
+                {
+                  "id": "v5-ps-archivo",
+                  "url": "https://sharemods.com/g5txtca2vl9o/Spider_Patch_V5_PS4-PS5_by_LAqP.rar.html",
+                  "size": "640 MB",
+                  "mirrors": [],
+                  "name": "Spider_Patch_V5_PS4-PS5_by_LAqP.rar",
+                  "translations": {
+                    "en": {
+                      "name": "Spider_Patch_V5_PS4-PS5_by_LAqP.rar"
+                    },
+                    "pt": {
+                      "name": "Spider_Patch_V5_PS4-PS5_by_LAqP.rar"
+                    },
+                    "it": {
+                      "name": "Spider_Patch_V5_PS4-PS5_by_LAqP.rar"
+                    },
+                    "ar": {
+                      "name": "Spider_Patch_V5_PS4-PS5_by_LAqP.rar"
+                    }
+                  }
+                }
+              ],
+              "name": "Spider Patch 2026 V5 — Option File para PS4 y PS5",
+              "compatibility": "PES 2018 de PS4, en PS4 o PS5.",
+              "description": "Un solo archivo para las dos consolas. En PS5 se usa con la versión de PS4 de PES 2018, por retrocompatibilidad.",
+              "warnings": "No funciona en consolas liberadas que no puedan iniciar sesión en PSN.",
+              "translations": {
+                "en": {
+                  "name": "Spider Patch 2026 V5 — Option File for PS4 and PS5",
+                  "compatibility": "PES 2018 for PS4, on PS4 or PS5.",
+                  "description": "One file for both consoles. On PS5 it works with the PS4 version of PES 2018 through backward compatibility.",
+                  "warnings": "It does not work on jailbroken consoles that cannot sign in to PSN."
+                },
+                "pt": {
+                  "name": "Spider Patch 2026 V5 — Option File para PS4 e PS5",
+                  "compatibility": "PES 2018 de PS4, no PS4 ou PS5.",
+                  "description": "Um só arquivo para os dois consoles. No PS5 é usado com a versão de PS4 do PES 2018, por retrocompatibilidade.",
+                  "warnings": "Não funciona em consoles desbloqueados que não possam iniciar sessão na PSN."
+                },
+                "it": {
+                  "name": "Spider Patch 2026 V5 — Option File per PS4 e PS5",
+                  "compatibility": "PES 2018 per PS4, su PS4 o PS5.",
+                  "description": "Un solo file per entrambe le console. Su PS5 si usa con la versione PS4 di PES 2018, tramite retrocompatibilità.",
+                  "warnings": "Non funziona su console modificate che non possono accedere a PSN."
+                },
+                "ar": {
+                  "name": "Spider Patch 2026 V5 — Option File لـ PS4 وPS5",
+                  "compatibility": "نسخة PS4 من PES 2018، على PS4 أو PS5.",
+                  "description": "ملف واحد للجهازين. على PS5 يعمل مع نسخة PS4 من PES 2018 عبر التوافق مع الإصدارات السابقة.",
+                  "warnings": "لا يعمل على الأجهزة المكسورة الحماية التي لا تستطيع تسجيل الدخول إلى PSN."
+                }
+              },
+              "instructions": ""
+            }
+          ]
+        }
+      ],
+      "translation_state": {
+        "en": {
+          "status": "complete",
+          "source_hash": "ec5b02dd1708ddfdbdd2120cdac64c3ff0cca7b81b0864484f4a292d66d831fd"
+        },
+        "pt": {
+          "status": "complete",
+          "source_hash": "ec5b02dd1708ddfdbdd2120cdac64c3ff0cca7b81b0864484f4a292d66d831fd"
+        },
+        "it": {
+          "status": "complete",
+          "source_hash": "ec5b02dd1708ddfdbdd2120cdac64c3ff0cca7b81b0864484f4a292d66d831fd"
+        },
+        "ar": {
+          "status": "complete",
+          "source_hash": "ec5b02dd1708ddfdbdd2120cdac64c3ff0cca7b81b0864484f4a292d66d831fd"
+        }
+      }
+    },
     {
       "id": "laqp-sp-2026-v4",
       "season_id": "2026",
@@ -4734,6 +5388,18 @@
       "slug": "spider-patch-2026-v4-ps4-ps5",
       "comments_id": "spider-patch-2026-v4-ps4-ps5",
       "title": "Spider Patch 2026 V4 para PS4 y PS5 — PES 2018",
+      "platform": "playstation"
+    },
+    "laqp-sp-2026-v5-pc": {
+      "slug": "spider-patch-2026-v5-pc",
+      "comments_id": "spider-patch-2026-v5-pc",
+      "title": "Spider Patch 2026 V5 para PC — PES 2018",
+      "platform": "pc"
+    },
+    "laqp-sp-2026-v5-ps": {
+      "slug": "spider-patch-2026-v5-ps4-ps5",
+      "comments_id": "spider-patch-2026-v5-ps4-ps5",
+      "title": "Spider Patch 2026 V5 para PS4 y PS5 — PES 2018",
       "platform": "playstation"
     }
   },

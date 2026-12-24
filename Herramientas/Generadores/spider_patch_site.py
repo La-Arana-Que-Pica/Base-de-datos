@@ -16,6 +16,7 @@ from urllib.parse import quote, urlsplit, parse_qs
 from multilingual import localized, complete
 from model import ContentError
 from rutas import vestir
+from spider_patch_launch import LaunchPage, LAUNCH_VERSION, launch_for
 
 SITE = 'https://laqp.website'
 LANGS = ['es', 'en', 'pt', 'it', 'ar']
@@ -695,7 +696,7 @@ class Site:
         return value or ''
 
     # ── Piezas comunes ──
-    def page(self, lang, rel, kind, title, description, body, image, graph, view, alternates=True):
+    def page(self, lang, rel, kind, title, description, body, image, graph, view, alternates=True, head=''):
         ui = UI[lang]
         canonical = SITE + sp(lang, rel)
         alt = ''
@@ -733,7 +734,7 @@ class Site:
   <meta name="twitter:description" content="{e(description)}">
   <meta name="twitter:image" content="{og_image}">
   <link rel="stylesheet" href="/css/style.css?v={CSS_VERSION}">
-  <link rel="stylesheet" href="/css/spider-patch.css?v={CSS_VERSION}">
+  <link rel="stylesheet" href="/css/spider-patch.css?v={CSS_VERSION}">{head}
   <link rel="icon" href="/img/logo.webp" type="image/webp">
   <script type="application/ld+json">{json.dumps(graph, ensure_ascii=False).replace('<', chr(92) + 'u003c')}</script>
 </head>
@@ -828,7 +829,7 @@ class Site:
         title, desc = META[lang]['hub']
         if not latest:
             body = f'<section class="sp-launch"><div><h1 id="sp-title">Spider Patch</h1></div></section>'
-            return self.page(lang, '', 'hub', title, desc, body, OG + 'v4.jpg', {'@type': 'CollectionPage', 'name': 'Spider Patch'}, 'hub')
+            return self.page(lang, '', 'hub', title, desc, body, latest_og(latest), {'@type': 'CollectionPage', 'name': 'Spider Patch'}, 'hub')
         season = season_label(model, latest['season_id'])
         hero = self.hub_match(lang, latest, season)
         promos = (f'<section class="sp-section">{self.line(ui["more"])}<div class="sp-grid sp-hub-grid">'
@@ -929,7 +930,7 @@ class Site:
         if reg:
             parts.append(f'<section class="sp-section">{self.line(fmt(ui["competitions"], v=v["version"]))}{reg}</section>')
         for fp, ref in self.face_packs(model):
-            if ref and ref[0]['id'] == v['id'] and fp.get('status') == 'published':
+            if ((ref and ref[0]['id'] == v['id']) or fp.get('version_id') == v['id']) and fp.get('status') == 'published':
                 parts.append(f'<section class="sp-section">{self.line(ui["pc_addon"])}'
                              + self.promo('sp-rostro sp-promo-single', sp(lang, 'face-packs/' + fp['slug'] + '/'), ui['fp_separate'], fp['title'], fmt(ui['fp_for'], v=v['version']), 'rostro', lang)
                              + '</section>')
@@ -1176,6 +1177,12 @@ class Site:
         kits = v.get('kind') == 'addon' or ed['platform'] == 'all'
         pc = ed['platform'] == 'pc'
         rel = platform_rel(v, ed)
+        launch = launch_for(v, ed)
+        if launch:  # versión con página de lanzamiento propia (Recursos/Spider-Patch/lanzamiento-*.json)
+            show = LaunchPage(self, lang, v, ed, launch, ui, sp, version_rel, platform_rel, provider, youtube_id)
+            title, desc = show.seo()
+            return self.page(lang, rel, 'launch', title, desc, show.body(), latest_og(v), show.graph(SITE), 'launch sp-view-post',
+                             head=f'\n  <link rel="stylesheet" href="/css/spider-patch-launch.css?v={LAUNCH_VERSION}">')
         cover = ed.get('cover') or v.get('cover') or ''
         if kits:
             title, desc = (fmt(x, s=v['season_id']) for x in META[lang]['kits'])
@@ -1302,7 +1309,7 @@ class Site:
             if fp.get('status') != 'published':
                 privates.append(f'<aside class="sp-warn"><strong>{e(fp["slug"].upper())}{SEP}{e(ui["private"])}</strong><p>{e(self.tr(fp.get("announcement"), lang))}</p></aside>')
                 continue
-            v = ref[0] if ref else None
+            v = ref[0] if ref else next((x for x in releases if x['id'] == fp.get('version_id')), None)
             url = sp(lang, 'face-packs/' + fp['slug'] + '/')
             cards.append(f'<div class="sp-edition"><div><small>{e(fmt(ui["fp_card"], v=v["version"]) if v else "PC" + SEP + PACK[lang]["soon"] if not fp.get("files") else "PC")}</small><h2>{e(fp["title"])}</h2>'
                          f'<p>{e(self.tr(fp.get("parts_note"), lang))}</p></div><a class="sp-btn" href="{url}"><span>{e(fmt(ui["fp_view"], t=fp["title"]))}</span> <b aria-hidden="true">↗</b></a></div>')
@@ -1311,7 +1318,7 @@ class Site:
             parts.append(f'<section class="sp-section">{self.line(ui["fp_available"])}' + ''.join(cards) + '</section>')
         parts.extend(privates)
         graph = {'@type': 'CollectionPage', 'name': 'Face Packs', 'description': desc, 'mainEntity': {'@type': 'ItemList', 'itemListElement': items}}
-        return self.page(lang, 'face-packs/', 'facepacks', title, desc, ''.join(parts), OG + 'v4.jpg', graph, 'facepacks')
+        return self.page(lang, 'face-packs/', 'facepacks', title, desc, ''.join(parts), latest_og(latest), graph, 'facepacks')
 
     def face_pack(self, lang, fp_id):
         ui = UI[lang]
@@ -1340,6 +1347,7 @@ class Site:
     def player_pack(self, lang, fp):
         """Face Pack con lista de jugadores. La lista vive una sola vez en database/facepacks y la leen los cinco idiomas."""
         ui, t = UI[lang], PACK[lang]
+        latest = self.data(lang)[3]
         steps = lambda key: (fp.get(key) or {}).get(lang) or []
         number = t['lead'].split(' ')[0]
         parts = [f'<section class="sp-machine sp-facial" aria-labelledby="sp-title"><div><small>{e(ui["fp_kicker"])}</small><h1 id="sp-title">{e(fp["title"])}</h1>'
@@ -1368,7 +1376,7 @@ class Site:
         parts.append(f'<section class="sp-section">{self.line(ui["all_versions"].rstrip(" →←"))}<a class="sp-text-link" href="{sp(lang, "face-packs/")}">{e(ui["fp_catalog"])}</a></section>')
         parts.append(f'<script src="/js/face-pack-list.js?v={PACK_VERSION}" defer></script>')
         graph = {'@type': 'WebPage', 'name': fp['title'], 'description': t['desc'], 'about': {'@type': 'VideoGame', 'name': 'PES 2018', 'gamePlatform': 'PC'}}
-        return self.page(lang, 'face-packs/' + fp['slug'] + '/', 'facepack', t['title'], t['desc'], ''.join(parts), OG + 'v4.jpg', graph, 'facepack')
+        return self.page(lang, 'face-packs/' + fp['slug'] + '/', 'facepack', t['title'], t['desc'], ''.join(parts), latest_og(latest), graph, 'facepack')
 
     # ── 07–11 · Soundtracks: biblioteca musical ──
     FAMILIES = ('tematicos', 'spider-patch', 'clasicos')
